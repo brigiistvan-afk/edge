@@ -132,6 +132,9 @@ header { display:flex; justify-content:space-between; align-items:center; paddin
 .pair-title { font-family:'Cormorant Garamond',serif; color:var(--gold); font-size:1.8rem; font-weight:300; letter-spacing:3px; text-align:center; }
 .pair-sub { font-size:0.7rem; letter-spacing:2px; color:#555; text-transform:uppercase; text-align:center; }
 .pair-input { background:#0f0f0f; border:1px solid rgba(212,175,55,0.3); color:var(--gold); font-family:'Cormorant Garamond',serif; font-size:2.5rem; letter-spacing:8px; text-align:center; padding:18px; border-radius:12px; width:100%; outline:none; }
+body.typing #tabbar{display:none!important}
+input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;touch-action:manipulation}
+.pair-input{font-size:max(2.5rem,16px)}
 .pair-input::placeholder { color:#333; }
 .mode-btn { padding:16px; border-radius:12px; font-family:'Jost',sans-serif; font-size:0.75rem; letter-spacing:3px; text-transform:uppercase; cursor:pointer; transition:all 0.15s; width:100%; }
 .mode-btn.gold { background:linear-gradient(135deg,#c9a227,#d4af37); border:none; color:#000; font-weight:400; }
@@ -2334,6 +2337,8 @@ async function sbRpc(fn, body) {
     return t ? JSON.parse(t) : null;
 }
 
+document.addEventListener('focusin',e=>{ if(e.target.matches('input,textarea')){ document.body.classList.add('typing'); setTimeout(()=>{try{e.target.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}},300);} });
+document.addEventListener('focusout',()=>document.body.classList.remove('typing'));
 function getPairCode() {
     const raw = document.getElementById('pair-code-input').value;
     const v   = raw.replace(/[^0-9]/g, '').trim();
@@ -2972,7 +2977,7 @@ function renderMap(){
 }
 
 /* ── VERZIÓ + AUTOMATIKUS FRISSÍTÉS ── */
-const APP_VERSION='2026-11-28-10';
+const APP_VERSION='2026-11-28-11';
 (function(){
     const e=document.getElementById('set-ver'); if(e) e.textContent='Verzió: '+APP_VERSION;
     if(!navigator.onLine) return;
