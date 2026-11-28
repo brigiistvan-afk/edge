@@ -830,6 +830,7 @@ body.has-tabs #progress-screen{padding-bottom:calc(76px + env(safe-area-inset-bo
     <button class="set-link" onclick="closeSettings();showConsent(true)"><span id="si-info"></span>Tudnivalók (18+, biztonság)</button>
     <div id="set-msg" style="color:#d4af37;font-size:.9rem;min-height:1.2em;margin-top:10px"></div>
     <button class="set-link" onclick="forceRefresh()"><span id="si-ref"></span>Frissítés (ha hibát látsz)</button>
+    <div id="set-ver" style="text-align:center;color:#5f5848;font-size:.75rem;margin-top:14px;letter-spacing:1px"></div>
     <button class="set-close" onclick="closeSettings()">BEZÁR</button>
 </div>
 <div id="menu-overlay" onclick="closeMenu()"></div>
@@ -2947,6 +2948,20 @@ function renderMap(){
     }
     el.innerHTML=h; document.getElementById('map-screen').scrollTo(0,0);
 }
+
+/* ── VERZIÓ + AUTOMATIKUS FRISSÍTÉS ── */
+const APP_VERSION='2026-11-28-7';
+(function(){
+    const e=document.getElementById('set-ver'); if(e) e.textContent='Verzió: '+APP_VERSION;
+    if(!navigator.onLine) return;
+    fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
+        const m=t&&t.match(/const APP_VERSION='([^']+)'/);
+        if(m&&m[1]!==APP_VERSION){
+            let tried=0; try{ tried=parseInt(sessionStorage.getItem('edge_upd')||'0',10); }catch(x){}
+            if(tried<2){ try{ sessionStorage.setItem('edge_upd',String(tried+1)); }catch(x){} location.replace(location.pathname+'?v='+m[1]); }
+        } else { try{ sessionStorage.removeItem('edge_upd'); }catch(x){} }
+    }).catch(()=>{});
+})();
 </script>
 
   <script>
