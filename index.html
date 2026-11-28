@@ -24,11 +24,11 @@
     --red: #8b0000;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-body { margin:0; background:var(--black); color:var(--text); font-family:'Jost',sans-serif; font-weight:300; overflow:hidden; height:100vh; user-select:none; }
+body { margin:0; background:var(--black); color:var(--text); font-family:'Jost',sans-serif; font-weight:300; overflow:hidden; height:100vh;height:100dvh; user-select:none; }
 .hidden { display:none !important; }
 
 /* ── SZÁMOLÓGÉP ── */
-#ghost-app { padding:30px 25px; height:100vh; display:flex; flex-direction:column; justify-content:center; }
+#ghost-app { padding:30px 25px; height:100vh;height:100dvh; display:flex; flex-direction:column; justify-content:center; }
 .calc-display { font-family:'Cormorant Garamond',serif; font-size:4rem; font-weight:300; text-align:right; padding:25px 30px; background:#000; color:#fff; margin-bottom:16px; border-radius:12px; letter-spacing:4px; border:1px solid #1a1a1a; min-height:100px; display:flex; align-items:center; justify-content:flex-end; }
 .calc-buttons { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
 .calc-buttons button { padding:28px; font-size:1.9rem; font-family:'Cormorant Garamond',serif; background:var(--gray2); border:1px solid #222; color:#ccc; border-radius:12px; cursor:pointer; transition:background 0.15s; }
@@ -36,7 +36,7 @@ body { margin:0; background:var(--black); color:var(--text); font-family:'Jost',
 .calc-buttons button.special { color:var(--gold); border-color:#2a2200; }
 
 /* ── LICENC ── */
-#license-screen { height:100vh; display:flex; flex-direction:column; justify-content:center; padding:30px 25px; gap:20px; background:var(--black); }
+#license-screen { height:100vh;height:100dvh; display:flex; flex-direction:column; justify-content:center; padding:30px 25px; gap:20px; background:var(--black); }
 .lic-title { font-family:'Cormorant Garamond',serif; color:var(--gold); font-size:2.2rem; font-weight:300; letter-spacing:3px; text-align:center; }
 .lic-sub { font-size:0.75rem; letter-spacing:2px; color:#555; text-transform:uppercase; text-align:center; }
 #license-input { background:#0f0f0f; border:1px solid rgba(212,175,55,0.3); color:var(--gold); font-family:'Cormorant Garamond',serif; font-size:2.2rem; letter-spacing:6px; text-align:center; padding:18px; border-radius:12px; width:100%; outline:none; text-transform:uppercase; }
@@ -45,7 +45,7 @@ body { margin:0; background:var(--black); color:var(--text); font-family:'Jost',
 .lic-note { text-align:center; font-size:0.65rem; color:#333; letter-spacing:2px; }
 
 /* ── HANGULAT KÉPERNYŐ ── */
-#mood-screen { height:100vh; display:flex; flex-direction:column; justify-content:center; padding:28px 25px; gap:14px; background:var(--black); }
+#mood-screen { height:100vh;height:100dvh; display:flex; flex-direction:column; justify-content:center; padding:28px 25px; gap:14px; background:var(--black); }
 .mood-title { font-family:'Cormorant Garamond',serif; color:var(--gold); font-size:2rem; font-weight:300; letter-spacing:3px; text-align:center; }
 .mood-sub { font-size:0.7rem; letter-spacing:2px; color:#555; text-transform:uppercase; text-align:center; }
 .mood-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
@@ -60,7 +60,7 @@ body { margin:0; background:var(--black); color:var(--text); font-family:'Jost',
 .tavoli-big-btn { background:transparent; border:1px solid rgba(212,175,55,0.25); color:var(--gold); padding:16px; border-radius:12px; width:100%; font-family:'Jost',sans-serif; font-size:0.8rem; letter-spacing:3px; text-transform:uppercase; cursor:pointer; }
 
 /* ── TÁVOLI KÉPERNYŐ ── */
-#tavoli-screen { height:100vh; display:flex; flex-direction:column; background:var(--black); overflow-y:auto; }
+#tavoli-screen { height:100vh;height:100dvh; display:flex; flex-direction:column; background:var(--black); overflow-y:auto; }
 .tav-header { padding:22px 25px 14px; border-bottom:1px solid #141414; display:flex; justify-content:space-between; align-items:center; }
 .tav-title { font-family:'Cormorant Garamond',serif; color:var(--gold); font-size:1.8rem; font-weight:300; letter-spacing:3px; }
 .tav-list { padding:16px 25px 30px; display:flex; flex-direction:column; gap:12px; }
@@ -71,7 +71,7 @@ body { margin:0; background:var(--black); color:var(--text); font-family:'Jost',
 .tav-card-desc { font-size:0.78rem; color:#666; line-height:1.5; }
 
 /* ── HANGULAT SOROZAT KÉPERNYŐ ── */
-#series-screen { height:100vh; display:flex; flex-direction:column; background:var(--black); overflow-y:auto; }
+#series-screen { height:100vh;height:100dvh; display:flex; flex-direction:column; background:var(--black); overflow-y:auto; }
 .ser-header { padding:22px 25px 14px; border-bottom:1px solid #141414; display:flex; justify-content:space-between; align-items:center; }
 .ser-title { font-family:'Cormorant Garamond',serif; color:var(--gold); font-size:1.6rem; font-weight:300; letter-spacing:2px; }
 .ser-list { padding:16px 25px 30px; display:flex; flex-direction:column; gap:12px; }
@@ -82,7 +82,7 @@ body { margin:0; background:var(--black); color:var(--text); font-family:'Jost',
 .ser-card-meta { font-size:0.65rem; letter-spacing:2px; color:#444; text-transform:uppercase; }
 
 /* ── FŐ APP ── */
-#main-app { height:100vh; display:flex; flex-direction:column; background:var(--black); position:relative; overflow:hidden; }
+#main-app { height:100vh;height:100dvh; display:flex; flex-direction:column; background:var(--black); position:relative; overflow:hidden; }
 #main-app::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(212,175,55,0.04) 0%,transparent 70%); pointer-events:none; z-index:0; }
 
 header { display:flex; justify-content:space-between; align-items:center; padding:18px 20px 14px; position:relative; z-index:1; border-bottom:1px solid #141414; }
@@ -128,7 +128,7 @@ header { display:flex; justify-content:space-between; align-items:center; paddin
 #veto-btn:active { background:#181818; color:#aaa; }
 
 /* ── PÁROS MÓD ── */
-#pair-screen { height:100vh; display:flex; flex-direction:column; justify-content:center; padding:30px 25px; gap:16px; background:var(--black); }
+#pair-screen { height:100vh;height:100dvh; display:flex; flex-direction:column; justify-content:center; padding:30px 25px; gap:16px; background:var(--black); }
 .pair-title { font-family:'Cormorant Garamond',serif; color:var(--gold); font-size:1.8rem; font-weight:300; letter-spacing:3px; text-align:center; }
 .pair-sub { font-size:0.7rem; letter-spacing:2px; color:#555; text-transform:uppercase; text-align:center; }
 .pair-input { background:#0f0f0f; border:1px solid rgba(212,175,55,0.3); color:var(--gold); font-family:'Cormorant Garamond',serif; font-size:2.5rem; letter-spacing:8px; text-align:center; padding:18px; border-radius:12px; width:100%; outline:none; }
@@ -157,7 +157,7 @@ header { display:flex; justify-content:space-between; align-items:center; paddin
 
 /* ── KEDVENCEK ── */
 #favorites-screen {
-    height: 100vh;
+    height:100vh;height:100dvh;
     display: flex;
     flex-direction: column;
     background: var(--black);
@@ -194,7 +194,7 @@ header { display:flex; justify-content:space-between; align-items:center; paddin
 
 /* ── ONBOARDING ── */
 #onboard-screen {
-    height: 100vh;
+    height:100vh;height:100dvh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -260,7 +260,7 @@ header { display:flex; justify-content:space-between; align-items:center; paddin
     top: 0; right: 0;
     width: 75%;
     max-width: 280px;
-    height: 100vh;
+    height:100vh;height:100dvh;
     background: #0d0d0d;
     border-left: 1px solid #1a1a1a;
     z-index: 200;
@@ -507,7 +507,7 @@ body.has-tabs .controls{padding-bottom:12px!important}
 .back-btn{background:rgba(255,255,255,.05);border:1px solid rgba(212,175,55,.4);color:var(--gold);padding:11px 20px;min-height:44px;border-radius:999px;font-family:'Jost',sans-serif;font-size:.85rem;letter-spacing:2px;cursor:pointer;white-space:nowrap;flex:none}
 .back-btn::before{content:'';display:inline-block;width:.55em;height:.55em;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-right:9px;vertical-align:.05em}
 
-#progress-screen,#programs-screen,#tips-screen,#cards-screen,#map-screen{height:100vh;display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#progress-screen,#programs-screen,#tips-screen,#cards-screen,#map-screen{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #progress-screen,#programs-screen,#tips-screen,#cards-screen,#map-screen{background-color:#0a0a0a;background-size:cover;background-position:center;background-image:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.8)),var(--im-main)}
 #progress-screen:not(.hidden),#programs-screen:not(.hidden),#tips-screen:not(.hidden),#cards-screen:not(.hidden),#map-screen:not(.hidden){animation:scrFade .32s ease both}
 body.has-tabs #progress-screen{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
@@ -1995,6 +1995,7 @@ function nextTask() {
 
 function vetoTask() {
     if (activeProgram) return;
+    if (myRole === 'befogado') return requestNewTask();
     stopTimer();
     const pool    = getPool();
     const current = document.getElementById('task-title').innerText;
@@ -2346,11 +2347,12 @@ function getPairCode() {
 function joinAsIranyito() {
     activeProgram = null;
     const code = getPairCode(); if (!code) return;
-    pairCode = code; myRole = 'iranyito';
+    pairCode = code; myRole = 'iranyito'; pairJoinedAt = Date.now() - 2000; lastVetoSeen = 0;
     clearSharedTask();
     showMainApp();
     updateRoleBadge();
     setupIranyitoUI();
+    startPolling();
     if (navigator.vibrate) navigator.vibrate([100,50,100]);
 }
 
@@ -2374,6 +2376,7 @@ function setupIranyitoUI() {
 }
 
 function sendTaskToBefogado() {
+    { const v = document.getElementById('veto-btn'); if (v) { v.innerText = 'Másik feladatot küldök'; v.style.borderColor = ''; v.style.color = ''; } }
     try{ const _s=loadStats(); _s.sent=(_s.sent||0)+1; saveStats(_s); }catch(e){}
     const task = pickTask(getPool());
     if (!task) return;
@@ -2393,7 +2396,7 @@ function sendTaskToBefogado() {
     if (navigator.vibrate) navigator.vibrate([50,50,100]);
 }
 function joinAsBefogado() {
-    activeProgram = null;
+    activeProgram = null; pairJoinedAt = Date.now() - 2000;
     const code = getPairCode(); if (!code) return;
     pairCode = code; myRole = 'befogado';
     showMainApp();
@@ -2448,9 +2451,32 @@ async function clearSharedTask() {
     if (!pairCode) return;
     localStorage.removeItem('edge_task_'+pairCode);
 }
+let pairJoinedAt = 0, lastVetoSeen = 0;
+async function requestNewTask() {
+    if (!pairCode) return;
+    const veto = document.getElementById('veto-btn');
+    try {
+        await sbRpc('pair_put', { p_code: await licHash('PAIRV-' + pairCode), p_task: { ts: Date.now() } });
+        toastMsg('Jeleztük a párodnak');
+        if (veto) { veto.innerText = 'JELEZTEM, VÁROM AZ ÚJAT'; veto.style.opacity = '0.6'; veto.disabled = true; }
+    } catch (e) { toastMsg('A jelzés nem sikerült. Ellenőrizd az internetet.'); }
+}
+async function checkVeto() {
+    if (myRole !== 'iranyito' || !pairCode) return;
+    try {
+        const res = await sbRpc('pair_get', { p_code: await licHash('PAIRV-' + pairCode) });
+        const ts = res && res.task && res.task.ts;
+        if (!ts || ts <= lastVetoSeen || ts < pairJoinedAt) return;
+        lastVetoSeen = ts;
+        const veto = document.getElementById('veto-btn');
+        if (veto) { veto.innerText = 'A párod újat kér: küldj másikat'; veto.style.borderColor = '#d4af37'; veto.style.color = '#d4af37'; }
+        toastMsg('A párod másik feladatot kér');
+        if (navigator.vibrate) navigator.vibrate([150, 80, 150]);
+    } catch (e) {}
+}
 function startPolling() {
     if (pollTimer) clearInterval(pollTimer);
-    pollTimer = setInterval(checkForNewTask, 3000);
+    pollTimer = setInterval(() => { checkForNewTask(); checkVeto(); }, 3000);
 }
 async function checkForNewTask() {
     if (myRole !== 'befogado' || !pairCode) return;
@@ -2487,15 +2513,11 @@ function showIncomingTask(data) {
         btn.innerText     = 'Következő feladatra várok...';
         btn.style.opacity = '0.4';
         btn.onclick       = null;
-        veto.style.display = 'none';
     };
-    veto.innerText     = 'Újat kérek';
+    veto.innerText     = 'ÚJAT KÉREK';
+    veto.disabled      = false; veto.style.opacity = '1';
     veto.style.display = 'block';
-    veto.onclick       = () => {
-        // Jelez az Irányítónak hogy újat kér
-        localStorage.setItem('edge_veto_' + pairCode, Date.now().toString());
-        setupBefogadoUI(pairCode);
-    };
+    veto.onclick       = requestNewTask;
     if (navigator.vibrate) navigator.vibrate([200,100,200,100,200]);
 }
 
@@ -2950,7 +2972,7 @@ function renderMap(){
 }
 
 /* ── VERZIÓ + AUTOMATIKUS FRISSÍTÉS ── */
-const APP_VERSION='2026-11-28-9';
+const APP_VERSION='2026-11-28-10';
 (function(){
     const e=document.getElementById('set-ver'); if(e) e.textContent='Verzió: '+APP_VERSION;
     if(!navigator.onLine) return;
