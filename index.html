@@ -1056,6 +1056,16 @@ async function activateLicense() {
     const code = inp.value.trim().toUpperCase();
     let ok = false, hash = '';
     try { hash = await licHash(code); ok = code.length > 3 && LIC_HASHES.includes(hash); } catch(e) {}
+    if (ok && code !== 'TEST-0000') {
+        let did = ''; try { did = localStorage.getItem('edge_dev') || ''; } catch(e) {}
+        if (!did) { did = Array.from(crypto.getRandomValues(new Uint8Array(16))).map(b => b.toString(16).padStart(2,'0')).join(''); try { localStorage.setItem('edge_dev', did); } catch(e) {} }
+        let r = 'net';
+        try { r = await sbRpc('lic_register', { p_hash: hash, p_device: did }); } catch(e) { r = 'net'; }
+        if (r !== 'ok') {
+            ok = false;
+            toastMsg(r === 'limit' ? 'Ez a kód már a maximum 2 eszközön be van jelentkezve.' : (r === 'net' ? 'Az aktiváláshoz internetkapcsolat kell. Próbáld újra.' : 'Érvénytelen kód.'));
+        }
+    }
     if (ok) {
         try { localStorage.setItem('edge_license', JSON.stringify({ hash, activatedAt: new Date().toISOString() })); } catch(e) {}
         hideAllScreens();
@@ -2979,7 +2989,7 @@ function renderMap(){
 }
 
 /* ── VERZIÓ + AUTOMATIKUS FRISSÍTÉS ── */
-const APP_VERSION='2026-11-28-12';
+const APP_VERSION='2026-11-28-14';
 (function(){
     const e=document.getElementById('set-ver'); if(e) e.textContent='Verzió: '+APP_VERSION;
     if(!navigator.onLine) return;
@@ -3001,6 +3011,9 @@ const APP_VERSION='2026-11-28-12';
       });
       caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
     }
-  </script>
+  
+// Ajándékkártya QR: ?k=KÓD előtölti az aktiváló mezőt (majd eltávolítja a címsorból)
+try{ const _k=new URLSearchParams(location.search).get('k'); if(_k){ const _i=document.getElementById('license-input'); if(_i) _i.value=_k.toUpperCase().slice(0,9); history.replaceState(null,'',location.pathname); } }catch(e){}
+</script>
 </body>
 </html>
