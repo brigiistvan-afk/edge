@@ -133,6 +133,8 @@ header { display:flex; justify-content:space-between; align-items:center; paddin
 .pair-sub { font-size:0.7rem; letter-spacing:2px; color:#555; text-transform:uppercase; text-align:center; }
 .pair-input { background:#0f0f0f; border:1px solid rgba(212,175,55,0.3); color:var(--gold); font-family:'Cormorant Garamond',serif; font-size:2.5rem; letter-spacing:8px; text-align:center; padding:18px; border-radius:12px; width:100%; outline:none; }
 body.typing #tabbar{display:none!important}
+body:has(#tabbar.show) #main-app{box-sizing:border-box;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+body:has(#tabbar.show) #main-app .controls{padding-bottom:12px}
 input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;touch-action:manipulation}
 .pair-input{font-size:max(2.5rem,16px)}
 .pair-input::placeholder { color:#333; }
@@ -2977,7 +2979,7 @@ function renderMap(){
 }
 
 /* ── VERZIÓ + AUTOMATIKUS FRISSÍTÉS ── */
-const APP_VERSION='2026-11-28-11';
+const APP_VERSION='2026-11-28-12';
 (function(){
     const e=document.getElementById('set-ver'); if(e) e.textContent='Verzió: '+APP_VERSION;
     if(!navigator.onLine) return;
