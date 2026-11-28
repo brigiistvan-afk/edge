@@ -2,11 +2,12 @@
 <html lang="hu">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Planner</title>
     <link rel="manifest" href="manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0a0a0a">
     <meta name="apple-mobile-web-app-title" content="Planner">
     <link rel="apple-touch-icon" href="icon-192.png">
     <style>
@@ -217,6 +218,369 @@ header { display:flex; justify-content:space-between; align-items:center; paddin
 .onboard-dot   { width:6px; height:6px; border-radius:50%; background:#333; transition:background 0.3s; }
 .onboard-dot.active { background:var(--gold); }
 
+
+/* ── SWIPE ANIMÁCIÓ ── */
+#task-card {
+    touch-action: pan-y;
+}
+#task-card.swipe-left  { animation: swipeLeft  0.3s ease forwards; }
+#task-card.swipe-right { animation: swipeRight 0.3s ease forwards; }
+
+@keyframes swipeLeft {
+    to { opacity:0; transform:translateX(-60px); }
+}
+@keyframes swipeRight {
+    to { opacity:0; transform:translateX(60px); }
+}
+
+/* Swipe hint */
+.swipe-hint {
+    text-align: center;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: #333;
+    text-transform: uppercase;
+    padding: 6px 0 0;
+}
+
+/* ── HAMBURGER MENÜ ── */
+#hamburger-btn {
+    background: none;
+    border: none;
+    color: #666;
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    line-height: 1;
+}
+
+#side-menu {
+    position: fixed;
+    top: 0; right: 0;
+    width: 75%;
+    max-width: 280px;
+    height: 100vh;
+    background: #0d0d0d;
+    border-left: 1px solid #1a1a1a;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    padding: 50px 0 30px;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+}
+
+#side-menu.open {
+    transform: translateX(0);
+}
+
+#menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 199;
+    display: none;
+}
+
+#menu-overlay.open { display: block; }
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 24px;
+    cursor: pointer;
+    transition: background 0.15s;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    color: var(--text);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.menu-item:active { background: #151515; }
+.menu-item-icon   { font-size: 1.2rem; width: 24px; text-align: center; }
+.menu-item-label  { color: #aaa; }
+.menu-item.danger .menu-item-label { color: #c04040; }
+
+.menu-divider {
+    height: 1px;
+    background: #1a1a1a;
+    margin: 8px 0;
+}
+
+.menu-version {
+    margin-top: auto;
+    padding: 16px 24px;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: #333;
+    text-transform: uppercase;
+}
+
+/* Aktív hangulat a menüben */
+.menu-mood-badge {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    color: var(--gold);
+    padding: 4px 10px;
+    border: 1px solid rgba(212,175,55,0.2);
+    border-radius: 20px;
+    margin: 0 24px 16px;
+}
+
+
+/* ── STOP OVERLAY ── */
+#stop-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5,5,5,0.97);
+    z-index: 300;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    gap: 16px;
+    backdrop-filter: blur(8px);
+}
+
+.stop-title {
+    font-family: 'Cormorant Garamond', serif;
+    color: #c04040;
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+.stop-sub {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: #555;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.stop-btn-continue {
+    background: linear-gradient(135deg, #c9a227, #d4af37);
+    border: none;
+    color: #000;
+    padding: 17px;
+    border-radius: 12px;
+    width: 100%;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.stop-btn-exit {
+    background: transparent;
+    border: 1px solid #3a1010;
+    color: #c04040;
+    padding: 14px;
+    border-radius: 12px;
+    width: 100%;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.stop-btn-restart {
+    background: transparent;
+    border: 1px solid #222;
+    color: #555;
+    padding: 12px;
+    border-radius: 12px;
+    width: 100%;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+
+/* ── HÁTTÉRKÉPEK (számológép marad sima) ── */
+#license-screen,#mood-screen,#tavoli-screen,#series-screen,#main-app,#pair-screen,#favorites-screen,#onboard-screen{background-color:#0a0a0a;background-size:cover;background-position:center;background-repeat:no-repeat;}
+#license-screen{background-image:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.7)),url(img/bg-license.webp);}
+#onboard-screen{background-image:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.75)),url(img/bg-onboard.webp);}
+#mood-screen,#tavoli-screen,#series-screen{background-image:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.72)),url(img/bg-jatekos.webp);}
+#pair-screen,#favorites-screen{background-image:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.78)),url(img/bg-main.webp);}
+#main-app{background-image:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.8)),url(img/bg-main.webp);}
+#main-app.bg-jatekos{background-image:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.82)),url(img/bg-jatekos.webp);}
+#main-app.bg-intim{background-image:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.82)),url(img/bg-intim.webp);}
+#main-app.bg-vad{background-image:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.82)),url(img/bg-vad.webp);}
+#main-app.bg-mely{background-image:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.78)),url(img/bg-mely.webp);}
+#main-app.bg-lassu{background-image:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.82)),url(img/bg-lassu.webp);}
+#task-card{background:rgba(8,5,5,.72)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);}
+#mood-screen{overflow-y:auto;justify-content:flex-start!important;}
+.mood-hero{flex:0 0 auto;height:26vh;min-height:140px;margin:-28px -25px 6px;background:linear-gradient(transparent 55%,#0a0a0a),url(img/hero-par.webp) center 30%/cover no-repeat;}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#main-app,#mood-screen,#pair-screen,#license-screen,#onboard-screen,#tavoli-screen,#series-screen,#favorites-screen,#ghost-app{padding-top:max(env(safe-area-inset-top),0px);padding-bottom:max(env(safe-area-inset-bottom),0px);}
+.controls{padding-bottom:calc(28px + env(safe-area-inset-bottom))!important;}
+
+.controls{background:linear-gradient(transparent,rgba(0,0,0,.75) 35%)!important;}
+header{background:linear-gradient(rgba(0,0,0,.7),transparent);}
+.tavoli-big-btn .ic{width:1.3em;height:1.3em;vertical-align:-.25em}
+.ic{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.14em;flex:none}
+.mood-opt .emoji .ic{width:2.1rem;height:2.1rem;color:var(--gold);margin:0 auto}
+.tav-card-icon .ic{width:1.6rem;height:1.6rem;color:var(--gold)}
+.menu-item-icon .ic{width:1.3rem;height:1.3rem;color:var(--gold)}
+.onboard-emoji{color:var(--gold);display:flex;justify-content:center;gap:14px}
+.onboard-emoji .ic{width:3rem;height:3rem;stroke-width:1.2}
+.feedback-btn{color:#9a8a55}.feedback-btn .ic{width:1.5rem;height:1.5rem}.feedback-btn.selected{color:var(--gold)}
+.ser-card-name .ic,.fav-title .ic,.tav-title .ic,.tavoli-big-btn .ic{color:var(--gold);margin-right:4px}
+#active-mood-label .ic,#mood-badge .ic{color:var(--gold)}
+
+/* ── FÜLSOR + BEÁLLÍTÁSOK ── */
+html.fs-1{font-size:112.5%}html.fs-2{font-size:125%}
+#tabbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;background:rgba(10,8,8,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(212,175,55,.22);padding:6px 4px calc(6px + env(safe-area-inset-bottom));}
+#tabbar.show{display:block}
+#tabbar .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+#tabbar button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;color:#7d7461;font-family:'Jost',sans-serif;font-size:.7rem;letter-spacing:.5px;cursor:pointer;min-height:48px}
+#tabbar button .ic{width:1.6rem;height:1.6rem}
+#tabbar button.on{color:var(--gold)}
+body.has-tabs #main-app,body.has-tabs #mood-screen,body.has-tabs #tavoli-screen,body.has-tabs #series-screen,body.has-tabs #pair-screen,body.has-tabs #favorites-screen,body.has-tabs #progress-screen,body.has-tabs #programs-screen,body.has-tabs #tips-screen,body.has-tabs #cards-screen,body.has-tabs #map-screen{padding-bottom:calc(68px + env(safe-area-inset-bottom));}
+body.has-tabs .controls{padding-bottom:12px!important}
+#set-overlay{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:none}
+#set-overlay.open{display:block}
+#set-sheet{position:fixed;left:0;right:0;bottom:0;z-index:71;max-width:640px;margin:0 auto;background:linear-gradient(180deg,#1a1410,#0d0a09);border:1px solid rgba(212,175,55,.25);border-bottom:0;border-radius:24px 24px 0 0;padding:20px 22px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .28s ease;}
+#set-sheet.open{transform:none}
+#set-sheet h3{font-family:'Cormorant Garamond',serif;font-weight:400;color:var(--gold);font-size:1.5rem;letter-spacing:2px;margin:0 0 14px}
+.set-label{font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:#8b836f;margin:14px 0 8px}
+.fs-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fs-row button{background:rgba(255,255,255,.04);border:1px solid #2a2418;color:#cfc8b6;border-radius:14px;padding:12px 0;font-family:'Cormorant Garamond',serif;cursor:pointer}
+.fs-row button.on{border-color:var(--gold);color:var(--gold);background:rgba(212,175,55,.1)}
+.set-link{width:100%;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border:1px solid #2a2418;color:#e6dfcc;border-radius:14px;padding:14px;margin-top:10px;font-family:'Jost',sans-serif;font-size:1rem;cursor:pointer;text-align:left}
+.set-link .ic{width:1.4rem;height:1.4rem;color:var(--gold)}
+.set-close{width:100%;margin-top:16px;background:none;border:1px solid #2a2418;color:#8b836f;border-radius:14px;padding:12px;font-family:'Jost',sans-serif;letter-spacing:3px;font-size:.8rem;cursor:pointer}
+
+#consent{position:fixed;inset:0;z-index:400;display:none;background:#0a0a0a;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#consent.show{display:block}
+#consent .in{max-width:520px;margin:0 auto;padding:calc(34px + env(safe-area-inset-top)) 24px calc(30px + env(safe-area-inset-bottom))}
+#consent h2{font-family:'Cormorant Garamond',serif;font-weight:400;color:var(--gold);letter-spacing:3px;font-size:1.9rem;text-align:center;margin:0 0 6px}
+#consent .sub{text-align:center;color:#8b836f;font-size:.8rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:22px}
+#consent .pt{display:flex;gap:12px;margin:0 0 16px;color:#cfc8b6;font-size:1rem;line-height:1.55}
+#consent .pt .ic{width:1.5rem;height:1.5rem;color:var(--gold);margin-top:2px}
+#consent .chk{display:flex;gap:12px;align-items:flex-start;margin:22px 0 16px;color:#e6dfcc;cursor:pointer}
+#consent .chk input{width:26px;height:26px;accent-color:#d4af37;flex:none;margin-top:2px}
+#consent .pt div b{color:#f1e7c6;font-weight:500}
+#consent .go{width:100%;padding:17px;border:0;border-radius:12px;background:linear-gradient(135deg,#c9a227,#d4af37);color:#000;font-family:'Jost',sans-serif;letter-spacing:4px;font-size:.85rem;cursor:pointer}
+#consent .go:disabled{opacity:.35}
+
+.time-badge{display:inline-flex!important;align-items:center;gap:8px;padding:11px 20px!important;font-size:.85rem!important;color:var(--gold)!important;border-color:rgba(212,175,55,.45)!important;background:rgba(212,175,55,.08);border-radius:999px!important}
+.time-badge.hidden{display:none!important}
+.time-badge .ic{width:1.2rem;height:1.2rem}
+.snd-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.04);border:1px solid #2a2418;border-radius:14px;padding:14px;margin-top:10px;color:#e6dfcc;font-size:1rem}
+.snd-row button{width:58px;height:32px;border-radius:999px;border:1px solid #3a321f;background:#1a1610;position:relative;cursor:pointer;padding:0}
+.snd-row button::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#6b634e;transition:all .2s}
+.snd-row button.on{background:rgba(212,175,55,.25);border-color:var(--gold)}
+.snd-row button.on::after{left:29px;background:var(--gold)}
+
+@keyframes scrFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#mood-screen:not(.hidden),#tavoli-screen:not(.hidden),#series-screen:not(.hidden),#main-app:not(.hidden),#pair-screen:not(.hidden),#favorites-screen:not(.hidden){animation:scrFade .32s ease both}
+#tour{position:fixed;inset:0;z-index:350;display:none;background:rgba(0,0,0,.82);align-items:center;justify-content:center;padding:24px}
+#tour.show{display:flex}
+#tour .box{width:100%;max-width:420px;background:linear-gradient(160deg,#1c1610,#0e0b09);border:1px solid rgba(212,175,55,.3);border-radius:22px;padding:28px 24px 22px;text-align:center}
+#tour .ti{color:var(--gold);display:flex;justify-content:center;margin-bottom:14px}
+#tour .ti .ic{width:3rem;height:3rem;stroke-width:1.2}
+#tour h3{font-family:'Cormorant Garamond',serif;font-weight:400;color:var(--gold);font-size:1.6rem;letter-spacing:2px;margin:0 0 10px}
+#tour p{color:#cfc8b6;font-size:1rem;line-height:1.6;margin:0 0 18px;min-height:4.8em}
+#tour .dots{display:flex;justify-content:center;gap:8px;margin-bottom:18px}
+#tour .dots i{width:8px;height:8px;border-radius:50%;background:#3a321f}
+#tour .dots i.on{background:var(--gold)}
+#tour .row{display:flex;gap:10px}
+#tour .row button{flex:1;padding:14px;border-radius:12px;font-family:'Jost',sans-serif;letter-spacing:3px;font-size:.8rem;cursor:pointer}
+#tour .skip{background:none;border:1px solid #2a2418;color:#8b836f}
+#tour .nx{background:linear-gradient(135deg,#c9a227,#d4af37);border:0;color:#000}
+.back-btn{background:rgba(255,255,255,.05);border:1px solid rgba(212,175,55,.4);color:var(--gold);padding:11px 20px;min-height:44px;border-radius:999px;font-family:'Jost',sans-serif;font-size:.85rem;letter-spacing:2px;cursor:pointer;white-space:nowrap;flex:none}
+.back-btn::before{content:'';display:inline-block;width:.55em;height:.55em;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-right:9px;vertical-align:.05em}
+
+#progress-screen,#programs-screen,#tips-screen,#cards-screen,#map-screen{height:100vh;display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#progress-screen,#programs-screen,#tips-screen,#cards-screen,#map-screen{background-color:#0a0a0a;background-size:cover;background-position:center;background-image:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.8)),url(img/bg-main.webp)}
+#progress-screen:not(.hidden),#programs-screen:not(.hidden),#tips-screen:not(.hidden),#cards-screen:not(.hidden),#map-screen:not(.hidden){animation:scrFade .32s ease both}
+body.has-tabs #progress-screen{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.pg-wrap{padding:0 20px 20px}
+.pg-card{background:rgba(12,9,8,.78);border:1px solid rgba(212,175,55,.22);border-radius:20px;padding:18px;margin-bottom:14px;backdrop-filter:blur(3px)}
+.pg-lvl{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:1.9rem;letter-spacing:2px;text-align:center;margin:0 0 4px}
+.pg-sub{text-align:center;color:#9a927c;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+.pg-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.pg-bar i{display:block;height:100%;background:linear-gradient(90deg,#a8843a,#f3d58c);border-radius:99px;transition:width .5s}
+.pg-next{text-align:center;color:#8b836f;font-size:.8rem;margin-top:8px}
+.pg-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.pg-tile{background:rgba(12,9,8,.78);border:1px solid rgba(212,175,55,.18);border-radius:16px;padding:14px 6px;text-align:center}
+.pg-tile b{display:block;font-family:'Cormorant Garamond',serif;font-size:2.1rem;color:var(--gold);line-height:1}
+.pg-tile span{display:block;margin-top:6px;font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;color:#8b836f}
+.pg-h{font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:#8b836f;margin:18px 2px 10px}
+.pg-daily h4{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:1.45rem;margin:0 0 6px;font-weight:400;letter-spacing:1px}
+.pg-daily p{color:#cfc8b6;font-size:.95rem;line-height:1.55;margin:0 0 14px}
+.pg-daily button{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(135deg,#c9a227,#d4af37);color:#000;font-family:'Jost',sans-serif;letter-spacing:3px;font-size:.8rem;cursor:pointer}
+.pg-badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pg-badge{background:rgba(12,9,8,.78);border:1px solid rgba(212,175,55,.35);border-radius:16px;padding:14px 6px;text-align:center;color:var(--gold)}
+.pg-badge .ic{width:1.9rem;height:1.9rem}
+.pg-badge div{font-size:.78rem;color:#e6dfcc;margin-top:6px;line-height:1.25}
+.pg-badge.lock{opacity:.38;border-color:#2a2418;color:#6b634e;filter:grayscale(1)}
+.pg-badge.lock div{color:#8b836f}
+
+.pg-sec{width:100%;padding:12px;border-radius:12px;background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.4);color:var(--gold);font-family:'Jost',sans-serif;letter-spacing:2px;font-size:.8rem;cursor:pointer}
+.pg-add{flex:none;padding:0 16px;border-radius:12px;background:linear-gradient(135deg,#c9a227,#d4af37);border:0;color:#000;font-family:'Jost',sans-serif;font-size:.85rem;cursor:pointer}
+.pg-reco{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px}
+.pg-reco b{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:1.3rem;color:var(--gold)}
+.pg-reco span{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:#8b836f}
+.pg-wish{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid #1f1a12;color:#e6dfcc;line-height:1.4}
+.pg-wish>div{flex:1;cursor:pointer}
+.pg-wish.done>div{text-decoration:line-through;color:#6b634e}
+.pg-wchk{flex:none;width:26px;height:26px;border:1.5px solid var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--gold);cursor:pointer}
+.pg-wish button{background:none;border:0;color:#6b634e;font-size:1.1rem;padding:8px;cursor:pointer}
+.pg-prog{cursor:pointer}.pp-t{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:1.45rem;letter-spacing:1px}
+.pp-b{color:#cfc8b6;font-size:.95rem;line-height:1.5;margin:4px 0 8px}.pp-m{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:#8b836f}
+.tip-note{background:rgba(212,175,55,.07);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:12px 14px;color:#b9b1a0;font-size:.85rem;line-height:1.5;margin-bottom:14px}
+.tip-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.tip-tabs button{padding:12px 4px;border-radius:999px;border:1px solid #2a2418;background:rgba(12,9,8,.78);color:#a69e8a;font-family:'Jost',sans-serif;font-size:.9rem;cursor:pointer}
+.tip-tabs button.on{border-color:var(--gold);color:var(--gold);background:rgba(212,175,55,.12)}
+.tip-lead{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:1.4rem;margin:2px 2px 12px;line-height:1.25}
+.tip-t{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:1.4rem;margin-bottom:6px}
+.tip p{margin:0 0 10px;color:#ddd5c2;line-height:1.6;font-size:1rem}
+.tip-g{background:rgba(255,255,255,.04);border-radius:12px;padding:10px 12px;color:#e6dfcc;font-size:.95rem;line-height:1.5;margin-bottom:10px}
+.tip-g b{display:block;color:#8b836f;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;font-weight:400;margin-bottom:3px}
+.tip-s{font-size:.8rem;color:#8b836f;line-height:1.5}
+.tip-b{display:inline-block;margin-right:8px;padding:2px 9px;border-radius:999px;font-size:.68rem;letter-spacing:1px;text-transform:uppercase;border:1px solid}
+.tip-k{color:#9fd8a9;border-color:#3c5d42}.tip-m{color:#d4af37;border-color:#5a4a1c}.tip-t.tip-t2{}
+.tip-b.tip-t{color:#b6a9d8;border-color:#463c63}
+.tip-src a{display:block;color:#cfc8b6;font-size:.88rem;line-height:1.45;padding:8px 0;border-top:1px solid #1f1a12;text-decoration:underline;text-decoration-color:#5a4a1c}
+.tip-src a:first-child{border-top:0}
+.cd-cats{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px}
+.cd-cats button{flex:none;padding:10px 16px;border-radius:999px;border:1px solid #2a2418;background:rgba(12,9,8,.78);color:#a69e8a;font-family:'Jost',sans-serif;font-size:.9rem;cursor:pointer}
+.cd-cats button.on{border-color:var(--gold);color:var(--gold);background:rgba(212,175,55,.12)}
+.cd-card{min-height:300px;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:28px 22px;border-radius:22px;border:1px solid rgba(212,175,55,.35);background:linear-gradient(160deg,rgba(30,22,14,.88),rgba(12,9,8,.92));margin-bottom:16px}
+.cd-card.flip{animation:cdFlip .45s ease both}
+@keyframes cdFlip{from{opacity:0;transform:rotateY(70deg) scale(.96)}to{opacity:1;transform:none}}
+.cd-cat{font-size:.72rem;letter-spacing:4px;text-transform:uppercase;color:#8b836f;margin-bottom:16px}
+.cd-q{font-family:'Cormorant Garamond',serif;color:#f1e7c6;font-size:1.75rem;line-height:1.35}
+.cd-q.cd-empty{font-size:1.3rem;color:#9a927c}
+.cd-go{width:100%;padding:17px;border:0;border-radius:12px;background:linear-gradient(135deg,#c9a227,#d4af37);color:#000;font-family:'Jost',sans-serif;letter-spacing:4px;font-size:.85rem;cursor:pointer;margin-bottom:12px}
+.cd-cnt{text-align:center;color:#8b836f;font-size:.8rem;letter-spacing:1px}
+.mp-who{text-align:center;color:#8b836f;font-size:.8rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px}
+.mp-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mp-btns button{padding:18px 0;border-radius:14px;border:1px solid;font-family:'Jost',sans-serif;font-size:1.05rem;cursor:pointer;background:rgba(12,9,8,.78)}
+.mp-btns .y{color:#9fd8a9;border-color:#3c5d42}.mp-btns .m{color:#d4af37;border-color:#5a4a1c}.mp-btns .n{color:#b88a8a;border-color:#5a3a3a}
+.mp-h{font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:#8b836f;margin-bottom:8px}
+.mp-item{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid #1f1a12;color:#e6dfcc;line-height:1.35}
+.mp-item span{flex:1}
+.mp-item button{flex:none;background:none;border:1px solid rgba(212,175,55,.4);color:var(--gold);border-radius:999px;padding:7px 11px;font-family:'Jost',sans-serif;font-size:.75rem;cursor:pointer}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tool-grid .tavoli-big-btn{padding:14px 6px;font-size:.78rem;letter-spacing:1.5px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.tool-grid .tavoli-big-btn .ic{width:1.6rem;height:1.6rem;margin:0}
     </style>
 </head>
 <body>
@@ -238,11 +602,11 @@ header { display:flex; justify-content:space-between; align-items:center; paddin
 <!-- ░░ KEDVENCEK ░░ -->
 <div id="favorites-screen" class="hidden">
     <div class="fav-header">
-        <span class="fav-title">🔥 Kedvencek</span>
-        <button class="mode-btn dim" style="padding:8px 14px;font-size:0.6rem;width:auto;border-radius:20px" onclick="showMainApp()">← Vissza</button>
+        <span class="fav-title"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg> Kedvencek</span>
+        <button class="back-btn" onclick="showMainApp()">Vissza</button>
     </div>
     <div class="fav-list" id="fav-list">
-        <div class="fav-empty">Még nincsenek kedvencek.<br>Nyomj 🔥-t egy feladatnál.</div>
+        <div class="fav-empty">Még nincsenek kedvencek.<br>Nyomj <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg>-t egy feladatnál.</div>
     </div>
 </div>
 
@@ -256,20 +620,20 @@ header { display:flex; justify-content:space-between; align-items:center; paddin
     </div>
     <br>
     <div class="onboard-step active" id="step-0">
-        <div class="onboard-emoji">🎴</div>
-        <div class="onboard-title">Üdv az Edge appban</div>
+        <div class="onboard-emoji"><span style="font-family:'Cormorant Garamond',serif;font-size:4.2rem;line-height:1;font-weight:400;border:1px solid rgba(212,175,55,.5);border-radius:50%;width:92px;height:92px;display:flex;align-items:center;justify-content:center">E</span></div>
+        <div class="onboard-title">Üdv a Plannerben</div>
         <div class="onboard-text">Egy páros játék, ami a közelséget és az izgalmat tartja életben — együtt és távolból egyaránt.</div>
         <button class="onboard-next" onclick="nextOnboard()">TOVÁBB</button>
         <button class="onboard-skip" onclick="skipOnboard()">Kihagyom</button>
     </div>
     <div class="onboard-step" id="step-1">
-        <div class="onboard-emoji">😈 🌹</div>
+        <div class="onboard-emoji"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c2 2 5 2 7 0M8 9.5l2 1M16 9.5l-2 1"/></svg> <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></div>
         <div class="onboard-title">Irányító és Befogadó</div>
         <div class="onboard-text">Az egyik fél az <b style="color:var(--gold)">Irányító</b> — ő adja a feladatokat és vezeti a játékot.<br><br>A másik fél a <b style="color:#aaa">Befogadó</b> — ő teljesíti és megadja magát az élménynek.<br><br>A szerepek bármikor cserélhetők.</div>
         <button class="onboard-next" onclick="nextOnboard()">TOVÁBB</button>
     </div>
     <div class="onboard-step" id="step-2">
-        <div class="onboard-emoji">✨ ⚡ 🌊</div>
+        <div class="onboard-emoji"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 1.8L21.5 18.5l-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></svg> <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg> <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/></svg></div>
         <div class="onboard-title">Válassz hangulatot</div>
         <div class="onboard-text">Minden este más hangulatban vagytok. Az app ennek megfelelően szűri a feladatokat.<br><br><b style="color:var(--gold)">Lassú</b> — érzéki, romantikus<br><b style="color:var(--gold)">Intim</b> — mély, közel<br><b style="color:var(--gold)">Vad</b> — intenzív, nyers<br><b style="color:var(--gold)">Mély</b> — érzelmi<br><b style="color:var(--gold)">Játékos</b> — könnyed, humoros</div>
         <button class="onboard-next" onclick="nextOnboard()">TOVÁBB</button>
@@ -291,23 +655,27 @@ header { display:flex; justify-content:space-between; align-items:center; paddin
         onkeydown="if(event.key==='Enter')activateLicense()">
     <button class="lic-btn" onclick="activateLicense()">AKTIVÁLÁS</button>
     <div class="lic-note">Kód szükséges a használathoz</div>
-    <button onclick="forceRefresh()" style="background:none;border:none;color:#333;font-size:0.6rem;letter-spacing:2px;font-family:'Jost',sans-serif;cursor:pointer;margin-top:8px;text-transform:uppercase;padding:8px">
-        ↻ Frissítés / Cache törlés
-    </button>
 </div>
 
 <!-- ░░ HANGULAT ░░ -->
 <div id="mood-screen" class="hidden">
+    <div class="mood-hero"></div>
     <div class="mood-title">Ma este...</div>
     <div class="mood-sub">Milyen hangulatban vagytok?</div>
     <div class="mood-grid">
-        <div class="mood-opt" onclick="selectMood('jatekos')" id="mood-jatekos"><span class="emoji">😈</span><span class="mlabel">Játékos</span></div>
-        <div class="mood-opt" onclick="selectMood('intim')"   id="mood-intim">  <span class="emoji">🌹</span><span class="mlabel">Intim</span></div>
-        <div class="mood-opt" onclick="selectMood('vad')"     id="mood-vad">    <span class="emoji">⚡</span><span class="mlabel">Vad</span></div>
-        <div class="mood-opt" onclick="selectMood('mely')"    id="mood-mely">   <span class="emoji">🌊</span><span class="mlabel">Mély</span></div>
-        <div class="mood-opt" onclick="selectMood('lassu')"   id="mood-lassu">  <span class="emoji">✨</span><span class="mlabel">Lassú</span></div>
+        <div class="mood-opt" onclick="selectMood('jatekos')" id="mood-jatekos"><span class="emoji"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c2 2 5 2 7 0M8 9.5l2 1M16 9.5l-2 1"/></svg></span><span class="mlabel">Játékos</span></div>
+        <div class="mood-opt" onclick="selectMood('intim')"   id="mood-intim">  <span class="emoji"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><span class="mlabel">Intim</span></div>
+        <div class="mood-opt" onclick="selectMood('vad')"     id="mood-vad">    <span class="emoji"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span class="mlabel">Vad</span></div>
+        <div class="mood-opt" onclick="selectMood('mely')"    id="mood-mely">   <span class="emoji"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/></svg></span><span class="mlabel">Mély</span></div>
+        <div class="mood-opt" onclick="selectMood('lassu')"   id="mood-lassu">  <span class="emoji"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 1.8L21.5 18.5l-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><span class="mlabel">Lassú</span></div>
     </div>
-    <button class="tavoli-big-btn" onclick="showTavoliScreen()">📱 Most távol vagyunk egymástól</button>
+    <div class="tool-grid">
+        <button class="tavoli-big-btn" onclick="showPrograms()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Különleges estek</button>
+        <button class="tavoli-big-btn" onclick="showTips()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Tanácsok</button>
+        <button class="tavoli-big-btn" onclick="showCards()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="11" height="15" rx="2" transform="rotate(-8 9 12)"/><rect x="9" y="4" width="11" height="15" rx="2" transform="rotate(8 14 11)"/></svg>Beszélgetőkártyák</button>
+        <button class="tavoli-big-btn" onclick="showMap()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>Vágytérkép</button>
+    </div>
+    <button class="tavoli-big-btn" onclick="showTavoliScreen()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg> Most távol vagyunk egymástól</button>
     <button class="mood-start" id="mood-start-btn" onclick="startWithMood()">KEZDJÜK</button>
     <button class="mood-skip" onclick="skipMood()">Kihagyom</button>
 </div>
@@ -315,15 +683,15 @@ header { display:flex; justify-content:space-between; align-items:center; paddin
 <!-- ░░ TÁVOLI ░░ -->
 <div id="tavoli-screen" class="hidden">
     <div class="tav-header">
-        <span class="tav-title">📱 Távolból</span>
-        <button class="mode-btn dim" style="padding:8px 14px;font-size:0.6rem;width:auto;border-radius:20px" onclick="showMoodScreen()">← Vissza</button>
+        <span class="tav-title"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg> Távolból</span>
+        <button class="back-btn" onclick="showMoodScreen()">Vissza</button>
     </div>
     <div class="tav-list">
-        <div class="tav-card" onclick="startTavoli('napkozbeni')"><span class="tav-card-icon">☀️</span><div class="tav-card-name">Napközbeni izgalom</div><div class="tav-card-desc">Apró feladatok és üzenetek a nap folyamán.</div></div>
-        <div class="tav-card" onclick="startTavoli('fantazia')">  <span class="tav-card-icon">💭</span><div class="tav-card-name">Erotikus fantázia</div><div class="tav-card-desc">Szöveges és hangüzenet feladatok. Írd le amit gondolsz.</div></div>
-        <div class="tav-card" onclick="startTavoli('este')">      <span class="tav-card-icon">🌙</span><div class="tav-card-name">Esti rituálé</div><div class="tav-card-desc">Lefekvés előtti feladatok. Közel hoz ha messze vagy.</div></div>
-        <div class="tav-card" onclick="startTavoli('mely')">      <span class="tav-card-icon">🌊</span><div class="tav-card-name">Mély kommunikáció</div><div class="tav-card-desc">Kérdések és vallomások. Érzelmi közelség távolból.</div></div>
-        <div class="tav-card" onclick="startTavoli('vegyes')">    <span class="tav-card-icon">🎲</span><div class="tav-card-name">Vegyes csomag</div><div class="tav-card-desc">Minden típusból. Az app választ.</div></div>
+        <div class="tav-card" onclick="startTavoli('napkozbeni')"><span class="tav-card-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg></span><div class="tav-card-name">Napközbeni izgalom</div><div class="tav-card-desc">Apró feladatok és üzenetek a nap folyamán. Páros módban elküldheted.</div></div>
+        <div class="tav-card" onclick="startTavoli('fantazia')">  <span class="tav-card-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16a4 4 0 0 1-.5-7.9 5.5 5.5 0 0 1 10.6-1A4.5 4.5 0 0 1 17 16z"/><circle cx="7" cy="19" r="1"/><circle cx="4" cy="21.3" r=".6"/></svg></span><div class="tav-card-name">Erotikus fantázia</div><div class="tav-card-desc">Szöveges és hangüzenet feladatok. Írd le amit gondolsz.</div></div>
+        <div class="tav-card" onclick="startTavoli('este')">      <span class="tav-card-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span><div class="tav-card-name">Esti rituálé</div><div class="tav-card-desc">Lefekvés előtti feladatok. Közel hoz ha messze vagy.</div></div>
+        <div class="tav-card" onclick="startTavoli('mely')">      <span class="tav-card-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/></svg></span><div class="tav-card-name">Mély kommunikáció</div><div class="tav-card-desc">Kérdések és vallomások. Érzelmi közelség távolból.</div></div>
+        <div class="tav-card" onclick="startTavoli('vegyes')">    <span class="tav-card-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r=".8"/><circle cx="15" cy="15" r=".8"/><circle cx="12" cy="12" r=".8"/></svg></span><div class="tav-card-name">Vegyes csomag</div><div class="tav-card-desc">Minden típusból. Az app választ.</div></div>
     </div>
 </div>
 
@@ -331,24 +699,23 @@ header { display:flex; justify-content:space-between; align-items:center; paddin
 <div id="series-screen" class="hidden">
     <div class="ser-header">
         <span class="ser-title">Hangulat sorozat</span>
-        <button class="mode-btn dim" style="padding:8px 14px;font-size:0.6rem;width:auto;border-radius:20px" onclick="showMainApp()">← Vissza</button>
+        <button class="back-btn" onclick="showMainApp()">Vissza</button>
     </div>
     <div class="ser-list">
-        <div class="ser-card" onclick="startSeries('lassu')">      <div class="ser-card-name">✨ Lassú Este</div><div class="ser-card-desc">Romantikus és érzéki feladatok, semmi sietség.</div><div class="ser-card-meta">5 feladat · Lágy</div></div>
-        <div class="ser-card" onclick="startSeries('feszultseg')"> <div class="ser-card-name">⚡ Feszültség Este</div><div class="ser-card-desc">Várakozás, pszichológiai játék, kontroll.</div><div class="ser-card-meta">5 feladat · Közepes</div></div>
-        <div class="ser-card" onclick="startSeries('teljes')">     <div class="ser-card-name">🔥 Teljes Este</div><div class="ser-card-desc">Fokozódó intenzitás elejétől a végéig.</div><div class="ser-card-meta">6 feladat · Vegyes</div></div>
-        <div class="ser-card" onclick="startSeries('meglepetes')"> <div class="ser-card-name">🎲 Meglepetés Este</div><div class="ser-card-desc">Az app dönt mindent. Ti csak csináljátok.</div><div class="ser-card-meta">5 feladat · Véletlen</div></div>
+        <div class="ser-card" onclick="startSeries('lassu')">      <div class="ser-card-name"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 1.8L21.5 18.5l-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></svg> Lassú Este</div><div class="ser-card-desc">Romantikus és érzéki feladatok, semmi sietség.</div><div class="ser-card-meta">5 feladat · Lágy</div></div>
+        <div class="ser-card" onclick="startSeries('feszultseg')"> <div class="ser-card-name"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg> Feszültség Este</div><div class="ser-card-desc">Várakozás, pszichológiai játék, kontroll.</div><div class="ser-card-meta">5 feladat · Közepes</div></div>
+        <div class="ser-card" onclick="startSeries('teljes')">     <div class="ser-card-name"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg> Teljes Este</div><div class="ser-card-desc">Fokozódó intenzitás elejétől a végéig.</div><div class="ser-card-meta">6 feladat · Vegyes</div></div>
+        <div class="ser-card" onclick="startSeries('meglepetes')"> <div class="ser-card-name"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r=".8"/><circle cx="15" cy="15" r=".8"/><circle cx="12" cy="12" r=".8"/></svg> Meglepetés Este</div><div class="ser-card-desc">Az app dönt mindent. Ti csak csináljátok.</div><div class="ser-card-meta">5 feladat · Véletlen</div></div>
     </div>
 </div>
 
 <!-- ░░ FŐ APP ░░ -->
 <div id="main-app" class="hidden">
     <header>
-        <div id="status"><div class="status-dot"></div><span id="status-text">CONNECTED</span></div>
-        <div style="display:flex;gap:6px;align-items:center">
-            <button class="mode-btn dim" style="padding:6px 12px;font-size:0.55rem;width:auto;border-radius:20px" onclick="showFavorites()">🔥</button><button class="mode-btn dim" style="padding:6px 12px;font-size:0.55rem;width:auto;border-radius:20px" onclick="showSeriesScreen()">HANGULAT</button>
-            <button class="mode-btn dim" style="padding:6px 12px;font-size:0.55rem;width:auto;border-radius:20px" onclick="showPairScreen()">PÁROS</button>
-            <button class="safe-word" onclick="safeWord()" oncontextmenu="forceRefresh();return false;" title="Tartsd 3mp-ig a cache törléséhez">■ STOP</button>
+        <div id="status"><div class="status-dot"></div><span id="status-text">KÉSZ</span></div>
+        <div style="display:flex;gap:8px;align-items:center">
+            <button class="safe-word" onclick="safeWord()">■ STOP</button>
+            <button id="hamburger-btn" onclick="openMenu()">≡</button>
         </div>
     </header>
 
@@ -359,20 +726,21 @@ header { display:flex; justify-content:space-between; align-items:center; paddin
     </div>
 
     <div id="card-area">
-        <div class="category-badge intro-anim" id="category-label">— EDGE —</div>
+        <div class="category-badge intro-anim" id="category-label">— PLANNER —</div>
         <div id="task-card" class="intro-anim-2">
             <h2 id="task-title">Készen állsz?</h2>
             <p id="task-desc">Válassz hangulatot, majd nyomj a gombra.</p>
             <div class="time-badge hidden" id="time-badge"></div>
             <div class="feedback-row" id="feedback-row">
-                <button class="feedback-btn" onclick="giveFeedback('fire')">🔥</button>
-                <button class="feedback-btn" onclick="giveFeedback('ok')">👍</button>
-                <button class="feedback-btn" onclick="giveFeedback('skip')">❌</button>
+                <button class="feedback-btn" onclick="giveFeedback('fire')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg></button>
+                <button class="feedback-btn" onclick="giveFeedback('ok')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+                <button class="feedback-btn" onclick="giveFeedback('skip')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
             </div>
         </div>
     </div>
 
     <div id="series-progress"></div>
+    <div class="swipe-hint" id="swipe-hint">← húzd a következőhöz →</div>
 
     <div class="controls intro-anim-3">
         <div class="slider-label-row">
@@ -387,6 +755,30 @@ header { display:flex; justify-content:space-between; align-items:center; paddin
 </div>
 
 <!-- ░░ PÁROS MÓD ░░ -->
+
+<div id="progress-screen" class="hidden">
+    <div class="fav-header"><span class="fav-title">Közös utunk</span><button class="back-btn" onclick="showMainApp()">Vissza</button></div>
+    <div class="pg-wrap" id="pg-body"></div>
+</div>
+
+<div id="programs-screen" class="hidden">
+    <div class="fav-header"><span class="fav-title">Különleges estek</span><button class="back-btn" onclick="showMoodScreen()">Vissza</button></div>
+    <div class="pg-wrap" id="prg-body"></div>
+</div>
+
+<div id="tips-screen" class="hidden">
+    <div class="fav-header"><span class="fav-title">Tanácsok</span><button class="back-btn" onclick="showMoodScreen()">Vissza</button></div>
+    <div class="pg-wrap" id="tips-body"></div>
+</div>
+
+<div id="cards-screen" class="hidden">
+    <div class="fav-header"><span class="fav-title">Kártyák</span><button class="back-btn" onclick="showMoodScreen()">Vissza</button></div>
+    <div class="pg-wrap" id="cards-body"></div>
+</div>
+<div id="map-screen" class="hidden">
+    <div class="fav-header"><span class="fav-title">Vágytérkép</span><button class="back-btn" onclick="showMoodScreen()">Vissza</button></div>
+    <div class="pg-wrap" id="map-body"></div>
+</div>
 <div id="pair-screen" class="hidden">
     <div class="pair-title">Kapcsolódás</div>
     <div class="pair-sub">Add meg a közös kódot</div>
@@ -394,6 +786,107 @@ header { display:flex; justify-content:space-between; align-items:center; paddin
     <button class="mode-btn gold" onclick="joinAsIranyito()">Irányítóként csatlakozom</button>
     <button class="mode-btn outline" onclick="joinAsBefogado()">Befogadóként csatlakozom</button>
     <button class="mode-btn dim" onclick="showMainApp()">Egyedül folytatom</button>
+</div>
+
+
+<!-- ░░ MENÜ OVERLAY ░░ -->
+
+
+<div id="consent"><div class="in">
+    <h2>Mielőtt elkezdenétek</h2><div class="sub">Röviden, ami fontos</div>
+    <div class="pt"><span id="cs1"></span><div><b>Csak felnőtteknek (18+).</b> Az app felnőtt párok számára készült.</div></div>
+    <div class="pt"><span id="cs2"></span><div><b>Közös döntés.</b> Minden feladat javaslat. Csak az történjen, amit mindketten szeretnétek. Bármelyik feladatot kihagyhatjátok.</div></div>
+    <div class="pt"><span id="cs3"></span><div><b>Bármikor leállíthatjátok.</b> A STOP gomb mindig elérhető, és a „nem" mindig elég.</div></div>
+    <div class="pt"><span id="cs4"></span><div><b>Biztonság.</b> Nem orvosi vagy terápiás tanács. Ha bármi fájdalmat okoz, hagyjátok abba. Alkohol vagy egyéb szerek hatása alatt ne használjátok.</div></div>
+    <div class="pt"><span id="cs5"></span><div><b>Adatok.</b> Kedvenceid és visszajelzéseid csak ezen a telefonon tárolódnak. Páros módban az éppen elküldött feladat szövege kerül egy közös tárolóba a négyjegyű kódotokkal. Név és más személyes adat nem kerül oda.</div></div>
+    <label class="chk" id="consent-chk"><input type="checkbox" id="consent-cb" onchange="document.getElementById('consent-go').disabled=!this.checked"><span>Elmúltam 18 éves, és elfogadom ezeket.</span></label>
+    <button class="go" id="consent-go" disabled onclick="acceptConsent()">RENDBEN</button>
+</div></div>
+<div id="tour"><div class="box"><div class="ti" id="tour-ic"></div><h3 id="tour-t"></h3><p id="tour-p"></p><div class="dots" id="tour-d"></div><div class="row"><button class="skip" onclick="endTour()">KIHAGYOM</button><button class="nx" id="tour-nx" onclick="nextTour()">TOVÁBB</button></div></div></div>
+<div id="tabbar"><div class="in" id="tabbar-in"></div></div>
+<div id="set-overlay" onclick="closeSettings()"></div>
+<div id="set-sheet" role="dialog" aria-label="Beállítások">
+    <h3>Beállítások</h3>
+    <div class="set-label">Betűméret</div>
+    <div class="fs-row">
+        <button id="fs-0" onclick="setFontSize(0)" style="font-size:1.05rem">Aa</button>
+        <button id="fs-1" onclick="setFontSize(1)" style="font-size:1.4rem">Aa</button>
+        <button id="fs-2" onclick="setFontSize(2)" style="font-size:1.8rem">Aa</button>
+    </div>
+    <div class="set-label">Gyorsmenü</div>
+    <button class="set-link" onclick="closeSettings();showCards()"><span id="si-cd"></span>Beszélgetőkártyák</button>
+    <button class="set-link" onclick="closeSettings();showMap()"><span id="si-mp"></span>Vágytérkép</button>
+    <button class="set-link" onclick="closeSettings();showTips()"><span id="si-tip"></span>Tanácsok</button>
+    <button class="set-link" onclick="closeSettings();showPrograms()"><span id="si-prg"></span>Különleges estek</button>
+    <button class="set-link" onclick="closeSettings();showProgress()"><span id="si-pg"></span>Közös utunk</button>
+    <button class="set-link" onclick="closeSettings();showFavorites()"><span id="si-fav"></span>Kedvencek</button>
+    <button class="set-link" onclick="closeSettings();showSeriesScreen()"><span id="si-ser"></span>Este típusa</button>
+    <div class="set-label">Hang és rezgés</div>
+    <div class="snd-row"><span>Rezgés és csengő</span><button id="snd-btn" onclick="toggleSound()" aria-label="Hang és rezgés"></button></div>
+    <div class="set-label">Adataid</div>
+    <button class="set-link" onclick="exportData()"><span id="si-exp"></span>Mentés fájlba</button>
+    <button class="set-link" onclick="document.getElementById('imp-file').click()"><span id="si-imp"></span>Visszaállítás fájlból</button>
+    <input type="file" id="imp-file" accept="application/json,.json" style="display:none" onchange="importData(this)">
+    <button class="set-link" onclick="closeSettings();showConsent(true)"><span id="si-info"></span>Tudnivalók (18+, biztonság)</button>
+    <div id="set-msg" style="color:#d4af37;font-size:.9rem;min-height:1.2em;margin-top:10px"></div>
+    <button class="set-link" onclick="forceRefresh()"><span id="si-ref"></span>Frissítés (ha hibát látsz)</button>
+    <button class="set-close" onclick="closeSettings()">BEZÁR</button>
+</div>
+<div id="menu-overlay" onclick="closeMenu()"></div>
+
+<!-- ░░ OLDALSÓ MENÜ ░░ -->
+<div id="side-menu">
+    <div id="menu-mood-badge" class="menu-mood-badge" style="display:none"></div>
+
+    <button class="menu-item" onclick="closeMenu();changeMood()">
+        <span class="menu-item-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="10" r="6"/><path d="M6.5 11.5c1.5 1.5 3.5 1.5 5 0M7 8.5h.01M11 8.5h.01M15 7a6 6 0 1 1-3.5 10"/></svg></span>
+        <span class="menu-item-label">Hangulat választás</span>
+    </button>
+
+    <button class="menu-item" onclick="closeMenu();showSeriesScreen()">
+        <span class="menu-item-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h7"/></svg></span>
+        <span class="menu-item-label">Este típusa</span>
+    </button>
+
+    <button class="menu-item" onclick="closeMenu();showTavoliScreen()">
+        <span class="menu-item-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+        <span class="menu-item-label">Távoli mód</span>
+    </button>
+
+    <button class="menu-item" onclick="closeMenu();showPairScreen()">
+        <span class="menu-item-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1M14 10a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1"/></svg></span>
+        <span class="menu-item-label">Páros kapcsolódás</span>
+    </button>
+
+    <button class="menu-item" onclick="closeMenu();showFavorites()">
+        <span class="menu-item-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg></span>
+        <span class="menu-item-label">Kedvencek</span>
+    </button>
+
+    <div class="menu-divider"></div>
+
+    <button class="menu-item danger" onclick="closeMenu();safeWord()">
+        <span class="menu-item-icon">■</span>
+        <span class="menu-item-label">STOP — Kilépés</span>
+    </button>
+
+    <div class="menu-version">Planner · 361 feladat</div>
+</div>
+
+
+<!-- ░░ STOP OVERLAY ░░ -->
+<div id="stop-overlay" class="hidden">
+    <div class="stop-title">■ STOP</div>
+    <div class="stop-sub">Megállítottad a játékot</div>
+    <button class="stop-btn-continue" onclick="resumeGame()">
+        ▶ FOLYTATÁS
+    </button>
+    <button class="stop-btn-exit" onclick="exitGame()">
+        Kilépés az appból
+    </button>
+    <button class="stop-btn-restart" onclick="restartGame()">
+        Új este kezdése
+    </button>
 </div>
 
 <!-- ░░ TIMER ░░ -->
@@ -412,47 +905,161 @@ header { display:flex; justify-content:space-between; align-items:center; paddin
 </div>
 
 <script>
+const ICONS = {"😈": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8.5 14.5c2 2 5 2 7 0M8 9.5l2 1M16 9.5l-2 1\"/>", "🌹": "<path d=\"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z\"/>", "⚡": "<path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/>", "🌊": "<path d=\"M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0\"/>", "✨": "<path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 1.8L21.5 18.5l-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z\"/>", "☀️": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4\"/>", "💭": "<path d=\"M6 16a4 4 0 0 1-.5-7.9 5.5 5.5 0 0 1 10.6-1A4.5 4.5 0 0 1 17 16z\"/><circle cx=\"7\" cy=\"19\" r=\"1\"/><circle cx=\"4\" cy=\"21.3\" r=\".6\"/>", "🌙": "<path d=\"M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z\"/>", "🎲": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3.5\"/><circle cx=\"9\" cy=\"9\" r=\".8\"/><circle cx=\"15\" cy=\"15\" r=\".8\"/><circle cx=\"12\" cy=\"12\" r=\".8\"/>", "📱": "<rect x=\"7\" y=\"2.5\" width=\"10\" height=\"19\" rx=\"2.5\"/><path d=\"M11 18.5h2\"/>", "🔥": "<path d=\"M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z\"/>", "👍": "<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>", "❌": "<path d=\"M6 6l12 12M18 6L6 18\"/>", "🔗": "<path d=\"M10 14a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1M14 10a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1\"/>", "📤": "<path d=\"M21 3L3 10.5l7 3 3 7zM21 3L10 13.5\"/>", "⏳": "<path d=\"M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9\"/>", "🎴": "<rect x=\"4\" y=\"5\" width=\"11\" height=\"15\" rx=\"2\" transform=\"rotate(-8 9 12)\"/><rect x=\"9\" y=\"4\" width=\"11\" height=\"15\" rx=\"2\" transform=\"rotate(8 14 11)\"/>", "🎭": "<circle cx=\"9\" cy=\"10\" r=\"6\"/><path d=\"M6.5 11.5c1.5 1.5 3.5 1.5 5 0M7 8.5h.01M11 8.5h.01M15 7a6 6 0 1 1-3.5 10\"/>", "📋": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 3h6v3H9zM8.5 11h7M8.5 15h7\"/>"};
+function ico(e){ return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[e]+'</svg>'; }
+
 // ═══════════════════════════════════════════════════════
 //  LICENC RENDSZER
 // ═══════════════════════════════════════════════════════
-const VALID_LICENSES = {
-    '7777-EDGE': { expires: null },
-    'ROSE-4821': { expires: null },
-    'BLUE-7392': { expires: null },
-    'GOLD-2847': { expires: null },
-    'FIRE-5510': { expires: null },
-    'LUNA-9034': { expires: null },
-    'KISS-1122': { expires: null },
-};
-
+const LIC_SALT = 'PLANNER::EDGE::2026';
+const LIC_HASHES = [
+    '6055882acb644464a8062ede050a1f0dbdedfab014d5de76bf1ac79eba7bcb46',
+    '51469af18ebc54eb407a97e9a7bcee8b27d63f7c64e051a2715e7503b8a76d47',
+    '3cb1a68b0b33560b0577dcbc78f491e7aa445b8b1bba067dc43dbb9a09d0f463',
+    'd9b2a853e916f9e5e89169e18ef32218bd90dca9c7986bf608e60d8547e8d1e3',
+    'ba101ea08922cb7dc1808339f76a41c23df90dd014440c6a484308ddf90bbf7f',
+    'e6e5ea11611c1bab3755c754cdd94fce2987a99f6eebe9f2b88f5588c603c108',
+    '9133cc77d5a646aedda52046586ce8763aa46c2f85d0c63f621e97d1e8947cb2',
+    '7c633094aafc33436c81d32975ed7b0c0b5a7488681f79d759f5d255b47ff6c8',
+    '242f26f457b6ef48d39783e7a22e4a4954abf9ffc5b58e6d5db84fd0075079f2',
+    'a0ab4af69c1a44be5920e05417a839af05083b0e68930f3be1f9074c76d1f137',
+    'a30e08b5d348be50f07d68d55673ba459c1c2e018a9fb8751204e692d93f8b07',
+    '68a118996c5f2bd7ba6e6ad2b04e109e0c5c7eb5ebaf8b15b850c50eabbfc0fc',
+    '3d18ea666e3bf00a000b1bf89f26d0ddaadf68ccdb4548b5d1eb8351a15984ec',
+    '11a54493d8c4f401a5d4598abebbb1d42efaad77f52aafbc6fbd7fb71b80c1da',
+    'aff608d71439c0a17b9e93a5113ac2b254c6624a88c7ed1f5fb98cc2f3e9e204',
+    '59d6133b16bbc9902ac957acedc20a3332df137d1b2d622bc1e4cd957bed3ddd',
+    'be31f8c989b63ad8b6eeb5eb78cb7cb238452e7a9305082418707a314c0f6756',
+    '5d9d056203eb78a6876e32673afea3dee0fafe4077bc70a4c28d91f1f21fe97e',
+    'b9585869858e8b6e0e22b72ce232bf5d11b10fd2588986d83bb8f9db7e4e39a3',
+    '6067d49ccc07bfbab5c8a4a33b6bda879215b88fe9fb99cccca7ffe4d20dc1bc',
+    'a949279fcf6d51a1ee7ffa797f9d5ee408e6db7e6f047e4922b33bab15f15c16',
+    '4e0442f0b0c4775116e49636b9b5ed7ec0f8e7b57ddc4b8dcbfd5f48f7851540',
+    '0fd2b8f2c0863a7535ab0f79826fc941e4b06aba0b4004e5b1369e8d949b8867',
+    '2d62e3bfc6a4bcd88660b4efb6e51620994d5bd36bf47cbf38ce94507319e4ba',
+    '0a0266007e411d011bb3f4b2a2f258ae0fc36f439481fa03926475269f6222af',
+    'be4e548278fe1f96072acfae120a4602bf1bb05427e467610fc92bb80e217874',
+    'f32afbb58457413b4115d984c86d454eb3d7d5a219d23be6473482c9e6aa5d2a',
+    '95b431da292618f7435b86e0f2634e62b893d53befeef1a0eb3fefa09741b20a',
+    '7389ad314d24a1bce436fcc457c5456f9bbfc7a352fc4157f520f05952e71710',
+    '302ac008130a1f3b43b648d05bdca4bea4151d1cb383e0000ed1ef778a617123',
+    'f68e42786c11fab35501a5a8e71d604939f81dfabbad250e3b13dd3a01f3b2b5',
+    '09073c27c686c555a804445ee1058f8d536d7fad30bcdcb9225b76a71b428c4b',
+    'e5680cd12e5ea77004d80d5e3c35021ea005d692024f90461d7843c7d5c9382f',
+    '5bc5dc395f5ea51c6f5473dc094eead822e8fc3b69bd548b737c8bef49537427',
+    '3509c4fa8fe1a091b39c45f4d1b44f6c5655b66c4c0ce83aea2249ec8343a061',
+    'c4bc7750c07ad571630ee32e081d4fef9499fd641c7e281112503b8ce6f6f8c8',
+    '50b608ea65402bde68e12c7f0dd916021963548d95758fcafd0103cd4363ec2d',
+    'cc106912d64c1901e017ec30ea3cb33ed3ddfbd479406dfc07a83c26dee8c569',
+    '2e77a475e5af6e556725dc8c912368dfd7e8aee5f6cb0179ebb699775a5a071f',
+    'd1e63fd902e4538061062a406cca1291b2cd09720b5974e57b7a3b243c98261d',
+    '4bb9b69ac47456449119b5b19a7cdf28f166b727951f8f0bfb30816eb73205c3',
+    'cd2106d45c0fa4fb2bc70bf8aa40d08051bb2a25de038494b421822d5d2c3acd',
+    '3ad5aa4f110914857056ac36593ec0a6e26ca05ae948dc727c729129a5f8c8d1',
+    'ab39e3f5c127a0fe4c2a8b536f8ffe10f25c2cc5127449510c53a15f4abd2b13',
+    '33aeaac8eb02eda454b1b572cf9ff2385fd6774d64c32e3614cfdec27f89360a',
+    'c588e8f2fd158aab83d7863d6628353a5dce2c724afd245be42bb2481469b009',
+    '08012be4a2ef03083ef47f861d8c86f58590d088b9265686ae111069386e0276',
+    'e52be4902e912625155ff20aa94e33f9363a961253901ea030d6157f8f5d8794',
+    '9d0d4b54e9e1599d2c54c76abf3351f88f064f68191f096df040c8191cd334fc',
+    '6005a8940b508ffb5284c2017021af613676b3ff6a5c01a61f88cf5dbae7fd29',
+    '3bb5c2f10c8c9d360cb37247a73b526a04f8b87bd8c4635d02923c643074bed2',
+    '4e5feb8fd18611603faff4b0c8376af49398928ac67c3c1572fe0d3dbef5e3f4',
+    '7940bafa87dfdf6ce30dab689f75fb70359edd7ef7f4934ec06ce07ad3955b49',
+    '9e64ad9a2a4dc030eb0e5948b818e632eca9f84f39b3dc25e73974a6943a11e7',
+    '6d39b6ebbfe1087dc98e04b9e65dc8dcfe1a5761b31aca0da791fad0464925e4',
+    'a248e9506dbbf817222dadf21b1c34a44a8407271464826a040640e3b41a0c44',
+    '3f36f6cbde30e4c4bae55cb0fb0f1f2474999987ac1e2165473df7c66ab54f3c',
+    '5c7622dafc89ab849f2dfa874d7c169b9f8850b826e072550fc6a51603eac537',
+    'cbf08578fc3b3972c009bfa311b72256b67edca9c8a081d6b078c32fdd9b1e0d',
+    '23e4cab977d5ff59c2e7d2fc23858e30b939d0a359a48cdf32f9276db7cc8b72',
+    'ec2fb31ecd87869babf95981588b5cc6037db91aec665d2a92a2de350538d1c1',
+    '95a514dfb41702da65427fd19714b12bfa4a958c2f7373be56cdd34e34870f0f',
+    '5598703714270508111625397a58ce899fec8c18ac669dc5c243a2de700e59ab',
+    'f45c2b355272be7970214417c8427a898c396895bf03534169b4be3fae81368b',
+    'b1e0da9abcdbda57f41a7374fa4d013a7fc0138f3fafdba006872005746c5b5f',
+    '3341cdbd7490b3260aba7a013a62371967ef3dd9ac748eb5efada19b58fe7863',
+    'aeaf61bb2f26270dd82eb26e67e45b07ff76a2db06ac690a6154b116d1d2f04a',
+    '1a54e8f3a722fd6fde0971ef74767413cf41918e325d49c1e8bf81b136ce7047',
+    '7356e26d15c83c38b7d69ed9357cd5d31d376a885704198c10cf0b6a154cfb63',
+    'b6302166698e8b8e1eff1b38b3d807d8ca68527e52981bd9c50b74d6d355cf09',
+    '065f314b185dc90a5a2342a7ad6f205178d55f06d6bb1780c6cafe2613194e8c',
+    'ef3f2810b3706c054da711ffd8c22da6df97326fdf95073c4b3fe675c3d5eacb',
+    'bbdfa91d74256d5a0be49adc2e0df198026d2e2b4c68f10d00342529a7ed6f13',
+    '956c89f6250bc800ecf9a3eaea089bc336902256f9ecad20038b6f6515d69a01',
+    '13d967539b03fbec79cf3f70118a64b01600477cf572946e2f0e86b535e40850',
+    '8bff41703df3b5e4ac42cda2e158b472c3256d312efd6365fbcc82581b9a2d41',
+    '6d422701a11b9ee9c364505c6085029a6bec0a9299f3ba465ae2115751db91b5',
+    '626dd47148e96da62a337dfcf2439a8eac053cbd2a385f96ec41ef5bcae1bb68',
+    'eceab9b9a8bc30b9c1f97e13d910584c4b54d3754372090990afd4b2392f207d',
+    '4b7368686352701c1a300333864f382d9717f41ebd27148fae0b171cf56e06d3',
+    'd37c2e155d20559581e0c62ce565ce5ae6feea09de977f550eefdd6d6fc01411',
+    '0411694ea7f11115216d345f4b309124406e341d751a7208b43637e279c5b3a4',
+    'd803212d4beefd8ae64e829a6f595632a9b80f53f8983753ff43fb012727c435',
+    '2497ea4db52289a62cd068f4570ff98777bcabb4a7a19a6af79fbf1a74d8192e',
+    '664c195042d6001f1e13e6a1804bcd4453e6cf8ad566578c7cefcaeafddb976c',
+    '45db7aefa6606be3d4b6255f170ed2eb59fa702ed939b9c884a839b90da4e916',
+    '0692586992248f8ae84007da609823544962328a9a14dfb86781ab7173a0e985',
+    '4185104eb8582bc616100c9e7f3654886423b70c7f0b17afa359bbc36912a515',
+    'f213b7f10597b83439f6cfab2af73511e2a1dc3c23290dfddfe6dcc1250d11bd',
+    'f81a7dd3189c4214211e89d3cacf9dcaac0b7755c60f602f515e0917e89bb4e6',
+    '54a84adf0ecc9d739b57aafc40dd565369ba5115080d9011706b149a23440738',
+    '0511213dfa71cda1ffd86683036aec3dd444f46888d4c6d7f870d9efa638e96c',
+    'b3199166771c6024b3a9ed3d506d6303c52981f5575a35fe26a8c0379a1ebe65',
+    '514aeec4dc721de0d44d9d4cb725ccee58d3c42762b24ec62724286cfdb656ff',
+    '5e2bf7cf51857861087c5e2c674c7e9e49fa71f701fe88be4d3b2bf6d1ad183f',
+    '25af6a866f6e4f3d2898fc3a762b2e337e364a58c83517329e77e0f08a4caf29',
+    'b63420bbb1b98cc096a48aa92b0044d521858ae1b49db5f06c7c4659d2cc83d9',
+    'dfeca725eb431a4c909f996af81b93da1b286e4571702600499ff5698069d0a5',
+    '2cefb5d5e740dac9dc68d911e83f15ded19085ed8d407fc8ed790ea46b7bdf73',
+    '4caa60cdcb3a41c4955ed066b453f1c69785096ce8b22e30ffe50ea9de32ca2e',
+    '7c4d2c4a775be5803e2aa63656195433c51d3aa486a94e8f6d5d41ff3d1711d6'
+];
+function _sha256js(str){
+  const bytes=new TextEncoder().encode(str),K=[],H=[1779033703,-1150833019,1013904242,-1521486534,1359893119,-1694144372,528734635,1541459225];
+  let n=2;for(let c=0;c<64;n++){let p=true;for(let d=2;d*d<=n;d++)if(n%d===0){p=false;break;}if(p)K[c++]=(Math.pow(n,1/3)%1)*4294967296|0;}
+  const l=bytes.length,w0=new Array(((l+9+63)>>6)<<4).fill(0);
+  for(let i=0;i<l;i++)w0[i>>2]|=bytes[i]<<(24-(i%4)*8);
+  w0[l>>2]|=0x80<<(24-(l%4)*8);w0[w0.length-1]=l*8;
+  const r=(x,y)=>(x>>>y)|(x<<(32-y));
+  for(let j=0;j<w0.length;j+=16){
+    const w=w0.slice(j,j+16);let [a,b,c,d,e,f,g,h]=H;
+    for(let i=0;i<64;i++){
+      if(i>=16){const x=w[i-15],y=w[i-2];w[i]=(w[i-16]+(r(x,7)^r(x,18)^(x>>>3))+w[i-7]+(r(y,17)^r(y,19)^(y>>>10)))|0;}
+      const t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[i]+w[i])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&b)^(a&c)^(b&c)))|0;
+      h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;
+    }
+    H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
+  }
+  return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
+}
+async function licHash(code){
+  const s=code.normalize('NFC').replace(/\s+/g,'').toUpperCase()+'::'+LIC_SALT;
+  try{ if(window.crypto&&crypto.subtle){ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); } }catch(e){}
+  return _sha256js(s);
+}
 function checkStoredLicense() {
     try {
-        const s = localStorage.getItem('edge_license');
-        if (!s) return false;
-        const { code } = JSON.parse(s);
-        if (!VALID_LICENSES[code]) return false;
-        const lic = VALID_LICENSES[code];
-        if (lic.expires && new Date(lic.expires) < new Date()) return false;
-        return true;
+        const t = JSON.parse(localStorage.getItem('edge_license') || 'null');
+        return !!(t && t.hash && LIC_HASHES.includes(t.hash));
     } catch(e) { return false; }
 }
-
-function activateLicense() {
+async function activateLicense() {
     const inp = document.getElementById('license-input');
     const code = inp.value.trim().toUpperCase();
-    if (VALID_LICENSES[code]) {
-        const lic = VALID_LICENSES[code];
-        if (!lic.expires || new Date(lic.expires) >= new Date()) {
-            localStorage.setItem('edge_license', JSON.stringify({ code, activatedAt: new Date().toISOString() }));
-            hideAllScreens();
-            document.getElementById('mood-screen').classList.remove('hidden');
-            loadFeedback();
-            loadFavorites();
-            loadLastSession();
-            if (navigator.vibrate) navigator.vibrate([100,50,200]);
-            checkOnboard();
-            return;
-        }
+    let ok = false, hash = '';
+    try { hash = await licHash(code); ok = code.length > 3 && LIC_HASHES.includes(hash); } catch(e) {}
+    if (ok) {
+        try { localStorage.setItem('edge_license', JSON.stringify({ hash, activatedAt: new Date().toISOString() })); } catch(e) {}
+        hideAllScreens();
+        document.getElementById('mood-screen').classList.remove('hidden');
+        loadFeedback();
+        loadFavorites();
+        loadLastSession();
+        if (navigator.vibrate) navigator.vibrate([100,50,200]);
+        ensureConsent();
+        checkOnboard();
+        return;
     }
     inp.classList.add('error');
     inp.value = '';
@@ -488,7 +1095,7 @@ const tasksDatabase = [
   { id: 6,   cat: "Psychology",   title: "Engedélykérés",               desc: `A következő 30 percben a Befogadó minden mozdulathoz (ülés, ivás, érintés) engedélyt kell kérjen.`,  level: 2, time: 1800 },
   { id: 7,   cat: "Romantikus",   title: "Vak bizalom",                 desc: `Bekötött szemmel kell kitalálnod, hol csókol meg éppen a párod.`,  level: 1 },
   { id: 8,   cat: "Hardcore",     title: "Edging 7",                    desc: `7 perc kényeztetés, de a csúcs előtt meg kell állni. Háromszor ismételjétek meg.`,  level: 3, time: 420 },
-  { id: 9,   cat: "Public Edge",  title: "Titkos érintés",              desc: `Társaságban/vacsora alatt az Irányító választhat egy szót. Amikor elhangzik, a másiknak meg kell érintenie magát az asztal alatt.`,  level: 3 },
+  { id: 9,   cat: "Nyilvános",  title: "Titkos érintés",              desc: `Társaságban/vacsora alatt az Irányító választhat egy szót. Amikor elhangzik, a másiknak meg kell érintenie magát az asztal alatt.`,  level: 3 },
   { id: 10,  cat: "BDSM-lite",    title: "A Szolga",                    desc: `Az Irányító kényelembe helyezi magát, a párja pedig 15 percig csak az ő utasításait követheti.`,  level: 2, time: 900 },
   { id: 11,  cat: "Psychology",   title: "A Tiltott Gyümölcs",          desc: `Válasszatok egy pontot a testen. 15 percig a párod bárhol kényeztethet, de azt az egy pontot nem érintheti meg. Csak a vágyat építjük.`,  level: 2, time: 900 },
   { id: 12,  cat: "Romantikus",   title: "Illatemlék",                  desc: `Hunyjátok be a szemeteket. Az egyik fél használja a kedvenc parfümjét vagy illóolaját, és lassan vezesse körbe a másik orra előtt, miközben finoman hozzásimul.`,  level: 1 },
@@ -497,7 +1104,7 @@ const tasksDatabase = [
   { id: 15,  cat: "Hardcore",     title: "100 Érintés",                 desc: `Az 'Irányító" 100 lassú, apró érintést adhat a párjának. A 'Befogadó" csak számolhat, de ha elvéti a számot, az érintés újraindul.`,  level: 3 },
   { id: 16,  cat: "Romantikus",   title: "Szemlencse",                  desc: `Nézzetek egymás szemébe 3 percig. Tilos beszélni. Hagyd, hogy a csendben megszülessen a feszültség.`,  level: 1, time: 180 },
   { id: 17,  cat: "BDSM-lite",    title: "Gyengéd Korlát",              desc: `Használjatok egy nyakkendőt vagy selyemsálat, hogy az egyik fél kezeit lazán rögzítsétek. A cél a kiszolgáltatottság érzése, nem a szorítás.`,  level: 2 },
-  { id: 18,  cat: "Public Edge",  title: "A Suttogó",                   desc: `Menjetek el egy zsúfolt helyre. Súgd a párod fülébe a legpikánsabb tervedet az estére, amit csak ő hallhat.`,  level: 3 },
+  { id: 18,  cat: "Nyilvános",  title: "A Suttogó",                   desc: `Menjetek el egy zsúfolt helyre. Súgd a párod fülébe a legpikánsabb tervedet az estére, amit csak ő hallhat.`,  level: 3 },
   { id: 19,  cat: "Roleplay",     title: "A Megrendelő",                desc: `Játsszátok azt, hogy az egyikőtök masszőr, a másik pedig egy igényes vendég, aki pontosan tudja, mit akar.`,  level: 2 },
   { id: 20,  cat: "Sensory",      title: "Selyemút",                    desc: `Bekötött szemmel feküdj le. A párod egy selyemdarabbal térképezze fel az arcodat és a nyakadat, anélkül, hogy megszólalna.`,  level: 2 },
   { id: 21,  cat: "Hardcore",     title: "Stop-Tábla",                  desc: `Az 'Irányító" elkezdi kényeztetni a párját. A másiknak bármikor joga van 'Stoppot" mondani 30 másodpercre, majd a játék folytatódik. A kontroll megosztott.`,  level: 3 },
@@ -522,7 +1129,7 @@ const tasksDatabase = [
   { id: 40,  cat: "Roleplay",     title: "A Szobalány/Inas",            desc: `Az egyik fél 15 percig minden apró kérést teljesít (pl. italhozatal, lábmasszázs), de csak a legudvariasabb formában.`,  level: 2, time: 900 },
   { id: 41,  cat: "Sensory",      title: "Vibráló Csend",               desc: `Ha van otthon segédeszköz, az Irányító helyezze el a Befogadón, de a fokozatot kizárólag az Irányító irányíthatja — a Befogadónak tilos belenyúlni.`,  level: 3 },
   { id: 42,  cat: "Romantikus",   title: "Lassított Felvétel",          desc: `Minden mozdulatot ötször lassabban kell végeznetek a következő 10 percben. A lassúság elmélyíti az érzékelést.`,  level: 1, time: 600 },
-  { id: 43,  cat: "Public Edge",  title: "A Távoli Kontroll",           desc: `Egy nyilvános üzenetküldőn keresztül küldj egy képet a párodnak arról, mi vár rá, ha hazaértek.`,  level: 2 },
+  { id: 43,  cat: "Nyilvános",  title: "A Távoli Kontroll",           desc: `Egy nyilvános üzenetküldőn keresztül küldj egy képet a párodnak arról, mi vár rá, ha hazaértek.`,  level: 2 },
   { id: 44,  cat: "BDSM-lite",    title: "Szemfedő",                    desc: `Egy sötét sállal takarjátok le a Befogadó szemét. Az Irányító mozgassa a Befogadó kezét saját magán, irányítva az érintéseket.`,  level: 2 },
   { id: 45,  cat: "Hardcore",     title: "Próbatétel",                  desc: `Az Irányító határozzon meg egy pózt, amit a Befogadónak 3 percig mozdulatlanul kell tartania, miközben az Irányító elhalmozza bókokkal.`,  level: 3, time: 180 },
   { id: 46,  cat: "Sensory",      title: "Hajszárító Szellő",           desc: `Használjatok hajszárítót (csak langyos levegővel!), hogy távolról cirógassátok a másik bőrét. Meglepően intenzív élmény.`,  level: 1 },
@@ -549,7 +1156,7 @@ const tasksDatabase = [
   { id: 67,  cat: "Hardcore",     title: "Stop-and-Go",                 desc: `5 perc intenzív játék, amit az Irányító bármikor leállíthat egyetlen szóra. A Befogadónak szoborként kell megmerevednie a folytatásig.`,  level: 3, time: 300 },
   { id: 68,  cat: "Sensory",      title: "A Haj Ereje",                 desc: `Az Irányító lassan a Befogadó hajába túr, és finom, de határozott mozdulatokkal hátrahúzza a fejét, feltárva a nyakát a csókok előtt.`,  level: 2 },
   { id: 69,  cat: "Romantikus",   title: "Közös Fürdő-terv",            desc: `Tervezzétek meg szóban a tökéletes közös éjszakát, minden apró részletet érintve, miközben egymás kezét fogjátok.`,  level: 1 },
-  { id: 70,  cat: "Public Edge",  title: "A Távoli Üzenet",             desc: `Ha nem vagytok egy szobában, küldj egy hangüzenetet, amiben csak a lélegzeted hallatszik és egyetlen suttogott szó.`,  level: 2 },
+  { id: 70,  cat: "Nyilvános",  title: "A Távoli Üzenet",             desc: `Ha nem vagytok egy szobában, küldj egy hangüzenetet, amiben csak a lélegzeted hallatszik és egyetlen suttogott szó.`,  level: 2 },
   { id: 71,  cat: "BDSM-lite",    title: "Puha Fogság",                 desc: `Rögzítsd a Befogadó bokáit egy puha sállal. Az Irányító csak a talpakat és a vádlikat kényeztetheti 5 percig.`,  level: 2, time: 300 },
   { id: 72,  cat: "Roleplay",     title: "A Fotós és a Modell",         desc: `Az Irányító instrukciókat ad a Befogadónak, hogyan pózoljon. (Képek készítése nem kötelező, a pózolás ereje a lényeg.)`,  level: 2 },
   { id: 73,  cat: "Hardcore",     title: "A Parancsoló Ujj",            desc: `Az Irányító egyetlen ujjával irányítja a Befogadó mozgását. Amerre az ujj mutat, oda kell a Befogadónak mozdulnia vagy csókolnia.`,  level: 3 },
@@ -648,7 +1255,7 @@ const tasksDatabase = [
   { id: 166, cat: "Romantikus",   title: "Köszönet",                    desc: `Nézz a párod szemébe, és mondd ki: 'Köszönöm, hogy ma is bízol bennem."`,  level: 1 },
   { id: 167, cat: "Direkt",       title: "Az Utolsó Csók",              desc: `Egyetlen, nagyon hosszú, mély csók, ami legalább 2 percig tart.`,  level: 2, time: 120 },
   { id: 168, cat: "Távoli",       title: "A Másnap Reggel",             desc: `(Ezt holnap reggel küldd el): 'Még mindig érzem az érintésedet a bőrömön. Alig várom a következőt."`,  level: 1 },
-  { id: 169, cat: "Romantikus",   title: "Edge: Bezárás",               desc: `Kapcsoljátok ki az appot, tegyétek le a telefont, és csak figyeljetek egymásra.`,  level: 1 },
+  { id: 169, cat: "Romantikus",   title: "Bezárás",               desc: `Kapcsoljátok ki az appot, tegyétek le a telefont, és csak figyeljetek egymásra.`,  level: 1 },
   // ── Pótlólag generált feladatok a 200-as kerethez ──
   { id: 170, cat: "Sensory",      title: "Arcmasszázs",                 desc: `Az Irányító két hüvelykujjával lassan masszírozza a Befogadó halántékát, homlokát és állkapcsát. Csak a mosoly számít.`,  level: 1, time: 300 },
   { id: 171, cat: "Psychology",   title: "A Szemtanú",                  desc: `Az Irányító 3 percig csendben figyeli a Befogadót, aki bármit csinálhat (könyvet olvas, vizet iszik). Csak a tekintet a fegyver.`,  level: 2, time: 180 },
@@ -680,7 +1287,7 @@ const tasksDatabase = [
   { id: 197, cat: "BDSM-lite",    title: "Suttogó Parancs",             desc: `Az Irányító a Befogadó fülébe suttog egy egyszerű utasítást (pl. 'Fordulj el"). Ha a Befogadó engedelmeskedik, kap egy csókot. Ha nem, elveszíti azt.`,  level: 2 },
   { id: 198, cat: "Direkt",       title: "A Négyszög",                  desc: `Az egyikőtök kézzel kényezteti a másikat, de csak egy képzeletbeli négyszögön belül (pl. hasaljtól a csípőig). Kimenni tilos.`,  level: 2 },
   { id: 199, cat: "Romantikus",   title: "Elalvás Előtt",               desc: `Feküdjetek be egymás mellé. Az Irányító suttogva mesélje el a kedvenc közös emléküket, miközben finoman simogatja a párja karját.`,  level: 1 },
-  { id: 200, cat: "Romantikus",   title: "Edge: A Vég Kezdete",         desc: `Az app le van zárva. A telefon le van téve. Nézzetek egymásra, és kezdjétek elölről – app nélkül.`,  level: 1 },
+  { id: 200, cat: "Romantikus",   title: "A Vég Kezdete",         desc: `Az app le van zárva. A telefon le van téve. Nézzetek egymásra, és kezdjétek elölről – app nélkül.`,  level: 1 },
 
   // ── FANTÁZIA feladatok (251-265) ──
   { id: 251, cat: "Fantázia",    mood: "tavoli", title: "A Visszatérés",          desc: `Írj egy üzenetet amelyben pontosan leírod mi lesz az első 10 perc amikor végre újra együtt vagytok. Minden részletet.`, level: 2 },
@@ -802,7 +1409,53 @@ const tasksDatabase = [
   { id: 247, cat: "Psychology", title: "A Tiltott Gondolat",         desc: `Mindketten mondjatok el egy gondolatot amit eddig soha nem mertetek kimondani egymásnak. Nem kell nagynak lennie.`, level: 2 },
   { id: 248, cat: "Psychology", title: "Idő-Zár",                    desc: `Az app 7 percet indít. Ez alatt tilos a jövőről vagy a múltról beszélni. Csak a jelen pillanat számít.`, level: 1, time: 420 },
   { id: 249, cat: "Psychology", title: "A Legszebb Hiba",            desc: `Mindketten mondjatok el egy hibát amit a másik csinált amire titokban büszkék vagytok vagy mosolygásra késztet.`, level: 1 },
-  { id: 250, cat: "Psychology", title: "Vágy-Aukció",                desc: `Mindketten írjatok fel 3 vágyat amit a másiktól kérhetnétek. Cseréljétek el a listát. Ebből az estéből egyet teljesítetek.`, level: 2 }
+  { id: 250, cat: "Psychology", title: "Vágy-Aukció",                desc: `Mindketten írjatok fel 3 vágyat amit a másiktól kérhetnétek. Cseréljétek el a listát. Ebből az estéből egyet teljesítetek.`, level: 2 },
+  { id: 316, cat: "Játékos", mood: "jatekos", title: "Kártyacsata", desc: `Húzzatok felváltva egy-egy lapot egy pakliból. Aki magasabbat húz, kívánhat valamit, amit a másik 2 percig teljesít. 5 kör.`, level: 1 },
+  { id: 317, cat: "Játékos", mood: "jatekos", title: "A Titkos Szó", desc: `Válasszatok egy hétköznapi szót, ami ma este jelzés lesz. Amikor valamelyikőtök kimondja, a másik azonnal abbahagy mindent, és megcsókolja.`, level: 1 },
+  { id: 318, cat: "Játékos", mood: "jatekos", title: "Őszinte Kérdések", desc: `Felváltva tegyetek fel egymásnak 5-5 kérdést a legutóbbi közös együttlétetekről: mi tetszett a legjobban, mit csinálnátok újra. Hazudni tilos.`, level: 2 },
+  { id: 319, cat: "Játékos", mood: "jatekos", title: "A Szobor", desc: `Az egyik fél szoborrá formálja a másikat, csak a kezével irányítva, szó nélkül. 3 perc, aztán csere.`, level: 2, time: 180 },
+  { id: 320, cat: "Játékos", mood: "jatekos", title: "Ízlelő", desc: `Bekötött szemmel a Befogadó kitalálja, mit kóstol: gyümölcs, csokoládé, méz. Minden tévedésért egy csók jár.`, level: 1 },
+  { id: 321, cat: "Játékos", mood: "jatekos", title: "Kérdés a Ruháért", desc: `Egy ruhadarabot csak akkor vehet le a másikról, aki előbb válaszol egy kérdésre: mi a kedvenc helyem a testemen, és miért?`, level: 2 },
+  { id: 322, cat: "Játékos", mood: "jatekos", title: "Zenei Csók", desc: `Tegyetek fel egy dalt. Amikor megáll a zene, a másik legközelebbi testrészét kell megcsókolnod. Indítsd újra a zenét, és ismételjétek.`, level: 1, time: 180 },
+  { id: 323, cat: "Játékos", mood: "jatekos", title: "A Mesemondó", desc: `Mesélj egy kitalált történetet, amelynek mi vagyunk a szereplői. A másik bármikor közbeszólhat, és tovább fordíthatja a mesét.`, level: 1, time: 300 },
+  { id: 324, cat: "Mély", mood: "mely", title: "Amit Megtanultam Rólad", desc: `Mondj 3 dolgot, amit az utóbbi hónapban tanultál rólam, és amit szeretek benne. A másik csak hallgat, a végén megköszöni.`, level: 1 },
+  { id: 325, cat: "Mély", mood: "mely", title: "A Kimondatlan", desc: `Mindketten mondjatok el egy dolgot, amit rég el akartatok mondani, csak sosem volt jó alkalom. A másik nem vitatkozik, csak meghallgatja.`, level: 1 },
+  { id: 326, cat: "Mély", mood: "mely", title: "Három Pillanat", desc: `Válasszatok három közös pillanatot, ami a legtöbbet jelentette. Meséljétek el egymásnak, mit éreztetek akkor.`, level: 1 },
+  { id: 327, cat: "Mély", mood: "mely", title: "Mire Van Szükséged", desc: `Kérdezd meg a másiktól: ma este mire van szükséged tőlem? Egy mondatban válaszoljon. Teljesítsd, amit kért.`, level: 1 },
+  { id: 328, cat: "Mély", mood: "mely", title: "Szemkontaktus", desc: `4 percig nézzetek egymás szemébe szó nélkül. Ha elnevetitek magatokat, az rendben van, csak térjetek vissza.`, level: 1, time: 240 },
+  { id: 329, cat: "Mély", mood: "mely", title: "Zöld, Sárga, Piros", desc: `Mindketten mondjatok 3-3 dolgot: ami zöld (igen), ami sárga (talán, feltételekkel), és ami piros (nem). Jegyezzétek meg egymás listáját.`, level: 2 },
+  { id: 330, cat: "Mély", mood: "mely", title: "Az Első Érintés", desc: `Idézzétek fel, hogyan érintettétek meg egymást először, vagy hogyan csókolóztatok először. Aztán csináljátok meg újra, pontosan úgy.`, level: 1 },
+  { id: 331, cat: "Mély", mood: "mely", title: "Hála Kör", desc: `Felváltva mondjatok 5-5 dolgot, amiért hálásak vagytok a másik testében és lényében. Nincs ismétlés.`, level: 1 },
+  { id: 332, cat: "Vad", mood: "vad", title: "Falhoz", desc: `Az Irányító határozottan, de gyengéden a falhoz vezeti a másikat. Csókok és szorítás következnek. A Befogadó egy szóval bármikor megállíthatja.`, level: 3 },
+  { id: 333, cat: "Vad", mood: "vad", title: "A Tiltott Zóna", desc: `5 percig bárhol érinthetitek egymást, kivéve a legintimebb helyeket. Amikor letelik az idő, kimondott engedéllyel kezdődik a többi.`, level: 3, time: 300 },
+  { id: 334, cat: "Vad", mood: "vad", title: "Parancsok", desc: `Az Irányító 5 rövid parancsot ad: gyere ide, csókolj meg, fordulj meg. A Befogadó teljesíti. Egy nem mindig megállít mindent.`, level: 3 },
+  { id: 335, cat: "Vad", mood: "vad", title: "Ruhában", desc: `10 percig kényeztessétek egymást úgy, hogy egyetlen ruhadarabot sem vehettek le. Mutassátok meg, mennyi minden megy így is.`, level: 2, time: 600 },
+  { id: 336, cat: "Vad", mood: "vad", title: "Lassú Kínzás", desc: `Az Irányító 10 percig csak ingerel, és nem enged teljes kielégülést. A Befogadó jelzi, ha már nem bírja, és ez a jelzés mindig számít.`, level: 3, time: 600 },
+  { id: 337, cat: "Vad", mood: "vad", title: "A Suttogó Parancs", desc: `Az egész együttlét alatt csak suttogni szabad. Mondjátok el egymásnak, mit szeretnétek, és mit éreztek.`, level: 2, time: 600 },
+  { id: 338, cat: "Érzéki", title: "Illat Térkép", desc: `Illatold meg a másik nyakát, csuklóját, hajtövét. Mondd el, melyik illat a kedvenced, és miért.`, level: 1 },
+  { id: 339, cat: "Érzéki", title: "Meleg Törülköző", desc: `Melegítsetek meg egy törülközőt, és bugyoláljátok bele egymást felváltva. 5 percig csak simogatás és ölelés.`, level: 1, time: 300 },
+  { id: 340, cat: "Érzéki", title: "Gyertyafénynél", desc: `Egyetlen gyertya fényénél nézzétek egymást. Mondd el hangosan, mit látsz szépnek a másikban. 5 perc.`, level: 2, time: 300 },
+  { id: 341, cat: "Érzéki", title: "Lassú Tánc", desc: `Tegyetek fel egy dalt, és táncoljatok szorosan, szemben egymással. Ne beszéljetek, csak érezzétek a másik mozgását.`, level: 1, time: 240 },
+  { id: 342, cat: "Érzéki", title: "Szavak a Hátra", desc: `Az egyik hason fekszik. A másik ujjhegyével szavakat ír a hátára, és a másik kitalálja őket. Utána csere.`, level: 1, time: 300 },
+  { id: 343, cat: "Érzéki", title: "Forró Fürdő", desc: `Közös fürdő gyertyafénnyel és halk zenével. Felváltva mossátok és simogassátok egymás hátát.`, level: 2, time: 900 },
+  { id: 344, cat: "Szenzoros", title: "Jég és Meleg", desc: `Egy jégkocka és egy meleg tenyér váltakozik a bőrön. A másik megmondja, melyik következik.`, level: 2, time: 300 },
+  { id: 345, cat: "Szenzoros", title: "Toll a Bőrön", desc: `Egy toll vagy puha ecset járja be a másik bőrét csukott szemmel. Térképezzétek fel, hol a legérzékenyebb.`, level: 1, time: 300 },
+  { id: 346, cat: "Szenzoros", title: "Csak Hallás", desc: `Bekötött szemmel a Befogadó körül az Irányító különböző hangokat ad: suttogás, lélegzet, csettintés. Melyik hatott a legjobban?`, level: 1 },
+  { id: 347, cat: "Szenzoros", title: "Vak Illatok", desc: `Bekötött szemmel illatokat kell felismerni: fahéj, vanília, narancs. Minden jó tipp után egy csók jár.`, level: 1 },
+  { id: 348, cat: "Romantikus", title: "Szerelmes Levél", desc: `Írjatok egymásnak 10 perc alatt kézzel egy levelet. Aztán olvassátok fel egymásnak hangosan, egymás szemébe nézve.`, level: 1, time: 600 },
+  { id: 349, cat: "Romantikus", title: "A Következő Randi", desc: `Tervezzétek meg a következő közös randit: hely, ruha, hangulat. Egyikőtök egy meglepetést is titokban tart.`, level: 1 },
+  { id: 350, cat: "Romantikus", title: "Reggeli az Ágyba", desc: `Holnap reggel az egyik hozza az ágyba a kávét vagy teát. Utána 10 percig csak ölelkezzetek, telefon nélkül.`, level: 1 },
+  { id: 351, cat: "Romantikus", title: "A Mai Este Szavakban", desc: `Mindketten mondjatok három szót, ami leírja a mai estét. Ha lehet, a legjobbat is írjátok fel emlékbe.`, level: 1 },
+  { id: 352, cat: "Roleplay", mood: "jatekos", title: "Idegenek a Bárban", desc: `Tegyetek úgy, mintha most találkoztatok volna. Új név, új történet, flört. 15 percig senki nem lép ki a szerepből.`, level: 2, time: 900 },
+  { id: 353, cat: "Roleplay", mood: "jatekos", title: "A Masszőr", desc: `Az egyik a masszőr, a másik a vendég. Szerepben maradtok végig, a vendég szabadon kérhet és irányíthat.`, level: 2, time: 900 },
+  { id: 354, cat: "Roleplay", mood: "jatekos", title: "Titkos Ügynökök", desc: `Az egyik megbízza a másikat egy küldetéssel: egy csók, egy suttogott titok, egy rejtett jel. Teljesítsétek, mint két ügynök.`, level: 2 },
+  { id: 355, cat: "Roleplay", mood: "jatekos", title: "A Fotós", desc: `Az egyik fotós, aki szavakkal irányítja a másik pózait, a telefon nélkül, csak képzeletben. Minden jó póz után dicséret jár.`, level: 2, time: 600 },
+  { id: 356, cat: "Napközbeni", mood: "tavoli", title: "A Három Szó", desc: `Küldj egy üzenetet, ami pontosan három szó. Benne legyen, mit szeretnél a másiktól ma este.`, level: 1 },
+  { id: 357, cat: "Napközbeni", mood: "tavoli", title: "Délutáni Fotó", desc: `Küldj egy képet valamiről, ami rá emlékeztet. Írd mellé, miért pont erre gondoltál.`, level: 1 },
+  { id: 358, cat: "Fantázia", mood: "tavoli", title: "A Közös Utazás", desc: `Írj le egy hosszabb üzenetben egy helyet, ahol most lennél vele. Mi történne az első estén?`, level: 1 },
+  { id: 359, cat: "Fantázia", mood: "tavoli", title: "A Rejtett Szoba", desc: `Írd le a szobát, ami csak a tiétek: milyen az illata, a fénye, a hangja. Mit csináltok benne? Küldd el, és kérd a folytatását.`, level: 2 },
+  { id: 360, cat: "Távoli", mood: "tavoli", title: "Hangüzenet Találkozás Előtt", desc: `Küldj egy 30 másodperces hangüzenetet, amelyben suttogva elmondod, mit fogsz tenni, amikor végre találkoztok.`, level: 2 },
+  { id: 361, cat: "Távoli", mood: "tavoli", title: "Közös Dal", desc: `Válassz egy dalt, és küldd el. Egy megbeszélt időben hallgassátok meg egyszerre, majd írjátok meg, mire gondoltatok.`, level: 1 }
 
 ];
 
@@ -828,13 +1481,14 @@ const MOOD_TOTAL  = 5;
 const TAVOLI_CATS = ['Fantázia','Napközbeni','Távoli'];
 
 const moodFilters = {
-    jatekos: { cats: ['Játékos','Roleplay','Public Edge'],                  levels: [1,2,3] },
+    jatekos: { cats: ['Játékos','Roleplay','Nyilvános'],                  levels: [1,2,3] },
     intim:   { cats: ['Romantikus','Szenzoros','Sensory','Érzéki','Mély'],  levels: [1,2]   },
     vad:     { cats: ['Vad','Hardcore','BDSM-lite','Direkt'],               levels: [2,3]   },
     mely:    { cats: ['Mély','Psychology','Romantikus'],                    levels: [1,2]   },
     lassu:   { cats: ['Romantikus','Sensory','Szenzoros','Érzéki'],         levels: [1]     }
 };
 
+function moodLabelHTML(k){ const t=moodLabels[k]; const e=[...t][0]; return ICONS[e]?ico(e)+' '+t.slice(e.length).trim():t; }
 const moodLabels = {
     jatekos: '😈 Játékos',
     intim:   '🌹 Intim',
@@ -858,11 +1512,32 @@ const seriesDefinitions = {
 };
 
 const tavoliModes = {
-    napkozbeni: { cats: ['Napközbeni'],                             count: 5 },
-    fantazia:   { cats: ['Fantázia'],                               count: 5 },
-    este:       { cats: ['Távoli'],       levels: [1,2],            count: 5 },
-    mely:       { cats: ['Mély'],                                   count: 5 },
-    vegyes:     { cats: ['Fantázia','Napközbeni','Távoli','Mély'],  count: 6 }
+    napkozbeni: {
+        cats:  ['Napközbeni'],
+        count: 5,
+        label: 'Napközbeni izgalom'
+    },
+    fantazia: {
+        cats:  ['Fantázia'],
+        count: 5,
+        label: 'Erotikus fantázia'
+    },
+    este: {
+        cats:   ['Távoli'],
+        levels: [1, 2],
+        count:  5,
+        label:  'Esti rituálé'
+    },
+    mely: {
+        cats:  ['Mély'],
+        count: 5,
+        label: 'Mély kommunikáció'
+    },
+    vegyes: {
+        cats:  ['Fantázia', 'Napközbeni', 'Távoli'],
+        count: 6,
+        label: 'Vegyes csomag'
+    }
 };
 
 
@@ -883,6 +1558,7 @@ function saveFavorites() {
 }
 
 function addToFavorites(task) {
+    if (activeProgram) return;
     if (!favorites.find(f => f.id === task.id)) {
         favorites.push({ id: task.id, title: task.title, cat: task.cat });
         saveFavorites();
@@ -905,13 +1581,13 @@ function renderFavorites() {
     const list = document.getElementById('fav-list');
     if (!list) return;
     if (favorites.length === 0) {
-        list.innerHTML = '<div class="fav-empty">Még nincsenek kedvencek.<br>Nyomj 🔥-t egy feladatnál.</div>';
+        list.innerHTML = '<div class="fav-empty">Még nincsenek kedvencek.<br>Nyomj a lángra egy feladatnál.</div>';
         return;
     }
     list.innerHTML = favorites.map(f => `
         <div class="fav-item" onclick="playFavorite(${f.id})">
             <div class="fav-item-info">
-                <div class="fav-item-cat">${f.cat}</div>
+                <div class="fav-item-cat">${catName(f.cat)}</div>
                 <div class="fav-item-title">${f.title}</div>
             </div>
             <button class="fav-item-del" onclick="event.stopPropagation();removeFromFavorites(${f.id})">✕</button>
@@ -982,6 +1658,88 @@ function finishOnboard() {
     loadFeedback();
 }
 
+
+// ═══════════════════════════════════════════════════════
+//  HAMBURGER MENÜ
+// ═══════════════════════════════════════════════════════
+function openMenu() {
+    document.getElementById('side-menu').classList.add('open');
+    document.getElementById('menu-overlay').classList.add('open');
+    // Aktív hangulat mutatása
+    const badge = document.getElementById('menu-mood-badge');
+    if (selectedMood && moodLabels[selectedMood]) {
+        badge.innerHTML   = moodLabelHTML(selectedMood);
+        badge.style.display = 'block';
+    } else {
+        badge.style.display = 'none';
+    }
+}
+
+function closeMenu() {
+    document.getElementById('side-menu').classList.remove('open');
+    document.getElementById('menu-overlay').classList.remove('open');
+}
+
+// ═══════════════════════════════════════════════════════
+//  SWIPE GESZTUS
+// ═══════════════════════════════════════════════════════
+let swipeStartX = 0;
+let swipeStartY = 0;
+let swipeActive = false;
+
+document.addEventListener('DOMContentLoaded', () => {
+    const card = document.getElementById('task-card');
+    if (!card) return;
+
+    card.addEventListener('touchstart', e => {
+        swipeStartX = e.touches[0].clientX;
+        swipeStartY = e.touches[0].clientY;
+        swipeActive = true;
+    }, { passive: true });
+
+    card.addEventListener('touchend', e => {
+        if (!swipeActive) return;
+        const dx = e.changedTouches[0].clientX - swipeStartX;
+        const dy = e.changedTouches[0].clientY - swipeStartY;
+
+        // Csak ha vízszintes mozgás és legalább 60px
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+            if (dx < 0) {
+                // Balra húzás = következő feladat
+                card.classList.add('swipe-left');
+                setTimeout(() => {
+                    card.classList.remove('swipe-left');
+                    nextTask();
+                }, 280);
+            } else {
+                // Jobbra húzás = kedvencekhez adás + következő
+                card.classList.add('swipe-right');
+                setTimeout(() => {
+                    card.classList.remove('swipe-right');
+                    // Jobbra = kedvenc
+                    const title = document.getElementById('task-title').innerText;
+                    const task  = tasksDatabase.find(t => t.title === title);
+                    if (task) {
+                        addToFavorites(task);
+                        // Visszajelzés
+                        const hint = document.getElementById('swipe-hint');
+                        if (hint) {
+                            hint.textContent = 'Kedvencekhez adva';
+                            hint.style.color = 'var(--gold)';
+                            setTimeout(() => {
+                                hint.textContent = '← húzd a következőhöz →';
+                                hint.style.color = '';
+                            }, 1500);
+                        }
+                    }
+                    nextTask();
+                }, 280);
+            }
+        }
+        swipeActive = false;
+    }, { passive: true });
+});
+
 // ═══════════════════════════════════════════════════════
 //  SZÁMOLÓGÉP
 // ═══════════════════════════════════════════════════════
@@ -999,6 +1757,7 @@ function unlock() {
         document.getElementById('ghost-app').classList.add('hidden');
         if (navigator.vibrate) navigator.vibrate([100,50,200]);
         if (checkStoredLicense()) {
+            ensureConsent();
             loadFeedback();
             loadFavorites();
             loadLastSession();
@@ -1017,7 +1776,7 @@ function unlock() {
 function hideAllScreens() {
     ['ghost-app','license-screen','mood-screen','tavoli-screen',
      'series-screen','main-app','pair-screen','timer-overlay',
-     'favorites-screen','onboard-screen'].forEach(id => {
+     'favorites-screen','onboard-screen','progress-screen','programs-screen','tips-screen','cards-screen','map-screen'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
     });
@@ -1025,7 +1784,10 @@ function hideAllScreens() {
 function showMainApp() {
     hideAllScreens();
     document.getElementById('main-app').classList.remove('hidden');
-    updateActiveMoodBar();
+    // Csak ha nem sorozat/páros módban vagyunk
+    if (!activeSeries && myRole !== 'iranyito' && myRole !== 'befogado') {
+        updateActiveMoodBar();
+    }
 }
 function showMoodScreen() {
     hideAllScreens();
@@ -1045,11 +1807,52 @@ function showPairScreen() {
 }
 function safeWord() {
     stopTimer();
+    // Ne dobja ki - overlay mutatása
+    document.getElementById('stop-overlay').classList.remove('hidden');
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+}
+
+function resumeGame() {
+    // Folytatás - overlay elrejtése
+    document.getElementById('stop-overlay').classList.add('hidden');
+}
+
+function exitGame() {
+    // Valódi kilépés - számológéphez
+    document.getElementById('stop-overlay').classList.add('hidden');
+    stopTimer();
     if (pollTimer) clearInterval(pollTimer);
+    // Reset
+    activeSeries  = null;
+    seriesQueue   = [];
+    seriesStep    = 0;
+    selectedMood  = null;
+    moodStep      = 0;
+    myRole        = null;
+    pairCode      = null;
     hideAllScreens();
     document.getElementById('ghost-app').classList.remove('hidden');
     document.getElementById('calc-display').innerText = '0';
     inputBuffer = '';
+}
+
+function restartGame() {
+    // Új este - reset és hangulat választó
+    document.getElementById('stop-overlay').classList.add('hidden');
+    stopTimer();
+    if (pollTimer) clearInterval(pollTimer);
+    activeSeries  = null;
+    seriesQueue   = [];
+    seriesStep    = 0;
+    selectedMood  = null;
+    moodStep      = 0;
+    myRole        = null;
+    pairCode      = null;
+    seenIds       = [];
+    document.querySelectorAll('.mood-opt').forEach(el => el.classList.remove('selected'));
+    document.getElementById('series-progress').style.display = 'none';
+    hideAllScreens();
+    document.getElementById('mood-screen').classList.remove('hidden');
 }
 
 // ═══════════════════════════════════════════════════════
@@ -1066,6 +1869,7 @@ function skipMood() {
     showMainApp();
 }
 function startWithMood() {
+    activeProgram = null;
     moodStep = 1;
     showMainApp();
     updateActiveMoodBar();
@@ -1080,19 +1884,29 @@ function startWithMood() {
     nextTask();
 }
 function changeMood() {
+    activeProgram = null;
     selectedMood = null;
     moodStep = 0;
     document.querySelectorAll('.mood-opt').forEach(el => el.classList.remove('selected'));
     document.getElementById('series-progress').style.display = 'none';
     showMoodScreen();
 }
+
+function applyMoodBg(){
+    const m=document.getElementById('main-app'); if(!m) return;
+    ['jatekos','intim','vad','mely','lassu'].forEach(k=>m.classList.remove('bg-'+k));
+    const map={'jatekos':'jatekos','játékos':'jatekos','intim':'intim','vad':'vad','mely':'mely','mély':'mely','lassu':'lassu','lassú':'lassu'};
+    const k=map[String(typeof selectedMood!=='undefined'?selectedMood:'').toLowerCase()];
+    if(k) m.classList.add('bg-'+k);
+}
 function updateActiveMoodBar() {
+    applyMoodBg();
     const bar   = document.getElementById('active-mood-bar');
     const label = document.getElementById('active-mood-label');
     if (!bar || !label) return;
     if (selectedMood && moodLabels[selectedMood]) {
         bar.style.display   = 'flex';
-        label.textContent   = moodLabels[selectedMood];
+        label.innerHTML   = moodLabelHTML(selectedMood);
     } else {
         bar.style.display   = 'none';
     }
@@ -1141,7 +1955,18 @@ function pickTask(pool) {
 }
 
 function nextTask() {
-    if (activeSeries) { seriesStep++; _showCurrentSeriesTask(); return; }
+    if (activeProgram) return nextProgramStep();
+    if (activeSeries) {
+        seriesStep++;
+        if (activeSeries.startsWith('tavoli_')) {
+            _showCurrentTavoliTask();
+        } else {
+            _showCurrentSeriesTask();
+        }
+        return;
+    }
+    // Páros módban az Irányító saját küldő funkcióját használja
+    if (myRole === 'iranyito') { sendTaskToBefogado(); return; }
     stopTimer();
     const veto = document.getElementById('veto-btn');
     if (veto) { veto.style.display='block'; veto.onclick=vetoTask; }
@@ -1157,7 +1982,7 @@ function nextTask() {
         writeSharedTask(task);
         const b = document.getElementById('action-btn');
         const orig = b.innerText;
-        setTimeout(() => { b.innerText = '✓ ELKÜLDVE'; }, 300);
+        setTimeout(() => { b.innerText = 'ELKÜLDVE'; }, 300);
         setTimeout(() => { b.innerText = 'KÖVETKEZŐ'; }, 1800);
     }
     if (selectedMood) {
@@ -1167,6 +1992,7 @@ function nextTask() {
 }
 
 function vetoTask() {
+    if (activeProgram) return;
     stopTimer();
     const pool    = getPool();
     const current = document.getElementById('task-title').innerText;
@@ -1195,16 +2021,20 @@ function updateMoodProgress() {
 }
 
 function showTask(task) {
+    try{ trackTask(task); }catch(e){}
     const card = document.getElementById('task-card');
     card.classList.add('transitioning');
     setTimeout(() => {
-        document.getElementById('category-label').innerText = '— ' + task.cat.toUpperCase() + ' —';
+        const catLabel = activeSeries && activeSeries.startsWith('tavoli_')
+        ? (tavoliModes[activeSeries.replace('tavoli_','')] || {}).label || catName(task.cat)
+        : catName(task.cat);
+        document.getElementById('category-label').innerText = '— ' + catLabel.toUpperCase() + ' —';
         document.getElementById('task-title').innerText     = task.title;
         document.getElementById('task-desc').innerText      = task.desc;
         const tb = document.getElementById('time-badge');
         if (task.time && task.time > 0) {
             const m = Math.floor(task.time/60), s = task.time%60;
-            tb.innerText = s > 0 ? m+'p '+s+'mp' : m+' perc';
+            tb.innerHTML = ic2('timer')+' Időzítő indítása · '+(s > 0 ? m+'p '+s+'mp' : m+' perc');
             tb.classList.remove('hidden');
             tb.onclick = () => startTimer(task.time);
         } else {
@@ -1251,6 +2081,7 @@ function loadFeedback() {
 //  SOROZATOK
 // ═══════════════════════════════════════════════════════
 function startSeries(name) {
+    activeProgram = null;
     const def = seriesDefinitions[name];
     if (!def) return;
     activeSeries = name; seriesStep = 0; seriesQueue = [];
@@ -1272,14 +2103,118 @@ function startSeries(name) {
 }
 
 function startTavoli(name) {
+    activeProgram = null;
     const mode = tavoliModes[name];
     if (!mode) return;
-    activeSeries = 'tavoli_'+name; seriesStep = 0; seriesQueue = [];
-    const pool = tasksDatabase.filter(t => mode.cats.includes(t.cat) && (!mode.levels||mode.levels.includes(t.level)));
-    const sh = [...pool].sort(()=>Math.random()-0.5);
-    for (let i=0;i<mode.count&&i<sh.length;i++) seriesQueue.push(sh[i].id);
+    activeSeries = 'tavoli_' + name;
+    seriesStep   = 0;
+    seriesQueue  = [];
+
+    // SZIGORÚ szűrés - csak a megadott kategóriák
+    const pool = tasksDatabase.filter(t => {
+        if (!mode.cats.includes(t.cat)) return false;
+        if (mode.levels && !mode.levels.includes(t.level)) return false;
+        return true;
+    });
+
+    if (pool.length === 0) {
+        alert('Nincs feladat ebben a kategóriában!');
+        activeSeries = null;
+        return;
+    }
+
+    // Véletlenszerű sorrend, ismétlés nélkül
+    const shuffled = [...pool].sort(() => Math.random() - 0.5);
+    const count    = Math.min(mode.count, shuffled.length);
+    for (let i = 0; i < count; i++) {
+        seriesQueue.push(shuffled[i].id);
+    }
+
     showMainApp();
-    _showCurrentSeriesTask();
+    _showCurrentTavoliTask();
+}
+
+function _showCurrentTavoliTask() {
+    if (seriesStep >= seriesQueue.length) {
+        _endSeries();
+        return;
+    }
+
+    const task = tasksDatabase.find(t => t.id === seriesQueue[seriesStep]);
+    if (!task) { _endSeries(); return; }
+
+    // Feladat megjelenítése
+    showTask(task);
+    _renderSeriesProgress();
+
+    const btn  = document.getElementById('action-btn');
+    const veto = document.getElementById('veto-btn');
+    const isLast = seriesStep >= seriesQueue.length - 1;
+
+    // Ha páros módban van → "Elküldöm" gomb
+    if (pairCode && myRole === 'iranyito') {
+        btn.innerText     = 'ELKÜLDÖM A PÁROMNAK';
+        btn.style.opacity = '1';
+        btn.onclick       = () => {
+            writeSharedTask(task);
+            btn.innerText     = 'ELKÜLDVE';
+            btn.style.opacity = '0.6';
+            setTimeout(() => {
+                seriesStep++;
+                _showCurrentTavoliTask();
+            }, 1500);
+        };
+    } else if (pairCode && myRole !== 'iranyito') {
+        // Befogadó látja de nem küldhet
+        btn.innerText     = isLast ? 'BEFEJEZÉS' : 'KÖVETKEZŐ →';
+        btn.style.opacity = '1';
+        btn.onclick       = () => { seriesStep++; _showCurrentTavoliTask(); };
+    } else {
+        // Nincs páros mód - mutatja hogy kell párosítani
+        btn.innerText     = isLast ? 'BEFEJEZÉS' : 'KÖVETKEZŐ →';
+        btn.style.opacity = '1';
+        btn.onclick       = () => { seriesStep++; _showCurrentTavoliTask(); };
+
+        // Info a veto helyén ha nincs páros
+        if (!pairCode) {
+            veto.style.display = 'block';
+            veto.innerText     = 'Páros módban küldheted el';
+            veto.onclick       = () => { closeMenu && closeMenu(); showPairScreen(); };
+        }
+    }
+
+    // Veto - újat kérek
+    if (pairCode && myRole === 'iranyito') {
+        veto.style.display = 'block';
+        veto.innerText     = 'Másik feladatot küldök';
+        veto.onclick = () => {
+            // Új feladatot húz - SZIGORÚAN ugyanabból a kategóriából
+            const modeName = activeSeries.replace('tavoli_', '');
+            const mode2    = tavoliModes[modeName];
+            if (!mode2) return;
+            const pool2 = tasksDatabase.filter(t =>
+                mode2.cats.includes(t.cat) &&
+                (!mode2.levels || mode2.levels.includes(t.level)) &&
+                !seriesQueue.includes(t.id)
+            );
+            if (pool2.length > 0) {
+                const newTask = pool2[Math.floor(Math.random() * pool2.length)];
+                seriesQueue[seriesStep] = newTask.id;
+                _showCurrentTavoliTask();
+            } else {
+                // Ha kifogyott, újrakeveri az eredetieket
+                const pool3 = tasksDatabase.filter(t =>
+                    mode2.cats.includes(t.cat) &&
+                    (!mode2.levels || mode2.levels.includes(t.level))
+                );
+                if (pool3.length > 0) {
+                    const newTask = pool3[Math.floor(Math.random() * pool3.length)];
+                    seriesQueue[seriesStep] = newTask.id;
+                    _showCurrentTavoliTask();
+                }
+            }
+        };
+    }
 }
 
 function _showCurrentSeriesTask() {
@@ -1296,7 +2231,14 @@ function _showCurrentSeriesTask() {
     if (veto) veto.style.display = 'none';
 }
 
-function _nextSeriesTask() { seriesStep++; _showCurrentSeriesTask(); }
+function _nextSeriesTask() {
+    seriesStep++;
+    if (activeSeries && activeSeries.startsWith('tavoli_')) {
+        _showCurrentTavoliTask();
+    } else {
+        _showCurrentSeriesTask();
+    }
+}
 
 function _renderSeriesProgress() {
     const prog = document.getElementById('series-progress');
@@ -1311,10 +2253,11 @@ function _renderSeriesProgress() {
 }
 
 function _endSeries() {
+    try{ trackSeriesDone(); }catch(e){}
     activeSeries = null; seriesStep = 0; seriesQueue = [];
     document.getElementById('series-progress').style.display = 'none';
-    document.getElementById('task-title').innerText   = 'Vége 🌙';
-    document.getElementById('task-desc').innerText    = 'A sorozat véget ért. Reméljük jól telt az est!';
+    document.getElementById('task-title').innerText   = 'Vége';
+    document.getElementById('task-desc').innerText    = 'A sorozat véget ért. Ma este ' + (loadStats().days[todayKey()]||0) + ' feladatot csináltatok végig. Reméljük jól telt az est!';
     document.getElementById('category-label').innerText = '— BEFEJEZVE —';
     document.getElementById('feedback-row').style.display = 'none';
     const btn  = document.getElementById('action-btn');
@@ -1351,7 +2294,12 @@ function startTimer(seconds) {
             timerSeconds = 0;
             updateTimerDisplay();
             if (navigator.vibrate) navigator.vibrate([200,100,200,100,400]);
-            stopTimer(); return;
+            playChime();
+            const tl = document.querySelector('#timer-overlay .timer-label'); const old = tl ? tl.textContent : '';
+            if (tl) tl.textContent = 'LETELT';
+            clearInterval(timerInterval); timerInterval = null;
+            setTimeout(() => { stopTimer(); if (tl) tl.textContent = old; }, 3000);
+            return;
         }
         updateTimerDisplay();
         ring.style.strokeDashoffset = circ * (1 - timerSeconds/total);
@@ -1386,36 +2334,84 @@ function getPairCode() {
     return v.padStart(4, '0');
 }
 function joinAsIranyito() {
+    activeProgram = null;
     const code = getPairCode(); if (!code) return;
     pairCode = code; myRole = 'iranyito';
     clearSharedTask();
     showMainApp();
     updateRoleBadge();
-    // Visszajelzés - feladat gomb aktiválása
-    const btn = document.getElementById('action-btn');
-    btn.innerText = 'KÜLDJ FELADATOT';
-    btn.onclick   = nextTask;
-    btn.style.opacity = '1';
-    document.getElementById('veto-btn').style.display = 'none';
+    setupIranyitoUI();
     if (navigator.vibrate) navigator.vibrate([100,50,100]);
 }
+
+function setupIranyitoUI() {
+    // Kártya
+    document.getElementById('category-label').innerText = '— IRÁNYÍTÓ —';
+    document.getElementById('task-title').innerText = 'Te irányítasz';
+    document.getElementById('task-desc').innerText  = 'Válassz hangulatot és intenzitást, majd nyomj a gombra. A feladat azonnal megjelenik a Befogadónál.';
+    document.getElementById('time-badge').classList.add('hidden');
+    document.getElementById('feedback-row').style.display = 'none';
+    // Gomb
+    const btn = document.getElementById('action-btn');
+    btn.innerText     = 'FELADAT KÜLDÉSE';
+    btn.onclick       = sendTaskToBefogado;
+    btn.style.opacity = '1';
+    // Veto gomb átnevezése
+    const veto = document.getElementById('veto-btn');
+    veto.style.display = 'block';
+    veto.innerText     = 'Másik feladatot küldök';
+    veto.onclick       = sendTaskToBefogado;
+}
+
+function sendTaskToBefogado() {
+    try{ const _s=loadStats(); _s.sent=(_s.sent||0)+1; saveStats(_s); }catch(e){}
+    const task = pickTask(getPool());
+    if (!task) return;
+    seenIds.push(task.id);
+    saveLastSession();
+    showTask(task);
+    writeSharedTask(task);
+    // Gomb visszajelzés
+    const btn = document.getElementById('action-btn');
+    btn.innerText = 'ELKÜLDVE';
+    btn.style.opacity = '0.7';
+    setTimeout(() => {
+        btn.innerText     = 'ÚJABB FELADAT';
+        btn.style.opacity = '1';
+        btn.onclick       = sendTaskToBefogado;
+    }, 2000);
+    if (navigator.vibrate) navigator.vibrate([50,50,100]);
+}
 function joinAsBefogado() {
+    activeProgram = null;
     const code = getPairCode(); if (!code) return;
     pairCode = code; myRole = 'befogado';
     showMainApp();
     updateRoleBadge();
+    setupBefogadoUI(code);
     startPolling();
-    // Visszajelzés
-    document.getElementById('task-title').innerText = 'Várakozás...';
-    document.getElementById('task-desc').innerText  = 'Az Irányító hamarosan küld egy feladatot. Kód: ' + code;
-    document.getElementById('category-label').innerText = '— BEFOGADÓ —';
     if (navigator.vibrate) navigator.vibrate([100,50,100]);
+}
+
+function setupBefogadoUI(code) {
+    document.getElementById('category-label').innerText = '— BEFOGADÓ —';
+    document.getElementById('task-title').innerText     = 'Várakozás...';
+    document.getElementById('task-desc').innerText      = 'Az Irányító hamarosan küld egy feladatot. Közös kód: ' + code;
+    document.getElementById('time-badge').classList.add('hidden');
+    document.getElementById('feedback-row').style.display = 'none';
+    // Gombok letiltása
+    const btn  = document.getElementById('action-btn');
+    const veto = document.getElementById('veto-btn');
+    btn.innerText     = 'Várakozás...';
+    btn.style.opacity = '0.4';
+    btn.onclick       = null;
+    veto.style.display = 'none';
 }
 function updateRoleBadge() {
     const st = document.getElementById('status-text');
     if (myRole==='iranyito') st.innerHTML='<span style="color:var(--gold);letter-spacing:2px">IRÁNYÍTÓ</span>';
     else if (myRole==='befogado') st.innerHTML='<span style="color:#aaa;letter-spacing:2px">BEFOGADÓ</span>';
-    else st.textContent='CONNECTED';
+    else st.textContent='KÉSZ';
     if (myRole==='befogado') {
         document.getElementById('action-btn').textContent='VÁROK...';
         document.getElementById('action-btn').style.opacity='0.5';
@@ -1464,13 +2460,492 @@ async function checkForNewTask() {
     showIncomingTask(data);
 }
 function showIncomingTask(data) {
-    document.getElementById('task-title').innerText = data.title;
-    document.getElementById('task-desc').innerText  = data.desc;
+    try{ trackTask({id:data.taskId}); }catch(e){}
+    // Feladat megjelenítése
+    document.getElementById('category-label').innerText = '— ' + catName(data.cat || 'FELADAT').toUpperCase() + ' —';
+    document.getElementById('task-title').innerText     = data.title;
+    document.getElementById('task-desc').innerText      = data.desc;
     const tb = document.getElementById('time-badge');
-    if (data.time > 0) { tb.innerText=Math.floor(data.time/60)+' perc'; tb.classList.remove('hidden'); }
-    else tb.classList.add('hidden');
+    if (data.time && data.time > 0) {
+        const m = Math.floor(data.time/60);
+        tb.innerHTML = ic2('timer')+' Időzítő indítása · '+m+' perc';
+        tb.classList.remove('hidden');
+        tb.onclick = () => startTimer(data.time);
+    } else {
+        tb.classList.add('hidden');
+    }
+    // Feedback gombok visszahozása
+    const fr = document.getElementById('feedback-row');
+    if (fr) fr.style.display = 'flex';
+    // Gomb - "Megkaptam"
+    const btn  = document.getElementById('action-btn');
+    const veto = document.getElementById('veto-btn');
+    btn.innerText     = 'MEGKAPTAM';
+    btn.style.opacity = '1';
+    btn.onclick       = () => {
+        btn.innerText     = 'Következő feladatra várok...';
+        btn.style.opacity = '0.4';
+        btn.onclick       = null;
+        veto.style.display = 'none';
+    };
+    veto.innerText     = 'Újat kérek';
+    veto.style.display = 'block';
+    veto.onclick       = () => {
+        // Jelez az Irányítónak hogy újat kér
+        localStorage.setItem('edge_veto_' + pairCode, Date.now().toString());
+        setupBefogadoUI(pairCode);
+    };
+    if (navigator.vibrate) navigator.vibrate([200,100,200,100,200]);
+}
+
+/* ── FÜLSOR + BETŰMÉRET ── */
+ICONS['gear']='<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>';
+function ico2(k){ return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[k]+'</svg>'; }
+function setFontSize(n){
+    const h=document.documentElement; h.classList.remove('fs-1','fs-2'); if(n>0) h.classList.add('fs-'+n);
+    try{ localStorage.setItem('edge_fs', String(n)); }catch(e){}
+    [0,1,2].forEach(i=>{ const b=document.getElementById('fs-'+i); if(b) b.classList.toggle('on', i===n); });
+}
+function openSettings(){ document.getElementById('set-overlay').classList.add('open'); document.getElementById('set-sheet').classList.add('open'); }
+function closeSettings(){ document.getElementById('set-overlay').classList.remove('open'); document.getElementById('set-sheet').classList.remove('open'); }
+(function initTabs(){
+    let fs=0; try{ fs=parseInt(localStorage.getItem('edge_fs')||'0',10)||0; }catch(e){}
+    setFontSize(fs);
+    document.getElementById('si-fav').innerHTML=ico('\u{1F525}');
+    document.getElementById('si-ser').innerHTML=ico('\u{1F4CB}');
+    const tabs=[
+        {id:'game', label:'Játék',    icon:'\u{1F3B4}', go:()=>showMainApp()},
+        {id:'mood', label:'Hangulat', icon:'\u{1F339}', go:()=>changeMood()},
+        {id:'tavoli',label:'Távoli',  icon:'\u{1F4F1}', go:()=>showTavoliScreen()},
+        {id:'pair', label:'Páros',    icon:'\u{1F517}', go:()=>showPairScreen()},
+        {id:'set',  label:'Még',      icon:'gear',       go:()=>openSettings()}
+    ];
+    const box=document.getElementById('tabbar-in');
+    tabs.forEach(t=>{
+        const b=document.createElement('button'); b.id='tab-'+t.id;
+        b.innerHTML=(t.icon==='gear'?ico2('gear'):ico(t.icon))+'<span>'+t.label+'</span>';
+        b.onclick=()=>{ if(navigator.vibrate) navigator.vibrate(8); t.go(); };
+        box.appendChild(b);
+    });
+    const map={'main-app':'game','mood-screen':'mood','tavoli-screen':'tavoli','pair-screen':'pair','favorites-screen':'x','series-screen':'x','progress-screen':'x','programs-screen':'x','tips-screen':'x','cards-screen':'x','map-screen':'x'};
+    function refresh(){
+        let cur=null;
+        for(const id in map){ const el=document.getElementById(id); if(el && !el.classList.contains('hidden')){ cur=map[id]; break; } }
+        const tb=document.getElementById('tabbar');
+        tb.classList.toggle('show', !!cur); document.body.classList.toggle('has-tabs', !!cur);
+        tabs.forEach(t=>document.getElementById('tab-'+t.id).classList.toggle('on', t.id===cur));
+    }
+    const mo=new MutationObserver(refresh);
+    Object.keys(map).forEach(id=>{ const el=document.getElementById(id); if(el) mo.observe(el,{attributes:true,attributeFilter:['class']}); });
+    refresh();
+})();
+
+/* ── HOZZÁJÁRULÁS + MENTÉS ── */
+ICONS['info']='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>';
+ICONS['refresh']='<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>';
+ICONS['down']='<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>';
+ICONS['up']='<path d="M12 16V5M7 9l5-5 5 5M5 20h14"/>';
+ICONS['shield']='<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>';
+ICONS['18']='<circle cx="12" cy="12" r="9"/><path d="M8 9v6M13.5 9h2.5a1.5 1.5 0 0 1 0 3h-2a1.5 1.5 0 0 0 0 3h2.5"/>';
+function ic2(k){ return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[k]+'</svg>'; }
+(function(){
+    const set=(id,h)=>{ const e=document.getElementById(id); if(e) e.innerHTML=h; };
+    set('cs1','<b style="color:#d4af37;font-size:1.05rem;letter-spacing:0">18+</b>'); set('cs2',ico('\u{1F517}')); set('cs3',ic2('shield')); set('cs4',ic2('info')); set('cs5',ico('\u{1F4F1}'));
+    set('si-ref',ic2('refresh')); set('si-pg',ic2('star')); set('si-cd',ico('\u{1F3B4}')); set('si-mp',ic2('mapi')); set('si-tip',ic2('bulb')); set('si-prg',ic2('moonstar')); set('si-exp',ic2('down')); set('si-imp',ic2('up')); set('si-info',ic2('info'));
+})();
+function consentDone(){ try{ return localStorage.getItem('edge_consent')==='1'; }catch(e){ return false; } }
+function showConsent(viewOnly){
+    const c=document.getElementById('consent'); c.classList.add('show');
+    const done=viewOnly||consentDone();
+    document.getElementById('consent-chk').style.display=done?'none':'flex';
+    const g=document.getElementById('consent-go'); g.disabled=!done; g.textContent=done?'BEZÁR':'RENDBEN';
+    c.dataset.view=done?'1':'';
+}
+function acceptConsent(){
+    if(!document.getElementById('consent').dataset.view){ try{ localStorage.setItem('edge_consent','1'); }catch(e){} }
+    document.getElementById('consent').classList.remove('show');
+    setTimeout(maybeTour,400);
+}
+function ensureConsent(){ if(!consentDone()) showConsent(false); }
+const BACKUP_KEYS=['edge_map','edge_wishes','edge_stats','edge_favorites','edge_feedback','edge_fs','edge_onboard_done','edge_last_session'];
+function exportData(){
+    const out={app:'planner',v:1,date:new Date().toISOString(),data:{}};
+    BACKUP_KEYS.forEach(k=>{ try{ const v=localStorage.getItem(k); if(v!==null) out.data[k]=v; }catch(e){} });
+    const blob=new Blob([JSON.stringify(out)],{type:'application/json'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+    a.download='planner-mentes-'+new Date().toISOString().slice(0,10)+'.json';
+    document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+    document.getElementById('set-msg').textContent='A mentés elkészült.';
+}
+function importData(inp){
+    const f=inp.files&&inp.files[0]; if(!f) return;
+    const r=new FileReader();
+    r.onload=()=>{ try{
+        const o=JSON.parse(r.result); if(o.app!=='planner'||!o.data) throw 0;
+        BACKUP_KEYS.forEach(k=>{ if(typeof o.data[k]==='string') localStorage.setItem(k,o.data[k]); });
+        loadFavorites(); loadFeedback();
+        let fs=parseInt(o.data.edge_fs||'0',10)||0; setFontSize(fs);
+        document.getElementById('set-msg').textContent='Visszaállítva.';
+    }catch(e){ document.getElementById('set-msg').textContent='Ez nem érvényes mentés-fájl.'; } inp.value=''; };
+    r.readAsText(f);
+}
+
+/* ── HANG / REZGÉS ── */
+ICONS['timer']='<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>';
+let soundOn=true; try{ soundOn=localStorage.getItem('edge_snd')!=='0'; }catch(e){}
+(function(){
+    const orig=navigator.vibrate ? navigator.vibrate.bind(navigator) : null;
+    try{ Object.defineProperty(navigator,'vibrate',{configurable:true,value:function(p){ return (soundOn&&orig)?orig(p):false; }}); }catch(e){}
+    const b=document.getElementById('snd-btn'); if(b) b.classList.toggle('on',soundOn);
+})();
+function toggleSound(){
+    soundOn=!soundOn; try{ localStorage.setItem('edge_snd',soundOn?'1':'0'); }catch(e){}
+    document.getElementById('snd-btn').classList.toggle('on',soundOn);
+    if(soundOn){ playChime(); if(navigator.vibrate) navigator.vibrate(40); }
+}
+function playChime(){
+    if(!soundOn) return;
+    try{
+        const A=window.AudioContext||window.webkitAudioContext; if(!A) return;
+        const c=new A(); const t=c.currentTime;
+        [[660,0],[880,.22],[1320,.46]].forEach(([f,d])=>{
+            const o=c.createOscillator(), g=c.createGain(); o.type='sine'; o.frequency.value=f;
+            g.gain.setValueAtTime(0,t+d); g.gain.linearRampToValueAtTime(.18,t+d+.03); g.gain.exponentialRampToValueAtTime(.0001,t+d+1.2);
+            o.connect(g); g.connect(c.destination); o.start(t+d); o.stop(t+d+1.3);
+        });
+        setTimeout(()=>{ try{c.close();}catch(e){} },2500);
+    }catch(e){}
+}
+
+/* ── BEMUTATÓ ── */
+ICONS['swipe']='<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>';
+const TOUR=[
+ {i:'swipe',t:'Lapozás',p:'Húzd az ujjad balra a következő feladathoz. Jobbra húzva a feladat a kedvencekhez kerül.'},
+ {i:'\u{1F525}',t:'Visszajelzés',p:'A láng, a pipa és az X gombbal jelezheted, mennyire tetszett egy feladat. Az app tanul belőle.'},
+ {i:'\u{1F339}',t:'Hangulat és erő',p:'Az alsó sávban válthatsz hangulatot, a csúszkával pedig az intenzitást állíthatod.'},
+ {i:'shield',t:'Te irányítasz',p:'A STOP gomb bármikor megáll, és onnan tudtok folytatni, kilépni vagy újrakezdeni. Bármelyik feladatot kihagyhatjátok.'}
+];
+let tourStep=0;
+function tourSeen(){ try{ return localStorage.getItem('edge_tour')==='1'; }catch(e){ return true; } }
+function maybeTour(){
+    if(tourSeen()||!consentDone()) return;
+    const m=document.getElementById('main-app'); if(!m||m.classList.contains('hidden')) return;
+    tourStep=0; renderTour(); document.getElementById('tour').classList.add('show');
+}
+function renderTour(){
+    const s=TOUR[tourStep];
+    document.getElementById('tour-ic').innerHTML=(ICONS[s.i]?ico2(s.i):ico(s.i));
+    document.getElementById('tour-t').textContent=s.t; document.getElementById('tour-p').textContent=s.p;
+    document.getElementById('tour-d').innerHTML=TOUR.map((_,i)=>'<i class="'+(i===tourStep?'on':'')+'"></i>').join('');
+    document.getElementById('tour-nx').textContent=tourStep===TOUR.length-1?'KEZDJÜK':'TOVÁBB';
+}
+function nextTour(){ if(tourStep>=TOUR.length-1) return endTour(); tourStep++; renderTour(); }
+function endTour(){ try{ localStorage.setItem('edge_tour','1'); }catch(e){} document.getElementById('tour').classList.remove('show'); }
+new MutationObserver(()=>setTimeout(maybeTour,400)).observe(document.getElementById('main-app'),{attributes:true,attributeFilter:['class']});
+
+/* ── KÖZÖS UTUNK: statisztika, jelvények, napi kihívás ── */
+ICONS['star']='<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>';
+ICONS['calendar']='<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>';
+ICONS['trophy']='<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8.5 20h7"/>';
+ICONS['crown']='<path d="M4 18l-1-10 5 4 4-7 4 7 5-4-1 10z"/>';
+ICONS['heart2']='<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>';
+const STAT_KEY='edge_stats';
+function loadStats(){ try{ const o=JSON.parse(localStorage.getItem(STAT_KEY)||'null'); if(o&&o.days) return o; }catch(e){} return {total:0,days:{},series:0,last:0,lastAt:0,sent:0}; }
+function saveStats(o){ try{ localStorage.setItem(STAT_KEY,JSON.stringify(o)); }catch(e){} }
+function todayKey(d){ d=d||new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function trackTask(task){
+    if(!task||task.id==null) return;
+    const st=loadStats(); const now=Date.now();
+    if(st.last===task.id && now-st.lastAt<4000) return;
+    st.last=task.id; st.lastAt=now; st.total++; if(task.cat){ st.cats=st.cats||{}; st.cats[task.cat]=(st.cats[task.cat]||0)+1; } const k=todayKey(); st.days[k]=(st.days[k]||0)+1;
+    saveStats(st);
+}
+function trackSeriesDone(){ const st=loadStats(); st.series=(st.series||0)+1; saveStats(st); }
+function streakDays(st){
+    let n=0; const d=new Date();
+    if(!st.days[todayKey(d)]) d.setDate(d.getDate()-1);
+    while(st.days[todayKey(d)]){ n++; d.setDate(d.getDate()-1); }
+    return n;
+}
+const LEVELS=[[0,'Kezdők'],[10,'Felfedezők'],[40,'Összehangoltak'],[100,'Elmélyültek'],[250,'Mesterek']];
+function levelInfo(t){
+    let i=0; for(let k=0;k<LEVELS.length;k++) if(t>=LEVELS[k][0]) i=k;
+    const nxt=LEVELS[i+1]; return {name:LEVELS[i][1],next:nxt?nxt[0]:null,nextName:nxt?nxt[1]:null,from:LEVELS[i][0]};
+}
+function fireCount(){ try{ return Object.values(feedbackData||{}).filter(v=>v==='fire').length; }catch(e){ return 0; } }
+function evenings(st){ return Object.keys(st.days).length; }
+const BADGES=[
+ {i:'star',   n:'Első feladat',      t:s=>s.total>=1},
+ {i:'timer',  n:'10 feladat',        t:s=>s.total>=10},
+ {i:'trophy', n:'50 feladat',        t:s=>s.total>=50},
+ {i:'crown',  n:'150 feladat',       t:s=>s.total>=150},
+ {i:'calendar',n:'3 közös este',     t:s=>evenings(s)>=3},
+ {i:'calendar',n:'7 közös este',     t:s=>evenings(s)>=7},
+ {i:'\u{1F339}',n:'Teljes est',      t:s=>(s.series||0)>=1},
+ {i:'\u{1F525}',n:'5 láng',          t:s=>fireCount()>=5},
+ {i:'heart2', n:'5 kedvenc',         t:s=>(typeof favorites!=='undefined'?favorites.length:0)>=5},
+ {i:'\u{1F4F1}',n:'Elküldött feladat',t:s=>(s.sent||0)>=1},
+ {i:'swipe',  n:'3 napos széria',    t:s=>streakDays(s)>=3},
+ {i:'\u{1F30A}',n:'Hosszú est',      t:s=>(s.days&&Object.values(s.days).some(v=>v>=8))}
+];
+function dailyTask(){
+    const pool=tasksDatabase.filter(t=>!TAVOLI_CATS.includes(t.cat));
+    const d=new Date(); let h=d.getFullYear()*372+d.getMonth()*31+d.getDate();
+    h=(h*2654435761)>>>0; return pool[h%pool.length];
+}
+function pgIcon(k){ return ICONS[k]?ico2(k):ico(k); }
+function showProgress(){ hideAllScreens(); document.getElementById('progress-screen').classList.remove('hidden'); renderProgress(); }
+function renderProgress(){
+    const st=loadStats(), lv=levelInfo(st.total), dt=dailyTask(), fires=fireCount(), streak=streakDays(st);
+    const pct=lv.next?Math.min(100,Math.round((st.total-lv.from)/(lv.next-lv.from)*100)):100;
+    const done=BADGES.filter(b=>b.t(st)).length;
+    document.getElementById('pg-body').innerHTML=
+     '<div class="pg-card"><div class="pg-lvl">'+lv.name+'</div><div class="pg-sub">Ti ketten</div>'+
+     '<div class="pg-bar"><i style="width:'+pct+'%"></i></div>'+
+     '<div class="pg-next">'+(lv.next?('Még '+(lv.next-st.total)+' feladat a(z) '+lv.nextName+' szintig'):'Elértétek a legmagasabb szintet')+'</div></div>'+
+     '<div class="pg-tiles"><div class="pg-tile"><b>'+st.total+'</b><span>Feladat</span></div>'+
+     '<div class="pg-tile"><b>'+streak+'</b><span>Napos széria</span></div>'+
+     '<div class="pg-tile"><b>'+fires+'</b><span>Láng</span></div></div>'+
+     '<div class="pg-h">Mai kihívás</div><div class="pg-card pg-daily"><h4></h4><p></p><button onclick="openDaily()">KIPRÓBÁLJUK</button></div>'+
+     tipHTML()+weeklyHTML(st)+recoHTML()+wishHTML()+
+     '<div class="pg-h">Jelvények · '+done+' / '+BADGES.length+'</div><div class="pg-badges">'+
+     BADGES.map(b=>'<div class="pg-badge'+(b.t(st)?'':' lock')+'">'+pgIcon(b.i)+'<div>'+b.n+'</div></div>').join('')+'</div>';
+    const q=document.querySelector('#pg-body .pg-daily'); q.querySelector('h4').textContent=dt.title; q.querySelector('p').textContent=dt.desc;
+}
+function openDaily(){
+    const t=dailyTask(); showMainApp();
+    setTimeout(()=>{ try{ if(typeof showTask==='function') showTask(t); }catch(e){} },50);
+}
+
+/* ── HETI ÖSSZEFOGLALÓ / AJÁNLÓ / KÍVÁNSÁGLISTA ── */
+const CAT_HU={'Psychology':'Pszichológia','Sensory':'Érzékelés','Hardcore':'Intenzív','Roleplay':'Szerepjáték','BDSM-lite':'Kontroll-játék','Direkt':'Direkt'};
+function catName(c){ return CAT_HU[c]||c; }
+function weekStats(st){
+    let tasks=0, days=0; const d=new Date();
+    for(let i=0;i<7;i++){ const n=st.days[todayKey(d)]||0; tasks+=n; if(n) days++; d.setDate(d.getDate()-1); }
+    return {tasks,days};
+}
+function topCat(st){
+    const c=st.cats||{}; let best=null,n=0; for(const k in c) if(c[k]>n){ n=c[k]; best=k; } return best;
+}
+function weeklyText(st){
+    const w=weekStats(st);
+    if(!w.tasks) return 'Ezen a héten még nem játszottatok. Egy rövid este is számít.';
+    return 'Ezen a héten '+w.tasks+' feladatot csináltatok végig, '+w.days+' különböző napon.'+(topCat(st)?' A legtöbbet a(z) '+catName(topCat(st))+' kategóriából választottátok.':'');
+}
+function weeklyHTML(st){
+    return '<div class="pg-h">Ez a hét</div><div class="pg-card"><p style="margin:0 0 12px;color:#cfc8b6;line-height:1.55">'+weeklyText(st)+'</p><button class="pg-sec" onclick="shareWeekly()">Megosztás a párommal</button></div>';
+}
+function shareWeekly(){
+    const t='Planner · '+weeklyText(loadStats());
+    if(navigator.share){ navigator.share({text:t}).catch(()=>{}); }
+    else if(navigator.clipboard){ navigator.clipboard.writeText(t).then(()=>toastMsg('Vágólapra másolva')).catch(()=>{}); }
+}
+function toastMsg(m){ const e=document.createElement('div'); e.textContent=m; e.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1a1410;color:#d4af37;border:1px solid rgba(212,175,55,.4);padding:10px 18px;border-radius:999px;z-index:500;font-size:.9rem'; document.body.appendChild(e); setTimeout(()=>e.remove(),1800); }
+function recommendTasks(){
+    const sig={}; const ids=new Set();
+    try{ favorites.forEach(f=>{ ids.add(f.id); }); Object.keys(feedbackData||{}).forEach(k=>{ if(feedbackData[k]==='fire') ids.add(Number(k)); }); }catch(e){}
+    tasksDatabase.forEach(t=>{ if(ids.has(t.id)) sig[t.cat]=(sig[t.cat]||0)+1; });
+    const cats=Object.keys(sig).sort((a,b)=>sig[b]-sig[a]).slice(0,2);
+    if(!cats.length) return null;
+    const seen=new Set([...ids,...(typeof seenIds!=='undefined'?seenIds:[])]);
+    let pool=tasksDatabase.filter(t=>cats.includes(t.cat)&&!seen.has(t.id)&&!TAVOLI_CATS.includes(t.cat));
+    if(!pool.length) return [];
+    const d=new Date(); let h=(d.getFullYear()*372+d.getMonth()*31+d.getDate())>>>0; const out=[];
+    for(let i=0;i<3&&pool.length;i++){ h=(h*1103515245+12345)>>>0; const k=h%pool.length; out.push(pool.splice(k,1)[0]); }
+    return out;
+}
+function recoHTML(){
+    const r=recommendTasks();
+    let h='<div class="pg-h">Ajánlott nektek</div>';
+    if(r===null) return h+'<div class="pg-card"><p style="margin:0;color:#9a927c;line-height:1.55">Jelöljetek meg néhány feladatot lánggal vagy kedvencként, és itt az ízlésetekhez illő új ötleteket találtok.</p></div>';
+    if(!r.length) return h+'<div class="pg-card"><p style="margin:0;color:#9a927c">Minden hasonló feladatot láttatok már. Próbáljatok ki egy új hangulatot.</p></div>';
+    return h+r.map(t=>'<div class="pg-card pg-reco" onclick="openTaskById('+t.id+')"><b>'+t.title+'</b><span>'+catName(t.cat)+'</span></div>').join('');
+}
+function openTaskById(id){
+    const t=tasksDatabase.find(x=>x.id===id); if(!t) return; showMainApp();
+    setTimeout(()=>{ try{ showTask(t); }catch(e){} },50);
+}
+function loadWishes(){ try{ const a=JSON.parse(localStorage.getItem('edge_wishes')||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+function saveWishes(a){ try{ localStorage.setItem('edge_wishes',JSON.stringify(a)); }catch(e){} }
+function esc(x){ return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function wishHTML(){
+    const w=loadWishes();
+    return '<div class="pg-h">Kívánságlista</div><div class="pg-card">'+
+     '<div style="display:flex;gap:8px"><input id="wish-in" maxlength="140" placeholder="Mit szeretnétek kipróbálni?" style="flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid #2a2418;color:#e6dfcc;border-radius:12px;padding:12px;font-family:Jost,sans-serif;font-size:1rem;user-select:text;-webkit-user-select:text"><button class="pg-add" onclick="addWish()">Hozzáad</button></div>'+
+     (w.length?w.map((x,i)=>'<div class="pg-wish'+(x.done?' done':'')+'"><span onclick="toggleWish('+i+')" class="pg-wchk">'+(x.done?'&#10003;':'')+'</span><div onclick="openWish('+i+')">'+esc(x.text)+'</div><button onclick="delWish('+i+')" aria-label="Törlés">&#10005;</button></div>').join(''):'<p style="margin:14px 0 0;color:#8b836f;font-size:.9rem;line-height:1.5">Írjatok ide saját ötleteket. Érintsd meg, hogy feladatként megnyissa a játékban.</p>')+
+     '</div>';
+}
+function addWish(){
+    const el=document.getElementById('wish-in'); const v=(el.value||'').trim(); if(!v) return;
+    const w=loadWishes(); w.unshift({text:v,done:false}); saveWishes(w.slice(0,60)); renderProgress();
+}
+function toggleWish(i){ const w=loadWishes(); if(w[i]){ w[i].done=!w[i].done; saveWishes(w); renderProgress(); } }
+function delWish(i){ const w=loadWishes(); w.splice(i,1); saveWishes(w); renderProgress(); }
+function openWish(i){
+    const w=loadWishes(); if(!w[i]) return; showMainApp();
+    setTimeout(()=>{
+        document.getElementById('category-label').innerText='— KÍVÁNSÁG —';
+        document.getElementById('task-title').innerText='Ti kívántátok';
+        document.getElementById('task-desc').innerText=w[i].text;
+        document.getElementById('time-badge').classList.add('hidden');
+        const fr=document.getElementById('feedback-row'); if(fr) fr.style.display='none';
+    },50);
+}
+
+/* ── KÜLÖNLEGES ESTEK (programok) ── */
+const PROGRAMS = [{"id": "heti", "name": "Heti Beszélgetés", "group": "Hosszabb estek", "dur": "kb. 20 perc", "lvl": "Lágy", "blurb": "Heti rövid egyeztetés a kapcsolatról és a közös vágyakról.", "steps": [["Hangolódás", "Üljetek le egymással szemben. Mondjátok el egy-egy mondatban, hogyan érkeztetek a mai estére.", 120], ["Ami jó volt", "Mondjatok 3-3 dolgot a héten, amit a másik tett vagy mondott, és jólesett. Konkrétan.", 300], ["Ami hiányzott", "Mondjatok egy-egy dolgot, amiből többet szeretnétek. Kérés formájában, vádaskodás nélkül.", 300], ["Közös terv", "Tervezzetek egy közös programot a jövő hétre: egy új dolgot és egy megszokott, jó dolgot.", 300], ["Lezárás", "Egy ölelés, és egy mondat egymásnak: köszönöm, hogy ...", 60]]},{"id": "massage", "name": "Masszázs Est", "group": "Hosszabb estek", "dur": "kb. 60 perc", "lvl": "Lágy", "blurb": "Lassú, kölcsönös masszázs lépésről lépésre.", "steps": [["Előkészület", "Halkítsátok le a fényt, melegítsétek fel a szobát, készítsetek ki olajat vagy krémet és egy törülközőt. Tegyetek fel halk zenét. Közösen döntsétek el, ki kezd.", 300], ["Érkezés", "A kapó fél hason fekszik. Az adó csak a tenyerét teszi a hátára, és együtt lélegeztek 3 percig. Semmi mozgás.", 180], ["Hát és váll", "Lassú, nyújtott mozdulatok a gerinc mentén, a lapockák körül és a vállaknál. A kapó jelzi, ha erősebben vagy puhábban szeretné.", 600], ["Lábak", "Vádli, comb, talp. Minden mozdulatot ismételj meg háromszor, és figyeld a másik lélegzetét.", 420], ["Kéz és nyak", "Fordítsd hanyatt a másikat. Kéz, alkar, nyak és fejbőr. Csukott szem, csend.", 300], ["Csere", "Cseréljetek szerepet. Egy perc szünet, víz, egy ölelés.", 60], ["A másik fele", "Most a másik kapja ugyanazt a sorrendet: hát, lábak, kéz és nyak. Ne siessetek.", 1500], ["Lezárás", "Feküdjetek egymás mellé. Mondjátok el egy-egy mondatban, mi esett a legjobban.", 240]]}, {"id": "szombat", "name": "Lassú Szombat Este", "group": "Hosszabb estek", "dur": "kb. 2 óra", "lvl": "Lágy", "blurb": "Főzés, vacsora, tánc és fürdő, sietség nélkül.", "steps": [["Közös főzés", "Válasszatok egy ételt, amit együtt készítetek el. Osszátok fel a feladatokat, és közben ne nézzétek a telefonokat.", 1800], ["Terített asztal", "Gyertya, szép tányérok, rendes ruha. Viselkedjetek úgy, mintha vendégek lennétek egymásnál.", 300], ["Három kérdés", "Vacsora közben tegyetek fel egymásnak három olyan kérdést, amit még sosem kérdeztetek.", 900], ["Tánc", "Egy dal, a konyhában vagy a nappaliban, szorosan egymáshoz bújva.", 240], ["Fürdő", "Együtt vagy egymás után, gyertyafénynél. Mossátok egymás hátát, és beszélgessetek halkan.", 1200], ["Csendes zárás", "Feküdjetek le egymás mellé telefon nélkül. Olvassatok fel egymásnak pár sort egy könyvből, vagy csak beszélgessetek, amíg álmos lesz.", 0]]}, {"id": "egyora", "name": "Egy Óra Csak Nekünk", "group": "Hosszabb estek", "dur": "kb. 1 óra", "lvl": "Lágy", "blurb": "Telefon nélküli, figyelmes óra a hétköznapokra.", "steps": [["Telefonok félre", "Tegyétek a telefonokat egy másik szobába. Egy órán át senki nem érhet el titeket.", 60], ["Ölelés", "Három perc hosszú ölelés, szó nélkül.", 180], ["Szem a szemben", "Három perc szemkontaktus. Ha nevetnétek, az rendben van, csak térjetek vissza.", 180], ["Meghallgatás", "Az egyik 5 percig mesél arról, ami most foglalkoztatja. A másik csak hallgat, nem tanácsol. Aztán csere.", 600], ["Érintés", "15 percig érintsétek egymást úgy, ahogy jólesik: fej, kéz, hát. Mondjátok ki, ha valami különösen jó.", 900], ["Közös kívánság", "Mondjátok ki egyszerre egy mondatban, mit kívántok a következő hétre.", 0]]}, {"id": "reggel", "name": "Lusta Reggel", "group": "Hosszabb estek", "dur": "kb. 1 óra", "lvl": "Lágy", "blurb": "Hétvégi reggel, ágyban maradva.", "steps": [["Ne kelj fel", "Ébredés után maradjatok az ágyban. 10 percig csak ölelkezzetek, telefon nélkül.", 600], ["Reggeli az ágyba", "Az egyik hozza a reggelit, a másik semmit sem csinál. Legközelebb cseréltek.", 0], ["Mi lenne, ha", "Felváltva kérdezzétek: mi lenne, ha ma bármit csinálhatnánk? Mondjatok három ötletet, és ne ítélkezzetek.", 600], ["Ráérős kényeztetés", "Lassú, ráérős simogatás vagy masszázs, ahogy kedvetek van. Nincs cél, csak közelség.", 900], ["A mai terv", "Döntsetek el együtt egy kis közös programot mára.", 0]]}, {"id": "valentin", "name": "Valentin-est", "group": "Alkalmakra", "dur": "kb. 1,5 óra", "lvl": "Közepes", "blurb": "Szerelmes üzenet, ajándék, tánc és közös éjszaka.", "steps": [["Szerelmes üzenet", "Küldj most egy üzenetet a másiknak, akár ugyanabban a szobában is. A másik hangosan felolvassa.", 300], ["Gyertyák és zene", "Rendezzétek át a teret: gyertya, halk zene, kevés fény. Ez ma a ti éttermetek.", 300], ["Öt ok", "Mondd el, miért szereted a másikat: 5 ok, ismétlés nélkül. Ne a külsejéről beszélj.", 300], ["Ajándék", "Add át az ajándékot. Ha nincs, adj egy ígéretet: egy dolgot, amit egy héten belül teljesítesz.", 0], ["Lassú tánc", "Egy dal, szorosan egymáshoz bújva. Csukd be a szemed.", 240], ["Az éjszaka", "Az este hátralévő része a tiétek. Sehova nem kell sietni.", 0]]}, {"id": "evfordulo", "name": "Évforduló", "group": "Alkalmakra", "dur": "kb. 1,5 óra", "lvl": "Lágy", "blurb": "Visszatekintés, levél a jövőnek és új ígéret.", "steps": [["Visszatekintés", "Nézzetek meg 5 közös képet vagy tárgyat, és meséljétek el az emlékeket.", 600], ["Az első randi", "Idézzétek fel az első találkozásotokat. Ki mire emlékszik másképp?", 600], ["Levél a jövőnek", "Írjatok egymásnak egy-egy levelet, amit egy év múlva nyitottok ki. Tegyétek borítékba, és írjátok rá a mai dátumot.", 900], ["Pohárköszöntő", "Koccintsatok. Mindketten mondjatok egy mondatot arról, mit tett a másik érted idén.", 0], ["Új ígéret", "Mondjatok egymásnak egy apró, valódi ígéretet a következő évre.", 0], ["Az este", "Zárjátok le az estét úgy, ahogy a legjobban esik. Nincs több feladat.", 0]]}, {"id": "szulinap", "name": "Szülinapos Meglepetés", "group": "Alkalmakra", "dur": "kb. 1 óra", "lvl": "Közepes", "blurb": "Az ünnepelt ma csak kap: kívánságok és figyelem.", "steps": [["Az ünnepelt királya", "Az ünnepelt ma semmit sem csinál meg magának. A másik minden kis kérését teljesíti.", 0], ["Három kívánság", "Az ünnepelt mond három kívánságot. A másik az elsőt azonnal teljesíti.", 0], ["Dicsérő lista", "A másik 10 dolgot mond az ünnepeltről, amit szeret benne. Az ünnepelt csak hallgat.", 300], ["A dal", "Válassz egy dalt, ami az ünnepeltre emlékeztet, tegyétek fel, és táncoljatok rá.", 240], ["A nagy ajándék", "Az est hátralévő része az ünnepeltből indul ki. Ő dönt a tempóról és az irányról.", 0]]}, {"id": "karacsony", "name": "Karácsonyi Este", "group": "Alkalmakra", "dur": "kb. 1 óra", "lvl": "Lágy", "blurb": "Fények, forró ital és összebújás a takaró alatt.", "steps": [["Fények", "Kapcsoljatok le minden felső világítást. Csak gyertyák és égősorok maradjanak.", 300], ["Forró ital", "Készítsetek forró csokit, teát vagy forralt bort. Egymásnak adjátok oda a bögrét.", 600], ["Kívánságok", "Mondjatok egymásnak 3-3 kívánságot a következő évre, a másik számára.", 300], ["A takaró alatt", "Bújjatok össze egy takaró alá. Mesélj a legszebb karácsonyi emlékedről.", 900], ["Meleg kényeztetés", "Lassú, meleg kényeztetés, ahogy jólesik: tenyér, kéz, hát. Csendben vagy halk zenével.", 0]]}, {"id": "szilveszter", "name": "Szilveszteri Éjfél", "group": "Alkalmakra", "dur": "kb. 1 óra", "lvl": "Közepes", "blurb": "Az év mérlege, elengedés és az első csók.", "steps": [["Az év mérlege", "Mondjátok el egymásnak az idei év három legjobb pillanatát.", 600], ["Elengedés", "Írjatok fel egy-egy dolgot, amit magatok mögött hagytok. Tépjétek össze, és dobjátok ki.", 300], ["Visszaszámlálás", "Az utolsó percben fogjátok egymás kezét, és számoljatok hangosan visszafelé.", 60], ["Az első csók", "Az új év első csókja. Ne sietsetek, hadd tartson sokáig.", 0], ["Az első óra", "Az új év első órája a tiétek. Tegyétek el a telefonokat, és kezdjétek úgy, ahogy az évet szeretnétek.", 0]]}];
+let activeProgram=null, programStep=0;
+ICONS['mapi']='<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>';
+ICONS['bulb']='<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>';
+ICONS['moonstar']='<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M17 3v3M15.5 4.5h3"/>';
+function showPrograms(){
+    hideAllScreens(); document.getElementById('programs-screen').classList.remove('hidden');
+    const groups=['Hosszabb estek','Alkalmakra'];
+    document.getElementById('prg-body').innerHTML=groups.map(g=>'<div class="pg-h">'+g+'</div>'+
+      PROGRAMS.filter(p=>p.group===g).map(p=>'<div class="pg-card pg-prog" onclick="startProgram(\''+p.id+'\')"><div class="pp-t">'+p.name+'</div><div class="pp-b">'+p.blurb+'</div><div class="pp-m">'+p.dur+' · '+p.steps.length+' lépés · '+p.lvl+'</div></div>').join('')).join('');
+}
+function startProgram(id){
+    const p=PROGRAMS.find(x=>x.id===id); if(!p) return;
+    activeSeries=null; seriesStep=0; activeProgram=p; programStep=0;
     showMainApp();
-    if (navigator.vibrate) navigator.vibrate([200,100,200]);
+    document.getElementById('active-mood-bar').style.display='none';
+    setTimeout(showProgramStep,60);
+}
+function showProgramStep(){
+    const p=activeProgram; if(!p) return;
+    const st=p.steps[programStep]; stopTimer();
+    document.getElementById('category-label').innerText='— '+p.name.toUpperCase()+' —';
+    document.getElementById('task-title').innerText=st[0];
+    document.getElementById('task-desc').innerText=st[1];
+    const tb=document.getElementById('time-badge');
+    if(st[2]>0){ const m=Math.floor(st[2]/60), sec=st[2]%60; tb.innerHTML=ic2('timer')+' Időzítő indítása · '+(sec>0?m+'p '+sec+'mp':m+' perc'); tb.classList.remove('hidden'); tb.onclick=()=>startTimer(st[2]); }
+    else { tb.classList.add('hidden'); tb.onclick=null; }
+    const fr=document.getElementById('feedback-row'); if(fr) fr.style.display='none';
+    const prog=document.getElementById('series-progress'); prog.style.display='flex'; prog.innerHTML='';
+    p.steps.forEach((_,i)=>{ const d=document.createElement('div'); d.className='series-dot'+(i<programStep?' done':'')+(i===programStep?' active':''); prog.appendChild(d); });
+    const btn=document.getElementById('action-btn'); btn.innerText=programStep===p.steps.length-1?'BEFEJEZÉS':'TOVÁBB'; btn.style.opacity='1';
+    const veto=document.getElementById('veto-btn'); if(veto) veto.style.display='none';
+    try{ trackTask({id:'p-'+p.id+'-'+programStep,cat:'Különleges'}); }catch(e){}
+    if(navigator.vibrate) navigator.vibrate(25);
+}
+function nextProgramStep(){
+    const p=activeProgram; if(!p) return;
+    if(programStep>=p.steps.length-1) return endProgram();
+    programStep++; showProgramStep();
+}
+function endProgram(){
+    const p=activeProgram; activeProgram=null; stopTimer();
+    try{ trackSeriesDone(); }catch(e){}
+    document.getElementById('series-progress').style.display='none';
+    document.getElementById('category-label').innerText='— BEFEJEZVE —';
+    document.getElementById('task-title').innerText='Szép este volt';
+    document.getElementById('task-desc').innerText='Végigcsináltátok: '+p.name+'. Köszönjétek meg egymásnak az időt.';
+    document.getElementById('time-badge').classList.add('hidden');
+    const btn=document.getElementById('action-btn'), veto=document.getElementById('veto-btn');
+    btn.innerText='RENDBEN';
+    btn.onclick=()=>{ btn.onclick=nextTask; btn.innerText='KEZDJÜK'; if(veto) veto.style.display='block'; showMoodScreen(); };
+    if(veto) veto.style.display='none';
+}
+
+/* ── TANÁCSOK ── */
+const ADVICE = {"tips": {"egyutt": [{"t": "Fordulj a másik felé", "x": "A kapcsolat apró „jelzésekből” áll: egy megjegyzés, egy pillantás, egy érintés. Ha válaszolsz rájuk, nő a bizalom, és a vágy is könnyebben megjelenik.", "g": "Ma legalább három jelzésre válaszolj teljes figyelemmel: tedd le a telefont, nézz rá.", "l": "Kutatás", "s": "Gottman: az együtt maradó újházas párok a jelzések 86%-ára fordultak a másik felé, az elváltak csak 33%-ára (hatéves követés, megfigyeléses vizsgálat)."}, {"t": "Tegyetek együtt valami újat", "x": "Az új, kicsit izgalmas közös élmények a hosszabb kapcsolatban is növelik a vágyat és az elégedettséget.", "g": "Hetente egy apróság: új út, új étel, új játék. Nem kell nagy dolog, a hozzáállás számít.", "l": "Kutatás", "s": "Muise és mtsai., 2019 (JPSP): 200+ pár 21 napos naplója: az új élmények napján nagyobb volt a vágy, és 25–34%-kal valószínűbb volt az együttlét. A hatás mérsékelt, részben korrelációs."}, {"t": "Beszéljetek arról, mi esik jól", "x": "Aki nyíltan beszél a szexről, az átlagosan elégedettebb a kapcsolatával és a szexuális életével. A találgatás helyett a kérdés visz előre.", "g": "Használjátok a Zöld, Sárga, Piros feladatot, és ne felejtsétek el egymás listáját.", "l": "Kutatás", "s": "Mallory és mtsai., 2019 (Journal of Sex Research), metaanalízis: a szexuális kommunikáció és az elégedettség pozitívan függ össze."}, {"t": "Nem minden vágy érkezik magától", "x": "Sok embernél, főleg nőknél, a vágy az együttlét, az érintés és a közelség közben ébred, nem előtte. A „most nincs kedvem” nem mindig azt jelenti, hogy „nem akarom”.", "g": "Kezdjetek kis, nyomásmentes közelséggel, és hagyjatok időt. A leállás joga mindig megmarad.", "l": "Kutatás", "s": "Basson (2002): a női vágy gyakran reaktív, az intimitás és az érzéki ingerek váltják ki. Ez modell, nem szabály minden emberre."}, {"t": "Védjétek az együtt töltött időt", "x": "A stressz, a fáradtság és a telefon csendben elviszi a közelséget. A figyelem az, ami a legkevésbé pótolható.", "g": "Hetente egy telefon nélküli óra: próbáljátok ki az Egy Óra Csak Nekünk programot.", "l": "Terápiás gyakorlat", "s": "Páros- és szexuálterápiás gyakorlat, nem egyetlen vizsgálat eredménye."}, {"t": "Mondj köszönetet és elismerést", "x": "Aki érzi, hogy észreveszik és becsülik, jobban nyit. A kedvesség és az elismerés a bizalom alapja.", "g": "Naponta egy konkrét köszönet: nem „jó vagy”, hanem „köszönöm, hogy ma elintézted a ...”.", "l": "Modell", "s": "Gottman „Sound Relationship House” modellje (kedveség és elismerés szintje)."}], "noknek": [{"t": "Jelezd egyértelműen, ha kívánod", "x": "Sok férfi számára fontos érezni, hogy kívánják. A finom célzásokat könnyű félreérteni, a rövid, nyílt jelzést nem.", "g": "Küldj napközben egy rövid, egyértelmű üzenetet. A Napközbeni izgalom feladatai ebben segítenek.", "l": "Terápiás gyakorlat", "s": "Terápiás tapasztalat, nem egyetlen vizsgálat. A férfiak átlagosan nagyobb spontán vágyat jeleznek, de az egyéni különbség nagy."}, {"t": "Kezdeményezz te is", "x": "Ha mindig ugyanaz kezdeményez, az mindkét félnek elfárasztó. A felcserélt szerep új élményt is ad.", "g": "Válassz egy estét, amikor te viszed a vezetést. A Szerepcsere és az Idegenek a Bárban jó kezdet.", "l": "Terápiás gyakorlat", "s": "Páros- és szexuálterápiás gyakorlat."}, {"t": "Mondd el konkrétan, mi esik jól", "x": "A pontos útmutatás (szó, mozdulat, tempó) többet segít, mint a hallgatás vagy az általános dicséret.", "g": "Használj mondatot: „Ez nagyon jó, még lassabban.” Jelezz nemet is, kedvesen.", "l": "Kutatás", "s": "Mallory és mtsai., 2019 metaanalízis: a szexuális kommunikáció és az elégedettség összefügg."}, {"t": "Mutasd meg, mit becsülsz benne", "x": "Aki érzi, hogy értékelik, nyitottabb marad. A női figyelem és elismerés a férfiak számára is tartós motivátor.", "g": "Mondj el egy dolgot, amit ma csodálsz benne, nem a testéről.", "l": "Modell", "s": "Gottman: kedveség és elismerés a stabil kapcsolat egyik szintje."}, {"t": "Hozz be kis újdonságot", "x": "Az újdonság nem kell hogy nagy legyen: új helyszín, új ruha, új szerep, új közös program.", "g": "Válassz egy dolgot a Különleges estek vagy a Játékos feladatok közül, amit még nem próbáltatok.", "l": "Kutatás", "s": "Muise és mtsai., 2019 (JPSP): az új közös élmények a hosszabb kapcsolatban is növelték a vágyat."}, {"t": "Mondd ki, ha túl sok a terhed, és kérj konkrétan", "x": "Ha a ház körüli munka egyenlőtlen, az a vágyat is csökkenti. A kimondott, konkrét kérés felold, a hallgatás gyűjti a feszültséget.", "g": "Mondd: „Szeretném, ha te vinnéd a mosogatást hétköznap.” Nem kritika, hanem kérés.", "l": "Kutatás", "s": "2022-es kutatás (677 és 396 gyermekes nő): minél nagyobb a nő házimunka-aránya, annál kisebb a vágy, az igazságtalanság-érzésen és a „gondozott társ” érzésen keresztül."}], "ferfiaknak": [{"t": "Vedd le a terhet", "x": "Az egyik legerősebb tényező a munkamegosztás. Ha a nő érzi, hogy mindent ő visz, a vágya csökken. Ha nem kell gondoskodnia rólad, több hely marad a vágyra.", "g": "Vállalj el egy rendszeres otthoni feladatot kérés nélkül, és tartsd be.", "l": "Kutatás", "s": "2022-es kutatás (677 és 396 gyermekes nő): a házimunka egyenlőtlensége kisebb vágyat jósolt."}, {"t": "Építs hangulatot napközben", "x": "A női vágy sok esetben a kapcsolati és érzelmi környezetből nő ki. Az este jó része napközben dől el.", "g": "Küldj egy kedves üzenetet, kérdezz rá a napjára, érints meg nyomás nélkül, ha elmész mellette.", "l": "Kutatás", "s": "Basson (2002) és Meston–Stanton (2017): a női vágy kontextusfüggő, az intimitás és az érzelmi motívumok nagy szerepet játszanak."}, {"t": "Ne rohanj", "x": "Sokaknál az ingerlés, a nyugalom és a biztonságérzet előzi meg a vágyat. A lassú kezdés nem időhúzás, hanem a vágy kapuja.", "g": "Kezdjetek 10 perc simogatással, célok nélkül. Hagyd, hogy a tempót ő is megszabja.", "l": "Kutatás", "s": "Basson (2002): a vágy gyakran az ingerlés közben ébred, nem előtte."}, {"t": "Kérdezz, ne találgass", "x": "Nincs két egyforma test és igény. A kérdés nem gyengeség, hanem figyelem.", "g": "Kérdezd meg: „Mit szeretnél most? Ez így jó?” Figyeld a választ.", "l": "Kutatás", "s": "Mallory és mtsai., 2019 metaanalízis: a szexuális kommunikáció és az elégedettség pozitívan függ össze."}, {"t": "Te szervezd az újdonságot", "x": "Aki megtervezi a közös élményt, azzal a másik is megtapasztalja a figyelmet. Az újdonság közös öröm.", "g": "Tervezz egy meglepetés estét: helyszín, ételital, zene. Használd a Különleges estek programot.", "l": "Kutatás", "s": "Muise és mtsai., 2019 (JPSP): a közös új élmények növelték a vágyat és a szex valószínűségét."}, {"t": "Válaszolj a jelzéseire", "x": "A nő sokszor apró jelekkel fejezi ki, mire van szüksége. Aki észreveszi és válaszol, biztonságot ad.", "g": "Figyelj egy dologra ma, amit említett, és mondd vissza este: „Említetted, hogy ...”.", "l": "Kutatás", "s": "Gottman: a jelzésekre adott válasz a tartós kapcsolatok egyik legerősebb előrejelzője."}, {"t": "A „nem” elfogadása biztonság", "x": "Ha a nem után nincs duzzogás vagy nyomás, a következő igen sokkal könnyebben jön. A biztonság a vágy talaja.", "g": "Ha nemet kapsz, mondd: „Rendben, köszönöm, hogy megmondtad.” Ajánlj helyette ölelést.", "l": "Terápiás gyakorlat", "s": "Páros- és szexuálterápiás gyakorlat."}]}, "src": [["Gottman Institute: Turn Toward Instead of Away", "https://www.gottman.com/blog/turn-toward-instead-of-away/"], ["Muise és mtsai., 2019: önbővítő tevékenységek, vágy és elégedettség (BPS összefoglaló)", "https://www.bps.org.uk/research-digest/try-something-new-together-research-shows-engaging-self-expanding-activities"], ["Basson, 2002: A női szexuális vágy (PubMed)", "https://pubmed.ncbi.nlm.nih.gov/11898699/"], ["Házimunka-egyenlőtlenség és női vágy, 2022 (PubMed)", "https://pubmed.ncbi.nlm.nih.gov/36112330/"], ["Meston és Stanton, 2017: miért van nőknél szex és a vágy", "https://labs.la.utexas.edu/mestonlab/files/2017/08/Meston-Stanton-2017.pdf"], ["Mallory és mtsai., 2019: szexuális kommunikáció, metaanalízis", "https://www.tandfonline.com/doi/10.1080/00224499.2019.1568375"]]};
+let tipTab='egyutt';
+function showTips(){ hideAllScreens(); document.getElementById('tips-screen').classList.remove('hidden'); renderTips(); }
+function setTipTab(t){ tipTab=t; renderTips(); }
+function renderTips(){
+    const tabs=[['egyutt','Együtt'],['noknek','Nőknek'],['ferfiaknak','Férfiaknak']];
+    const list=ADVICE.tips[tipTab];
+    let h='<div class="tip-note">Ezek átlagos tendenciák, nem szabályok. Nálatok lehet fordítva is, ilyenkor olvassátok el a másik fület. Nem orvosi vagy terápiás tanács. Tartós vágyzavar vagy fájdalom esetén forduljatok orvoshoz vagy szexuálterapeutához.</div>';
+    h+='<div class="tip-tabs">'+tabs.map(t=>'<button class="'+(t[0]===tipTab?'on':'')+'" onclick="setTipTab(\''+t[0]+'\')">'+t[1]+'</button>').join('')+'</div>';
+    h+='<div class="tip-lead">'+(tipTab==='egyutt'?'Ami mindkettőtöknek segít':tipTab==='noknek'?'Nőknek: így tarthatod ébren a párod figyelmét':'Férfiaknak: így tarthatod ébren a párod figyelmét')+'</div>';
+    h+=list.map(x=>'<div class="pg-card tip"><div class="tip-t">'+esc(x.t)+'</div><p>'+esc(x.x)+'</p><div class="tip-g"><b>Gyakorlat</b> '+esc(x.g)+'</div><div class="tip-s"><span class="tip-b tip-'+(x.l==='Kutatás'?'k':x.l==='Modell'?'m':'t')+'">'+x.l+'</span>'+esc(x.s)+'</div></div>').join('');
+    h+='<div class="pg-h">Források</div><div class="pg-card tip-src">'+ADVICE.src.map(s=>'<a href="'+s[1]+'" target="_blank" rel="noopener noreferrer">'+esc(s[0])+'</a>').join('')+'</div>';
+    document.getElementById('tips-body').innerHTML=h;
+    document.getElementById('tips-screen').scrollTo(0,0);
+}
+
+/* ── BESZÉLGETŐKÁRTYÁK ── */
+const CARDS = {"Könnyed": ["Mi volt a kedvenc közös emléked az elmúlt hónapból?", "Ha holnap szabad napunk lenne, mivel töltenénk?", "Melyik dalt hallgatnád velem újra és újra?", "Mi az, amit tőlem tanultál?", "Melyik régi közös képünk a kedvenced, és miért?", "Mi az a kis dolog, amitől azonnal jobb kedvem lesz?", "Hová utaznánk, ha nem számítana a pénz?", "Mi volt az első benyomásod rólam?", "Melyik étel a kedvenc közös vacsoránk?", "Min nevetünk a legjobban együtt?", "Mit csinálnál szívesen közösen, amit még sosem?", "Melyik napszakban vagyok szerinted a legszebb?"], "Mély": ["Mikor éreztél utoljára igazán közel hozzám?", "Mi az, amiből többet szeretnél tőlem?", "Mi az, amit nehéz elmondanod nekem, de szeretnéd?", "Mi az a félelem, ami néha rám tör, és amiről keveset beszélek?", "Hogyan szeretnéd, hogy támogassalak, amikor nehéz napod van?", "Mi az, amit a gyerekkorodból magaddal hozol a kapcsolatunkba?", "Mikor érezted utoljára, hogy igazán látlak?", "Mi az, amit még nem mondtam el neked, pedig fontos?", "Mitől érzed magad biztonságban mellettem?", "Mikor bántottalak meg úgy, hogy nem vettem észre?", "Mit tanultál magadról ebben a kapcsolatban?", "Mi a legnagyobb ajándék, amit tőlem kaptál?"], "Vágy": ["Mi hangolja a legjobban a vágyadat irántam?", "Milyen érintés esik a legjobban, ha fáradt vagy?", "Miről beszélnél szívesen, de még nem mertél?", "Melyik közös este volt a legizgalmasabb, és miért?", "Mikor érzed magad a legkívánatosabbnak?", "Mit kérnél tőlem, ha biztosan tudnád, hogy teljesítem?", "Mi működött régebben jobban köztünk, és újra szeretnéd?", "Mi hangol le legjobban? Mit tehetnék, hogy könnyebb legyen?", "Melyik helyzetben érzed a leginkább, hogy kívánlak?", "Milyen hangulatú este esne ma a legjobban?", "Mi volt a legszebb, amit valaha mondtam neked kettesben?", "Mit próbálnál ki velem, ha tudnád, hogy nem ítélem meg?"], "Jövő": ["Hol látod magunkat öt év múlva?", "Mit szeretnél évente legalább egyszer megtenni velem?", "Mi az a közös álom, amit el szeretnénk érni?", "Milyen szokást vezetnél be, hogy közelebb legyünk?", "Hogyan ünnepeljük meg az évfordulónkat idén?", "Mit szeretnél, hogy megőrizzünk, bármi történik?", "Miben szeretnél, ha fejlődnénk, mint pár?", "Milyen otthont szeretnél, ahol együtt öregszünk meg?", "Mit szeretnél, hogy mások lássanak a kapcsolatunkban?", "Mi az a három dolog, amit a következő évben mindenképp csinálnánk?", "Milyen új hagyományt indítanál nekünk?", "Hogyan tudnánk jobban figyelni egymásra a hétköznapokban?"]};
+let cardCat='Vegyes', cardUsed={}, cardCur=null;
+function showCards(){ hideAllScreens(); document.getElementById('cards-screen').classList.remove('hidden'); cardCur=null; renderCards(); }
+function setCardCat(c){ cardCat=c; cardCur=null; renderCards(); }
+function drawCard(){
+    const cats=cardCat==='Vegyes'?Object.keys(CARDS):[cardCat];
+    let pool=[]; cats.forEach(c=>CARDS[c].forEach((q,i)=>{ if(!cardUsed[c+i]) pool.push([c,i,q]); }));
+    if(!pool.length){ cats.forEach(c=>CARDS[c].forEach((q,i)=>delete cardUsed[c+i])); cats.forEach(c=>CARDS[c].forEach((q,i)=>pool.push([c,i,q]))); }
+    const p=pool[Math.floor(Math.random()*pool.length)]; cardUsed[p[0]+p[1]]=1; cardCur=p; renderCards(true);
+    if(navigator.vibrate) navigator.vibrate(15);
+}
+function renderCards(anim){
+    const cats=['Vegyes',...Object.keys(CARDS)];
+    const total=(cardCat==='Vegyes'?Object.values(CARDS).flat().length:CARDS[cardCat].length);
+    const used=Object.keys(cardUsed).filter(k=>cardCat==='Vegyes'||k.indexOf(cardCat)===0).length;
+    let h='<div class="tip-note">Húzzatok egy kártyát, és felváltva válaszoljatok. Nincs jó vagy rossz válasz. A másik csak hallgat, nem javít és nem vitatkozik. Ha egy kérdés ma nem megy, húzzatok másikat.</div>';
+    h+='<div class="cd-cats">'+cats.map(c=>'<button class="'+(c===cardCat?'on':'')+'" onclick="setCardCat(\''+c+'\')">'+c+'</button>').join('')+'</div>';
+    h+='<div class="cd-card'+(anim?' flip':'')+'">'+(cardCur?'<div class="cd-cat">'+cardCur[0]+'</div><div class="cd-q">'+esc(cardCur[2])+'</div>':'<div class="cd-q cd-empty">Válassz kategóriát, aztán húzz egy kártyát.</div>')+'</div>';
+    h+='<button class="cd-go" onclick="drawCard()">'+(cardCur?'KÖVETKEZŐ KÁRTYA':'HÚZOK EGYET')+'</button><div class="cd-cnt">'+used+' / '+total+' kérdés elhangzott</div>';
+    document.getElementById('cards-body').innerHTML=h;
+}
+/* ── MAI TANÁCS ── */
+function dailyTip(){
+    const all=[].concat(ADVICE.tips.egyutt,ADVICE.tips.noknek,ADVICE.tips.ferfiaknak);
+    const d=new Date(); let h=((d.getFullYear()*372+d.getMonth()*31+d.getDate())*2246822519)>>>0; return all[h%all.length];
+}
+function tipHTML(){
+    const t=dailyTip();
+    return '<div class="pg-h">Mai tanács</div><div class="pg-card tip"><div class="tip-t">'+esc(t.t)+'</div><p>'+esc(t.x)+'</p><div class="tip-g"><b>Gyakorlat</b> '+esc(t.g)+'</div><button class="pg-sec" onclick="showTips()">További tanácsok</button></div>';
+}
+/* ── VÁGYTÉRKÉP ── */
+const MAP = [["Érintés", "Hosszú, lassú masszázs"], ["Érintés", "Olajos masszázs"], ["Érintés", "Hosszú, lassú csókolózás"], ["Érintés", "Csókok a nyakon és a fülnél"], ["Érintés", "Bekötött szemmel kényeztetés"], ["Érintés", "Jégkocka és meleg tenyér a bőrön"], ["Érintés", "Toll vagy puha ecset a bőrön"], ["Érintés", "Közös fürdő gyertyafénnyel"], ["Hangulat", "Gyertyafény és halk zene"], ["Hangulat", "Reggeli, ráérős közelség"], ["Hangulat", "Napközbeni flörtös üzenetek"], ["Hangulat", "Suttogó hangüzenet"], ["Hangulat", "Lassú tánc a nappaliban"], ["Hangulat", "Meglepetés este, amit a másik szervez"], ["Játék", "Igazság vagy merészség"], ["Játék", "Kártyajáték tétre"], ["Játék", "Vakon vezetés a lakásban"], ["Játék", "Időzített feladatok"], ["Játék", "Irányító és Befogadó szerepek"], ["Játék", "Dobókockával eldöntött feladatok"], ["Szerep", "Idegenek a bárban"], ["Szerep", "Masszőr és vendég"], ["Szerep", "Titkos ügynökök"], ["Szerep", "Fotós és modell"], ["Helyszín", "Szokatlan hely a lakásban"], ["Helyszín", "Szállodai éjszaka"], ["Helyszín", "Erkély vagy terasz este"], ["Helyszín", "Természetben, nyugodt helyen"], ["Beszélgetés", "Fantáziák megosztása szóban"], ["Beszélgetés", "Kívánságok hangosan kimondása"], ["Beszélgetés", "Visszajelzés közben: ez jó, ez még jobb"], ["Beszélgetés", "Biztonsági szó megbeszélése"], ["Beszélgetés", "Heti rövid beszélgetés a közös vágyakról"], ["Új", "Új időpont: reggel vagy délután"], ["Új", "Új közös program hetente"], ["Új", "Közös kihívás 7 napon át"]];
+const MAPV={a:[],b:[],step:'intro',i:0,who:'a'};
+function showMap(){ hideAllScreens(); document.getElementById('map-screen').classList.remove('hidden'); MAPV.step='intro'; renderMap(); }
+function loadMapSaved(){ try{ return JSON.parse(localStorage.getItem('edge_map')||'null'); }catch(e){ return null; } }
+function startMap(){ MAPV.a=[]; MAPV.b=[]; MAPV.who='a'; MAPV.i=0; MAPV.step='rate'; renderMap(); }
+function rateMap(v){
+    MAPV[MAPV.who][MAPV.i]=v; MAPV.i++;
+    if(MAPV.i>=MAP.length){ MAPV.step=MAPV.who==='a'?'hand':'result'; if(MAPV.step==='result') saveMapResult(); }
+    renderMap();
+}
+function backMap(){ if(MAPV.i>0){ MAPV.i--; renderMap(); } }
+function startB(){ MAPV.who='b'; MAPV.i=0; MAPV.step='rate'; renderMap(); }
+function mapMatches(){
+    const yes=[], maybe=[];
+    MAP.forEach((it,i)=>{ const x=MAPV.a[i], y=MAPV.b[i];
+        if(x==='n'||y==='n') return;
+        if(x==='y'&&y==='y') yes.push(it[1]); else maybe.push(it[1]); });
+    return {yes,maybe};
+}
+function saveMapResult(){ const m=mapMatches(); try{ localStorage.setItem('edge_map',JSON.stringify({date:todayKey(),yes:m.yes,maybe:m.maybe})); }catch(e){} }
+function mapToWish(t){ const w=loadWishes(); if(!w.some(x=>x.text===t)){ w.unshift({text:t,done:false}); saveWishes(w.slice(0,60)); } toastMsg('Hozzáadva a kívánságlistához'); }
+function mapOpen(t){ showMainApp(); setTimeout(()=>{ document.getElementById('category-label').innerText='— VÁGYTÉRKÉP —'; document.getElementById('task-title').innerText='Ti választottátok'; document.getElementById('task-desc').innerText=t; document.getElementById('time-badge').classList.add('hidden'); const fr=document.getElementById('feedback-row'); if(fr) fr.style.display='none'; },50); }
+function mapList(arr){
+    return arr.map(t=>'<div class="mp-item"><span>'+esc(t)+'</span><button onclick="mapOpen(this.dataset.t)" data-t="'+esc(t)+'">Kipróbáljuk</button><button onclick="mapToWish(this.dataset.t)" data-t="'+esc(t)+'">+ Lista</button></div>').join('');
+}
+function renderMap(){
+    const el=document.getElementById('map-body'); let h='';
+    if(MAPV.step==='intro'){
+        const sv=loadMapSaved();
+        h='<div class="tip-note">Egy telefonon, egymás után töltitek ki. Minden ötletnél jelzed: <b>Igen</b>, <b>Talán</b> vagy <b>Nem</b>. A végén csak azokat látjátok, ahol mindketten legalább talán-t mondtatok. A „Nem” válaszokat a másik soha nem látja, így senkit nem érhet kellemetlen meglepetés.</div>'+
+          '<button class="cd-go" onclick="startMap()">KEZDJÜK A TÉRKÉPET</button>'+
+          (sv?'<div class="pg-h">Utolsó térkép · '+sv.date+'</div><div class="pg-card">'+(sv.yes.length?'<div class="mp-h">Mindketten igen</div>'+mapList(sv.yes):'')+(sv.maybe.length?'<div class="mp-h">Beszélgessetek róla</div>'+mapList(sv.maybe):'')+(!sv.yes.length&&!sv.maybe.length?'<p style="margin:0;color:#8b836f">Az utolsó térképen nem volt közös találat.</p>':'')+'</div>':'');
+    } else if(MAPV.step==='rate'){
+        const it=MAP[MAPV.i];
+        h='<div class="mp-who">'+(MAPV.who==='a'?'Első fél':'Második fél')+' · '+(MAPV.i+1)+' / '+MAP.length+'</div>'+
+          '<div class="pg-bar" style="margin-bottom:16px"><i style="width:'+Math.round(MAPV.i/MAP.length*100)+'%"></i></div>'+
+          '<div class="cd-card"><div class="cd-cat">'+it[0]+'</div><div class="cd-q">'+esc(it[1])+'</div></div>'+
+          '<div class="mp-btns"><button class="y" onclick="rateMap(\'y\')">Igen</button><button class="m" onclick="rateMap(\'m\')">Talán</button><button class="n" onclick="rateMap(\'n\')">Nem</button></div>'+
+          (MAPV.i>0?'<button class="pg-sec" style="margin-top:12px" onclick="backMap()">Előző</button>':'');
+    } else if(MAPV.step==='hand'){
+        h='<div class="cd-card" style="min-height:260px"><div class="cd-q">Add át a telefont a másiknak</div><p style="color:#9a927c;margin:14px 0 0">Az első fél válaszait senki nem látja. Mehet a második kör.</p></div><button class="cd-go" onclick="startB()">ÁTVETTEM, MEHET</button>';
+    } else {
+        const m=mapMatches();
+        h='<div class="tip-note">Itt csak az szerepel, amit mindketten legalább talán-nak jelöltetek. Ami nem került ide, azt nem kell megbeszélni.</div>'+
+          '<div class="pg-card"><div class="mp-h">Mindketten igen ('+m.yes.length+')</div>'+(m.yes.length?mapList(m.yes):'<p style="margin:0;color:#8b836f">Nincs ilyen. Ez normális: beszélgessetek a „talán” részről.</p>')+
+          '<div class="mp-h" style="margin-top:16px">Beszélgessetek róla ('+m.maybe.length+')</div>'+(m.maybe.length?mapList(m.maybe):'<p style="margin:0;color:#8b836f">Nincs.</p>')+'</div>'+
+          '<button class="cd-go" onclick="showMap()">ÚJ TÉRKÉP</button>';
+    }
+    el.innerHTML=h; document.getElementById('map-screen').scrollTo(0,0);
 }
 </script>
 
