@@ -2319,11 +2319,19 @@ function stopTimer() {
 // ═══════════════════════════════════════════════════════
 //  PÁROS MÓD (JSONBin)
 // ═══════════════════════════════════════════════════════
-const JSONBIN_BASE = 'https://api.jsonbin.io/v3';
-const JSONBIN_KEY  = '$2a$10$JO3HYFjszG.TWKlikq3h.O5PG6wMMJp5FZtRuCV5u8cLYuT4Bdfgy';
-
-function getBinId(c) { return localStorage.getItem('edge_bin_'+c); }
-function setBinId(c,id) { localStorage.setItem('edge_bin_'+c,id); }
+const SB_URL = 'https://xuisguduzdvbrxtkizdm.supabase.co';
+const SB_KEY = 'sb_publishable_kyhwlaEImWKN4w9JCS90gw_si5Kp4VC';
+async function pairKey() { return await licHash('PAIR-' + pairCode); }
+async function sbRpc(fn, body) {
+    const r = await fetch(SB_URL + '/rest/v1/rpc/' + fn, {
+        method: 'POST',
+        headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const t = await r.text();
+    return t ? JSON.parse(t) : null;
+}
 
 function getPairCode() {
     const raw = document.getElementById('pair-code-input').value;
@@ -2422,28 +2430,19 @@ function updateRoleBadge() {
 }
 async function writeSharedTask(task) {
     const data = { taskId:task.id, title:task.title, desc:task.desc, cat:task.cat, level:task.level, time:task.time||0, sentAt:Date.now() };
-    const binId = getBinId(pairCode);
     try {
-        if (binId) {
-            await fetch(JSONBIN_BASE+'/b/'+binId, { method:'PUT', headers:{'Content-Type':'application/json','X-Master-Key':JSONBIN_KEY}, body:JSON.stringify(data) });
-        } else {
-            const res = await fetch(JSONBIN_BASE+'/b', { method:'POST', headers:{'Content-Type':'application/json','X-Master-Key':JSONBIN_KEY,'X-Bin-Name':'edge_'+pairCode,'X-Bin-Private':'false'}, body:JSON.stringify(data) });
-            const json = await res.json();
-            if (json.metadata?.id) setBinId(pairCode, json.metadata.id);
-        }
-    } catch(e) { localStorage.setItem('edge_task_'+pairCode, JSON.stringify(data)); }
+        await sbRpc('pair_put', { p_code: await pairKey(), p_task: data });
+        return true;
+    } catch(e) {
+        try { toastMsg('A küldés nem sikerült. Ellenőrizd az internetet.'); } catch(x) {}
+        return false;
+    }
 }
 async function readSharedTask() {
-    const binId = getBinId(pairCode);
     try {
-        if (binId) {
-            const res  = await fetch(JSONBIN_BASE+'/b/'+binId+'/latest', { headers:{'X-Master-Key':JSONBIN_KEY} });
-            const json = await res.json();
-            return json.record || null;
-        }
-    } catch(e) {}
-    const local = localStorage.getItem('edge_task_'+pairCode);
-    return local ? JSON.parse(local) : null;
+        const res = await sbRpc('pair_get', { p_code: await pairKey() });
+        return (res && res.task) ? res.task : null;
+    } catch(e) { return null; }
 }
 async function clearSharedTask() {
     if (!pairCode) return;
@@ -2456,9 +2455,9 @@ function startPolling() {
 async function checkForNewTask() {
     if (myRole !== 'befogado' || !pairCode) return;
     const data = await readSharedTask();
-    if (!data || data.taskId === lastTaskId) return;
+    if (!data || data.sentAt === lastTaskId) return;
     if (Date.now() - data.sentAt > 300000) return;
-    lastTaskId = data.taskId;
+    lastTaskId = data.sentAt;
     showIncomingTask(data);
 }
 function showIncomingTask(data) {
@@ -2951,7 +2950,7 @@ function renderMap(){
 }
 
 /* ── VERZIÓ + AUTOMATIKUS FRISSÍTÉS ── */
-const APP_VERSION='2026-11-28-8';
+const APP_VERSION='2026-11-28-9';
 (function(){
     const e=document.getElementById('set-ver'); if(e) e.textContent='Verzió: '+APP_VERSION;
     if(!navigator.onLine) return;
