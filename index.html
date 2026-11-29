@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Planner</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://xuisguduzdvbrxtkizdm.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
     <link rel="manifest" href="manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -587,7 +589,21 @@ body.has-tabs #progress-screen{padding-bottom:calc(76px + env(safe-area-inset-bo
 .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tool-grid .tavoli-big-btn{padding:14px 6px;font-size:.78rem;letter-spacing:1.5px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .tool-grid .tavoli-big-btn .ic{width:1.6rem;height:1.6rem;margin:0}
-    </style>
+    
+#mini-bar{display:none;position:absolute;top:max(10px,env(safe-area-inset-top));left:16px;right:16px;z-index:5;justify-content:space-between;align-items:center;font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:#d4af37}
+#mini-bar button{background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.5);color:#d4af37;border-radius:999px;padding:7px 14px;font:inherit;letter-spacing:2px;cursor:pointer}
+body.is-mini #mini-bar{display:flex}
+.lk{position:relative;opacity:.6}
+.lk::after{content:'';position:absolute;top:8px;right:10px;width:16px;height:16px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d4af37' stroke-width='2' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E")}
+#upsell{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:20px}
+#upsell.open{display:flex}
+.up-card{background:#12100e;border:1px solid rgba(212,175,55,.4);border-radius:20px;padding:26px 22px;max-width:380px;width:100%;color:#ece4d3;max-height:92dvh;overflow:auto}
+.up-t{font-family:'Cormorant Garamond',serif;color:#d4af37;font-size:1.7rem;margin-bottom:6px}
+.up-card p{margin:0 0 10px;color:#cfc5b0}.up-card ul{margin:0 0 16px;padding-left:18px;color:#a89f8c;font-size:.92rem;line-height:1.7}
+.up-card .mode-btn{width:100%;margin-top:8px}
+.mini-note{margin:16px 0 0;padding:14px;border:1px dashed rgba(212,175,55,.4);border-radius:14px;color:#cfc5b0;font-size:.9rem;text-align:center}
+.mini-note button{margin-top:10px;background:none;border:1px solid rgba(212,175,55,.5);color:#d4af37;border-radius:999px;padding:9px 18px;font:inherit;cursor:pointer}
+</style>
 </head>
 <body>
 
@@ -660,11 +676,13 @@ body.has-tabs #progress-screen{padding-bottom:calc(76px + env(safe-area-inset-bo
         oninput="this.value=this.value.toUpperCase()"
         onkeydown="if(event.key==='Enter')activateLicense()">
     <button class="lic-btn" onclick="activateLicense()">AKTIVÁLÁS</button>
-    <div class="lic-note">Kód szükséges a használathoz</div>
+    <div class="lic-note">Add meg a vásárláskor kapott kódot a teljes verzióhoz</div>
+    <button class="mode-btn dim" onclick="showMoodScreen()" style="margin-top:6px">Vissza a Minihez</button>
 </div>
 
 <!-- ░░ HANGULAT ░░ -->
 <div id="mood-screen" class="hidden">
+    <div id="mini-bar"><span>Mini · ízelítő</span><button onclick="upsell('a teljes verzió')">Teljes verzió</button></div>
     <div class="mood-hero"></div>
     <div class="mood-title">Ma este...</div>
     <div class="mood-sub">Milyen hangulatban vagytok?</div>
@@ -788,6 +806,7 @@ body.has-tabs #progress-screen{padding-bottom:calc(76px + env(safe-area-inset-bo
 <div id="pair-screen" class="hidden">
     <div class="pair-title">Kapcsolódás</div>
     <div class="pair-sub">Add meg a közös kódot</div>
+    <div style="text-align:center;font-size:.85rem;color:#a89f8c;margin:-6px 0 14px;line-height:1.5">Mindketten ugyanazzal az aktiváló kóddal legyetek bejelentkezve, és ugyanazt a számot adjátok meg.</div>
     <input class="pair-input" id="pair-code-input" type="tel" maxlength="4" placeholder="0000" inputmode="numeric" pattern="[0-9]*" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,4)">
     <button class="mode-btn gold" onclick="joinAsIranyito()">Irányítóként csatlakozom</button>
     <button class="mode-btn outline" onclick="joinAsBefogado()">Befogadóként csatlakozom</button>
@@ -809,6 +828,14 @@ body.has-tabs #progress-screen{padding-bottom:calc(76px + env(safe-area-inset-bo
     <button class="go" id="consent-go" disabled onclick="acceptConsent()">RENDBEN</button>
 </div></div>
 <div id="tour"><div class="box"><div class="ti" id="tour-ic"></div><h3 id="tour-t"></h3><p id="tour-p"></p><div class="dots" id="tour-d"></div><div class="row"><button class="skip" onclick="endTour()">KIHAGYOM</button><button class="nx" id="tour-nx" onclick="nextTour()">TOVÁBB</button></div></div></div>
+<div id="upsell" onclick="if(event.target===this)closeUpsell()"><div class="up-card" role="dialog" aria-label="Teljes verzió">
+    <div class="up-t" id="up-title">Teljes verzió</div>
+    <p id="up-p">Ez a rész a teljes verzióban érhető el.</p>
+    <ul><li>371 feladat, minden hangulatban</li><li>Távoli mód: két telefon összekötése</li><li>48 beszélgetőkártya, vágytérkép, tanácsok</li><li>10 közös program, statisztika</li></ul>
+    <button class="mode-btn gold" onclick="closeUpsell();hideAllScreens();document.getElementById('license-screen').classList.remove('hidden')">Kódot adok meg</button>
+    <button class="mode-btn outline" onclick="orderFull()">Megrendelem</button>
+    <button class="mode-btn dim" onclick="closeUpsell()">Később</button>
+</div></div>
 <div id="tabbar"><div class="in" id="tabbar-in"></div></div>
 <div id="set-overlay" onclick="closeSettings()"></div>
 <div id="set-sheet" role="dialog" aria-label="Beállítások">
@@ -877,7 +904,7 @@ body.has-tabs #progress-screen{padding-bottom:calc(76px + env(safe-area-inset-bo
         <span class="menu-item-label">STOP — Kilépés</span>
     </button>
 
-    <div class="menu-version">Planner · 361 feladat</div>
+    <div class="menu-version">Planner · 371 feladat</div>
 </div>
 
 
@@ -1473,6 +1500,16 @@ const tasksDatabase = [
   { id: 359, cat: "Fantázia", mood: "tavoli", title: "A Rejtett Szoba", desc: `Írd le a szobát, ami csak a tiétek: milyen az illata, a fénye, a hangja. Mit csináltok benne? Küldd el, és kérd a folytatását.`, level: 2 },
   { id: 360, cat: "Távoli", mood: "tavoli", title: "Hangüzenet Találkozás Előtt", desc: `Küldj egy 30 másodperces hangüzenetet, amelyben suttogva elmondod, mit fogsz tenni, amikor végre találkoztok.`, level: 2 },
   { id: 361, cat: "Távoli", mood: "tavoli", title: "Közös Dal", desc: `Válassz egy dalt, és küldd el. Egy megbeszélt időben hallgassátok meg egyszerre, majd írjátok meg, mire gondoltatok.`, level: 1 }
+  ,{ id: 362, cat: "Játékos", mood: "jatekos", title: "A Titkos Jel", desc: `Találj ki egy apró gesztust (például egy kézmozdulat vagy egy kacsintás), amelyet ma háromszor megismétlesz a párod előtt. A párod feladata észrevenni. Este árulátok el egymásnak.`, level: 1 },
+  { id: 363, cat: "Játékos", mood: "jatekos", title: "Rejtett Üzenet", desc: `Helyezz el három kedves üzenetet a lakás különböző pontjain. A párod ma rájuk akad, és neked nem kell szólnod róluk.`, level: 1 },
+  { id: 364, cat: "Játékos", mood: "jatekos", title: "Napi Kérdés", desc: `Reggel tegyél fel a párodnak egy kérdést, amelyre csak este kérsz választ. Egész nap gondolkodhat rajta.`, level: 1 },
+  { id: 365, cat: "Játékos", mood: "jatekos", title: "A Nap Szava", desc: `Válasszatok reggel egy közös szót. Aki napközben többször becsempészi a beszélgetésbe úgy, hogy a másik nem veszi észre, nyer. Este számoljátok össze.`, level: 1 },
+  { id: 366, cat: "Játékos", mood: "jatekos", title: "Három Pillantás", desc: `Ma háromszor nézz a párodra úgy, hogy tudja: most rá gondolsz. Nem kell mondanod semmit.`, level: 1 },
+  { id: 367, cat: "Játékos", mood: "jatekos", title: "A Fordított Nap", desc: `Ma te intézed azt, amit általában a párod: a kávét, a vacsorát vagy egy apró dolgot, amit ő szokott. Úgy, hogy ne kérje, és észrevegye.`, level: 1 },
+  { id: 368, cat: "Napközbeni", mood: "tavoli", title: "A Délutáni Fotó", desc: `Küldj egy képet valamiről, ami ma rád emlékeztetett. Szó nélkül, magyarázat nélkül.`, level: 1 },
+  { id: 369, cat: "Napközbeni", mood: "tavoli", title: "Három Szó", desc: `Délben küldj három szót, amely leírja, mit éreztél, amikor a párodra gondoltál.`, level: 1 },
+  { id: 370, cat: "Napközbeni", mood: "tavoli", title: "Esti Ígéret", desc: `Küldj egy üzenetet, amelyben megígérsz egy apróságot, amit ma este teljesítesz.`, level: 1 },
+  { id: 371, cat: "Napközbeni", mood: "tavoli", title: "Visszaszámlálás", desc: `Délután küldj egy üzenetet így: Még néhány óra, és... Fejezd be úgy, hogy a párod várja az estét.`, level: 1 }
 
 ];
 
@@ -1773,7 +1810,7 @@ function unlock() {
         inputBuffer = '';
         document.getElementById('ghost-app').classList.add('hidden');
         if (navigator.vibrate) navigator.vibrate([100,50,200]);
-        if (checkStoredLicense()) {
+        if (true) {
             ensureConsent();
             loadFeedback();
             loadFavorites();
@@ -1940,25 +1977,25 @@ function getPool() {
     if (selectedMood && moodFilters[selectedMood]) {
         const f = moodFilters[selectedMood];
         // Hangulat + szint + távoli kizárás
-        pool = tasksDatabase.filter(t => {
+        pool = miniDB().filter(t => {
             if (skipped.includes(t.id)) return false;
             if (TAVOLI_CATS.includes(t.cat)) return false;
             const moodOk = (t.mood === selectedMood) || (f.cats.includes(t.cat) && f.levels.includes(t.level));
             return moodOk;
         });
         if (pool.length < 3) {
-            pool = tasksDatabase.filter(t =>
+            pool = miniDB().filter(t =>
                 !skipped.includes(t.id) && !TAVOLI_CATS.includes(t.cat) &&
                 (t.mood === selectedMood || f.cats.includes(t.cat))
             );
         }
     } else {
-        pool = tasksDatabase.filter(t =>
+        pool = miniDB().filter(t =>
             !skipped.includes(t.id) && !TAVOLI_CATS.includes(t.cat) && t.level === level
         );
-        if (pool.length === 0) pool = tasksDatabase.filter(t => !TAVOLI_CATS.includes(t.cat));
+        if (pool.length === 0) pool = miniDB().filter(t => !TAVOLI_CATS.includes(t.cat));
     }
-    return pool.length > 0 ? pool : tasksDatabase.filter(t => !TAVOLI_CATS.includes(t.cat));
+    return pool.length > 0 ? pool : miniDB().filter(t => !TAVOLI_CATS.includes(t.cat));
 }
 
 function pickTask(pool) {
@@ -2105,14 +2142,14 @@ function startSeries(name) {
     activeSeries = name; seriesStep = 0; seriesQueue = [];
     if (def.ordered) {
         for (const slot of def.ordered) {
-            const p = tasksDatabase.filter(t => slot.cats.includes(t.cat) && slot.levels.includes(t.level) && !seriesQueue.includes(t.id));
+            const p = miniDB().filter(t => slot.cats.includes(t.cat) && slot.levels.includes(t.level) && !seriesQueue.includes(t.id));
             if (p.length) seriesQueue.push(p[Math.floor(Math.random()*p.length)].id);
         }
     } else if (def.cats === null) {
-        const sh = [...tasksDatabase].sort(()=>Math.random()-0.5);
+        const sh = [...miniDB()].sort(()=>Math.random()-0.5);
         for (let i=0;i<def.count&&i<sh.length;i++) seriesQueue.push(sh[i].id);
     } else {
-        const p = tasksDatabase.filter(t => def.cats.includes(t.cat) && (!def.levels||def.levels.includes(t.level)));
+        const p = miniDB().filter(t => def.cats.includes(t.cat) && (!def.levels||def.levels.includes(t.level)));
         const sh = [...p].sort(()=>Math.random()-0.5);
         for (let i=0;i<def.count&&i<sh.length;i++) seriesQueue.push(sh[i].id);
     }
@@ -2129,7 +2166,7 @@ function startTavoli(name) {
     seriesQueue  = [];
 
     // SZIGORÚ szűrés - csak a megadott kategóriák
-    const pool = tasksDatabase.filter(t => {
+    const pool = miniDB().filter(t => {
         if (!mode.cats.includes(t.cat)) return false;
         if (mode.levels && !mode.levels.includes(t.level)) return false;
         return true;
@@ -2210,7 +2247,7 @@ function _showCurrentTavoliTask() {
             const modeName = activeSeries.replace('tavoli_', '');
             const mode2    = tavoliModes[modeName];
             if (!mode2) return;
-            const pool2 = tasksDatabase.filter(t =>
+            const pool2 = miniDB().filter(t =>
                 mode2.cats.includes(t.cat) &&
                 (!mode2.levels || mode2.levels.includes(t.level)) &&
                 !seriesQueue.includes(t.id)
@@ -2221,7 +2258,7 @@ function _showCurrentTavoliTask() {
                 _showCurrentTavoliTask();
             } else {
                 // Ha kifogyott, újrakeveri az eredetieket
-                const pool3 = tasksDatabase.filter(t =>
+                const pool3 = miniDB().filter(t =>
                     mode2.cats.includes(t.cat) &&
                     (!mode2.levels || mode2.levels.includes(t.level))
                 );
@@ -2337,7 +2374,16 @@ function stopTimer() {
 // ═══════════════════════════════════════════════════════
 const SB_URL = 'https://xuisguduzdvbrxtkizdm.supabase.co';
 const SB_KEY = 'sb_publishable_kyhwlaEImWKN4w9JCS90gw_si5Kp4VC';
-async function pairKey() { return await licHash('PAIR-' + pairCode); }
+function licId() { try { return (JSON.parse(localStorage.getItem('edge_license') || 'null') || {}).hash || ''; } catch(e) { return ''; } }
+async function pairKey() { return await licHash('PAIR-' + licId() + '-' + pairCode); }
+async function vetoKey() { return await licHash('PAIRV-' + licId() + '-' + pairCode); }
+function cleanTask(d) {
+    if (!d || typeof d !== 'object') return null;
+    if (typeof d.title !== 'string' || typeof d.desc !== 'string' || typeof d.sentAt !== 'number') return null;
+    return { title: d.title.slice(0, 200), desc: d.desc.slice(0, 1000), cat: typeof d.cat === 'string' ? d.cat.slice(0, 40) : '',
+             time: (typeof d.time === 'number' && d.time > 0 && d.time <= 7200) ? Math.floor(d.time) : 0,
+             taskId: (typeof d.taskId === 'string' || typeof d.taskId === 'number') ? d.taskId : undefined, sentAt: d.sentAt };
+}
 async function sbRpc(fn, body) {
     const r = await fetch(SB_URL + '/rest/v1/rpc/' + fn, {
         method: 'POST',
@@ -2473,7 +2519,7 @@ async function requestNewTask() {
     if (!pairCode) return;
     const veto = document.getElementById('veto-btn');
     try {
-        await sbRpc('pair_put', { p_code: await licHash('PAIRV-' + pairCode), p_task: { ts: Date.now() } });
+        await sbRpc('pair_put', { p_code: await vetoKey(), p_task: { ts: Date.now() } });
         toastMsg('Jeleztük a párodnak');
         if (veto) { veto.innerText = 'JELEZTEM, VÁROM AZ ÚJAT'; veto.style.opacity = '0.6'; veto.disabled = true; }
     } catch (e) { toastMsg('A jelzés nem sikerült. Ellenőrizd az internetet.'); }
@@ -2481,7 +2527,7 @@ async function requestNewTask() {
 async function checkVeto() {
     if (myRole !== 'iranyito' || !pairCode) return;
     try {
-        const res = await sbRpc('pair_get', { p_code: await licHash('PAIRV-' + pairCode) });
+        const res = await sbRpc('pair_get', { p_code: await vetoKey() });
         const ts = res && res.task && res.task.ts;
         if (!ts || ts <= lastVetoSeen || ts < pairJoinedAt) return;
         lastVetoSeen = ts;
@@ -2494,10 +2540,11 @@ async function checkVeto() {
 function startPolling() {
     if (pollTimer) clearInterval(pollTimer);
     pollTimer = setInterval(() => { checkForNewTask(); checkVeto(); }, 3000);
+    if (!window._visBound) { window._visBound = true; document.addEventListener('visibilitychange', () => { if (!document.hidden && pollTimer) { checkForNewTask(); checkVeto(); } }); }
 }
 async function checkForNewTask() {
     if (myRole !== 'befogado' || !pairCode) return;
-    const data = await readSharedTask();
+    const data = cleanTask(await readSharedTask());
     if (!data || data.sentAt === lastTaskId) return;
     if (Date.now() - data.sentAt > 300000) return;
     lastTaskId = data.sentAt;
@@ -2729,7 +2776,7 @@ const BADGES=[
  {i:'\u{1F30A}',n:'Hosszú est',      t:s=>(s.days&&Object.values(s.days).some(v=>v>=8))}
 ];
 function dailyTask(){
-    const pool=tasksDatabase.filter(t=>!TAVOLI_CATS.includes(t.cat));
+    const pool=miniDB().filter(t=>!TAVOLI_CATS.includes(t.cat));
     const d=new Date(); let h=d.getFullYear()*372+d.getMonth()*31+d.getDate();
     h=(h*2654435761)>>>0; return pool[h%pool.length];
 }
@@ -2789,7 +2836,7 @@ function recommendTasks(){
     const cats=Object.keys(sig).sort((a,b)=>sig[b]-sig[a]).slice(0,2);
     if(!cats.length) return null;
     const seen=new Set([...ids,...(typeof seenIds!=='undefined'?seenIds:[])]);
-    let pool=tasksDatabase.filter(t=>cats.includes(t.cat)&&!seen.has(t.id)&&!TAVOLI_CATS.includes(t.cat));
+    let pool=miniDB().filter(t=>cats.includes(t.cat)&&!seen.has(t.id)&&!TAVOLI_CATS.includes(t.cat));
     if(!pool.length) return [];
     const d=new Date(); let h=(d.getFullYear()*372+d.getMonth()*31+d.getDate())>>>0; const out=[];
     for(let i=0;i<3&&pool.length;i++){ h=(h*1103515245+12345)>>>0; const k=h%pool.length; out.push(pool.splice(k,1)[0]); }
@@ -2911,15 +2958,15 @@ let cardCat='Vegyes', cardUsed={}, cardCur=null;
 function showCards(){ hideAllScreens(); document.getElementById('cards-screen').classList.remove('hidden'); cardCur=null; renderCards(); }
 function setCardCat(c){ cardCat=c; cardCur=null; renderCards(); }
 function drawCard(){
-    const cats=cardCat==='Vegyes'?Object.keys(CARDS):[cardCat];
-    let pool=[]; cats.forEach(c=>CARDS[c].forEach((q,i)=>{ if(!cardUsed[c+i]) pool.push([c,i,q]); }));
-    if(!pool.length){ cats.forEach(c=>CARDS[c].forEach((q,i)=>delete cardUsed[c+i])); cats.forEach(c=>CARDS[c].forEach((q,i)=>pool.push([c,i,q]))); }
+    const cats=cardCat==='Vegyes'?Object.keys(cardsData()):[cardCat];
+    let pool=[]; cats.forEach(c=>cardsData()[c].forEach((q,i)=>{ if(!cardUsed[c+i]) pool.push([c,i,q]); }));
+    if(!pool.length){ cats.forEach(c=>cardsData()[c].forEach((q,i)=>delete cardUsed[c+i])); cats.forEach(c=>cardsData()[c].forEach((q,i)=>pool.push([c,i,q]))); }
     const p=pool[Math.floor(Math.random()*pool.length)]; cardUsed[p[0]+p[1]]=1; cardCur=p; renderCards(true);
     if(navigator.vibrate) navigator.vibrate(15);
 }
 function renderCards(anim){
-    const cats=['Vegyes',...Object.keys(CARDS)];
-    const total=(cardCat==='Vegyes'?Object.values(CARDS).flat().length:CARDS[cardCat].length);
+    const cats=['Vegyes',...Object.keys(cardsData())];
+    const total=(cardCat==='Vegyes'?Object.values(cardsData()).flat().length:cardsData()[cardCat].length);
     const used=Object.keys(cardUsed).filter(k=>cardCat==='Vegyes'||k.indexOf(cardCat)===0).length;
     let h='<div class="tip-note">Húzzatok egy kártyát, és felváltva válaszoljatok. Nincs jó vagy rossz válasz. A másik csak hallgat, nem javít és nem vitatkozik. Ha egy kérdés ma nem megy, húzzatok másikat.</div>';
     h+='<div class="cd-cats">'+cats.map(c=>'<button class="'+(c===cardCat?'on':'')+'" onclick="setCardCat(\''+c+'\')">'+c+'</button>').join('')+'</div>';
@@ -2989,7 +3036,7 @@ function renderMap(){
 }
 
 /* ── VERZIÓ + AUTOMATIKUS FRISSÍTÉS ── */
-const APP_VERSION='2026-11-28-14';
+const APP_VERSION='2026-11-29-3';
 (function(){
     const e=document.getElementById('set-ver'); if(e) e.textContent='Verzió: '+APP_VERSION;
     if(!navigator.onLine) return;
@@ -3000,6 +3047,51 @@ const APP_VERSION='2026-11-28-14';
             if(tried<2){ try{ sessionStorage.setItem('edge_upd',String(tried+1)); }catch(x){} location.replace(location.pathname+'?v='+m[1]); }
         } else { try{ sessionStorage.removeItem('edge_upd'); }catch(x){} }
     }).catch(()=>{});
+})();
+
+// ═══════════════════════════════════════════════════════
+//  MINI VERZIÓ (kód nélkül: ízelítő; kóddal: teljes)
+// ═══════════════════════════════════════════════════════
+const MINI_TASKS=[310,312,314,317,319,322,2,16,52,22,58,25,63,94,163,194];
+const MINI_PROGS=['massage'];
+const MINI_CARDS=5;
+const SALES_URL='';
+function isFull(){ return checkStoredLicense(); }
+function miniDB(){ return isFull() ? tasksDatabase : tasksDatabase.filter(t => MINI_TASKS.includes(t.id)); }
+function cardsData(){ return isFull() ? CARDS : { 'Könnyed': CARDS['Könnyed'].slice(0, MINI_CARDS) }; }
+function upsell(what){
+    document.getElementById('up-title').textContent='Teljes verzió';
+    document.getElementById('up-p').textContent=(what&&what!=='a teljes verzió'?what+' a teljes verzióban érhető el.':'Ez a Mini verzió ízelítő. A teljes élményhez kód kell.');
+    document.getElementById('upsell').classList.add('open');
+}
+function closeUpsell(){ document.getElementById('upsell').classList.remove('open'); }
+function orderFull(){
+    const body='Szeretném megrendelni a Planner – Közös est alkalmazást.\n\nNév:\nAjándék? (igen/nem):\n\nKifejezetten kérem, hogy a szolgáltató a fizetés beérkezése után azonnal megkezdje a teljesítést (az aktiváló kód kiküldését). Tudomásul veszem, hogy a kód kiküldésével elveszítem a 14 napos elállási jogomat.\nElfogadom az ÁSZF-et és az adatkezelési tájékoztatót.\n';
+    const url=SALES_URL||('mailto:planner.app.info@gmail.com?subject='+encodeURIComponent('Planner – Közös est megrendelés')+'&body='+encodeURIComponent(body));
+    window.location.href=url;
+}
+function _lock(name,label){ const f=window[name]; if(typeof f!=='function') return;
+    window[name]=function(){ if(!isFull()){ upsell(label); return; } return f.apply(this,arguments); }; }
+_lock('showTavoliScreen','A távoli mód'); _lock('showSeriesScreen','A sorozatok'); _lock('showPairScreen','A páros kapcsolat');
+_lock('showTips','A tanácsok'); _lock('showMap','A vágytérkép'); _lock('showProgress','A statisztika');
+(function(){
+    const sm=window.selectMood; window.selectMood=function(m){ if(!isFull()&&(m==='vad'||m==='mely')){ upsell(m==='vad'?'A Vad hangulat':'A Mély hangulat'); return; } return sm.apply(this,arguments); };
+    const sp=window.startProgram; window.startProgram=function(id){ if(!isFull()&&!MINI_PROGS.includes(id)){ upsell('Ez a program'); return; } return sp.apply(this,arguments); };
+    const spr=window.showPrograms; window.showPrograms=function(){ const r=spr.apply(this,arguments);
+        if(!isFull()) document.querySelectorAll('#prg-body .pg-prog').forEach(el=>{ const o=el.getAttribute('onclick')||''; if(!MINI_PROGS.some(id=>o.indexOf("'"+id+"'")>-1)) el.classList.add('lk'); });
+        return r; };
+    const rc=window.renderCards; window.renderCards=function(){ if(!isFull()&&cardCat!=='Vegyes'&&cardCat!=='Könnyed') cardCat='Vegyes'; const r=rc.apply(this,arguments);
+        if(!isFull()){ const b=document.getElementById('cards-body'); if(b){ const d=document.createElement('div'); d.className='mini-note'; d.innerHTML='A teljes verzióban 48 kérdés vár, négy kategóriában.<br><button onclick="upsell(\'A többi kártya\')">Teljes verzió</button>'; b.appendChild(d);} } return r; };
+    function mark(){
+        const mini=!isFull(); document.body.classList.toggle('is-mini',mini);
+        ['mood-vad','mood-mely'].forEach(id=>{ const e=document.getElementById(id); if(e) e.classList.toggle('lk',mini); });
+        document.querySelectorAll('#mood-screen .tool-grid button').forEach(b=>{ const o=b.getAttribute('onclick')||''; b.classList.toggle('lk', mini && /showTips|showMap/.test(o)); });
+        const tv=document.querySelector('#mood-screen .tavoli-big-btn[onclick*="showTavoliScreen"]'); if(tv) tv.classList.toggle('lk',mini);
+        const t1=document.getElementById('tab-tavoli'),t2=document.getElementById('tab-pair'); [t1,t2].forEach(t=>{ if(t) t.classList.toggle('lk',mini); });
+    }
+    window._miniMark=mark; mark();
+    new MutationObserver(mark).observe(document.getElementById('mood-screen'),{attributes:true,attributeFilter:['class']});
+    window.addEventListener('storage',mark);
 })();
 </script>
 
